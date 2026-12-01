@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>周报草稿生成器</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>周报草稿生成器</h1>
+    <p class="subtitle">选择任务、会议与风险记录，本地 mock 模型生成草稿，支持段落编辑、锁定与来源追溯</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel" id="source-panel">
+      <h2>1. 选择来源记录</h2>
+      <div class="week-range">
+        <label>周期开始 <input type="date" id="week-start"></label>
+        <label>周期结束 <input type="date" id="week-end"></label>
+      </div>
+      <h3>已完成任务 / 进行中任务</h3>
+      <div id="task-list" class="record-list"></div>
+      <h3>会议记录</h3>
+      <div id="meeting-list" class="record-list"></div>
+      <h3>风险记录</h3>
+      <div id="risk-list" class="record-list"></div>
+      <button id="generate-btn" class="primary">生成本周草稿</button>
+    </section>
+
+    <section class="panel" id="report-panel">
+      <div class="report-head">
+        <h2>2. 草稿与已发送版本</h2>
+        <div class="report-actions">
+          <button id="export-btn" disabled>导出 Markdown</button>
+          <button id="send-btn" class="primary" disabled>标记已发送</button>
+        </div>
+      </div>
+      <div id="report-switcher" class="switcher"></div>
+      <div id="trigger-banner" class="banner hidden"></div>
+      <div id="report-detail"></div>
+    </section>
+
+    <section class="panel" id="task-panel">
+      <h2>3. 任务状态演示</h2>
+      <p class="hint">修改任务状态可触发「状态回退」重算提示；回退后只重算未锁定段落。</p>
+      <div id="task-status-list"></div>
+    </section>
+  </main>
+
+  <template id="record-template">
+    <label class="record">
+      <input type="checkbox" class="record-check">
+      <span class="record-body"></span>
+    </label>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>
