@@ -1,0 +1,132 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  background: #f4f6fa;
+  color: #1f2937;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 24px;
+  background: #0f172a;
+  color: #fff;
+  flex-wrap: wrap;
+}
+
+.topbar h1 { font-size: 18px; margin: 0; }
+
+.settings { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; }
+.settings label { font-size: 12px; display: flex; flex-direction: column; gap: 4px; }
+.settings input { padding: 6px 8px; border-radius: 6px; border: 1px solid #cbd5e1; }
+
+button {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+  font-size: 13px;
+}
+button:hover { background: #1d4ed8; }
+button.ghost { background: transparent; border: 1px solid #94a3b8; }
+button.ghost:hover { background: rgba(255,255,255,.12); }
+
+main { padding: 20px 24px 48px; }
+
+.panel {
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(15,23,42,.08);
+  margin-bottom: 18px;
+}
+
+.panel h2 { font-size: 15px; margin: 0 0 10px; }
+.hint { font-size: 12px; color: #64748b; margin: 0 0 8px; }
+
+textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 10px;
+  font: inherit;
+  resize: vertical;
+}
+
+.actions { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.status { font-size: 12px; color: #047857; }
+
+.hidden { display: none; }
+
+.conflict-panel { border-left: 4px solid #dc2626; }
+#conflict-list { margin: 0; padding-left: 18px; }
+#conflict-list li { margin-bottom: 6px; font-size: 13px; }
+.chain { color: #b91c1c; font-family: ui-monospace, monospace; }
+
+.board-wrap { display: flex; gap: 16px; align-items: flex-start; }
+
+.board {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  flex: 1;
+}
+
+.day-column {
+  min-width: 240px;
+  max-width: 260px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 1px 3px rgba(15,23,42,.08);
+}
+.day-column.drag-over { outline: 2px dashed #2563eb; background: #eff6ff; }
+
+.day-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.day-head strong { font-size: 13px; }
+.day-head span { font-size: 11px; color: #64748b; }
+
+.load-bar { height: 6px; border-radius: 3px; background: #e2e8f0; overflow: hidden; margin-bottom: 10px; }
+.load-bar i { display: block; height: 100%; background: #22c55e; }
+.load-bar i.near { background: #f59e0b; }
+.load-bar i.over { background: #dc2626; }
+
+.card {
+  border: 1px solid #e2e8f0;
+  border-left-width: 4px;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 8px;
+  background: #f8fafc;
+  cursor: grab;
+}
+.card.dragging { opacity: .45; }
+.card.blocked { border-left-color: #dc2626; }
+.card.locked { border-left-color: #7c3aed; background: #f5f3ff; }
+.card.normal { border-left-color: #2563eb; }
+
+.card-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.card-meta { font-size: 11px; color: #475569; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.badge { padding: 1px 6px; border-radius: 10px; background: #e2e8f0; }
+.badge.due-over { background: #fee2e2; color: #b91c1c; }
+
+.card-controls { display: flex; gap: 6px; align-items: end; flex-wrap: wrap; }
+.card-controls label { font-size: 10px; color: #64748b; display: flex; flex-direction: column; }
+.card-controls input { width: 78px; padding: 4px; border: 1px solid #cbd5e1; border-radius: 5px; }
+.card-controls button { padding: 4px 8px; font-size: 11px; }
+.block-btn { background: #64748b; }
+.block-btn.on { background: #dc2626; }
+.lock-btn { background: #64748b; }
+.lock-btn.on { background: #7c3aed; }
+
+.unscheduled { min-width: 260px; max-width: 300px; }
+.unscheduled-list { min-height: 80px; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 8px; }
+.unscheduled-list.drag-over { background: #eff6ff; border-color: #2563eb; }
+.empty-tip { font-size: 12px; color: #94a3b8; text-align: center; padding: 12px 0; }

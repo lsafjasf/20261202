@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>行动项排期</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>行动项排期</h1>
+    <div class="settings">
+      <label>起始日 <input type="date" id="start-day"></label>
+      <label>每日容量(分钟) <input type="number" id="daily-min" min="60" step="30"></label>
+      <button id="save-settings" type="button">保存设置</button>
+      <button id="reset" type="button" class="ghost">清空数据</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel import-panel">
+      <h2>导入行动项</h2>
+      <p class="hint">每行一条，可用自然语言写时长、截止时间、依赖（如「依赖 #1」）和「阻塞」。</p>
+      <textarea id="import-text" rows="5" placeholder="完成接口设计，预计 2 小时，截止 2026-12-15&#10;联调支付链路，依赖 #1，90 分钟"></textarea>
+      <div class="actions">
+        <button id="import-btn" type="button">导入并排期</button>
+        <span id="import-status" class="status"></span>
+      </div>
+    </section>
+
+    <section class="panel conflict-panel hidden" id="conflict-panel">
+      <h2>冲突链</h2>
+      <ul id="conflict-list"></ul>
+    </section>
+
+    <section class="board-wrap">
+      <div class="board" id="board"></div>
+      <div class="panel unscheduled">
+        <h2>未排入计划</h2>
+        <div id="unscheduled-list" class="unscheduled-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <template id="card-template">
+    <article class="card" draggable="true">
+      <div class="card-title"></div>
+      <div class="card-meta"></div>
+      <div class="card-controls">
+        <label>时长<input class="duration" type="number" min="15" step="15"></label>
+        <button class="block-btn" type="button"></button>
+        <button class="lock-btn" type="button"></button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
