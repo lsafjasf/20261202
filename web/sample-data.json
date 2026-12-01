@@ -1,0 +1,73 @@
+{
+  "source": "内置示例数据",
+  "requirements": [
+    {
+      "id": "J1",
+      "role": "后端工程师",
+      "department": "研发部",
+      "requirements": [
+        { "skill": "Go", "minLevel": 4, "headcount": 3, "importance": "高" },
+        { "skill": "数据库设计", "minLevel": 3, "headcount": 2, "importance": "高" },
+        { "skill": "Kubernetes", "minLevel": 3, "headcount": 2, "importance": "中" }
+      ]
+    },
+    {
+      "id": "J2",
+      "role": "前端工程师",
+      "department": "研发部",
+      "requirements": [
+        { "skill": "JavaScript", "minLevel": 4, "headcount": 2, "importance": "高" },
+        { "skill": "Go", "minLevel": 2, "headcount": 1, "importance": "低" }
+      ]
+    }
+  ],
+  "members": [
+    {
+      "id": "M1",
+      "name": "张伟",
+      "role": "后端工程师",
+      "department": "研发部",
+      "skills": [
+        { "skill": "Go", "level": 4 },
+        { "skill": "数据库设计", "level": 3 }
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "李娜",
+      "role": "后端工程师",
+      "department": "研发部",
+      "skills": [
+        { "skill": "Go", "level": 3 },
+        { "skill": "Kubernetes", "level": 2 }
+      ]
+    },
+    {
+      "id": "M3",
+      "name": "王强",
+      "role": "后端工程师",
+      "department": "研发部",
+      "skills": [
+        { "skill": "Go", "level": 2 },
+        { "skill": "数据库设计", "level": 2 }
+      ]
+    },
+    {
+      "id": "M4",
+      "name": "赵敏",
+      "role": "前端工程师",
+      "department": "研发部",
+      "skills": [{ "skill": "JavaScript", "level": 4 }]
+    },
+    {
+      "id": "M5",
+      "name": "陈杰",
+      "role": "前端工程师",
+      "department": "研发部",
+      "skills": [
+        { "skill": "JavaScript", "level": 2 },
+        { "skill": "Go", "level": 3 }
+      ]
+    }
+  ]
+}

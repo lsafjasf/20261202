@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>团队技能差距分析</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>团队技能差距分析</h1>
+    <div class="meta">
+      <span id="modelBadge" class="badge"></span>
+      <span id="versionBadge" class="badge">未导入数据</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- 第一步：导入 -->
+    <section id="importSection" class="card">
+      <h2>1. 导入岗位要求与成员技能</h2>
+      <p class="hint">粘贴 JSON 数据（同时包含 requirements 与 members），或载入内置 mock 数据。每次导入生成新版本并自动重算缺口。</p>
+      <div class="row">
+        <button id="loadSampleBtn" type="button">载入示例数据</button>
+        <label class="file-btn">
+          选择 JSON 文件
+          <input type="file" id="fileInput" accept=".json,application/json" hidden>
+        </label>
+        <button id="importBtn" type="button" class="primary">导入并分析</button>
+      </div>
+      <textarea id="importText" rows="12"
+        placeholder='{"source":"...","requirements":[...],"members":[...]}'></textarea>
+      <p id="importMsg" class="msg"></p>
+    </section>
+
+    <!-- 第二步：范围调整 -->
+    <section id="scopeSection" class="card hidden">
+      <h2>2. 调整分析范围（负责人）</h2>
+      <div class="row">
+        <label>岗位
+          <select id="roleFilter"><option value="">全部岗位</option></select>
+        </label>
+        <label>部门
+          <select id="deptFilter"><option value="">全部部门</option></select>
+        </label>
+        <button id="reanalyzeBtn" type="button">按范围重算</button>
+        <button id="resetScopeBtn" type="button">重置范围</button>
+      </div>
+    </section>
+
+    <!-- 第三步：缺口结果 -->
+    <section id="resultSection" class="card hidden">
+      <h2>3. 技能缺口分析结果</h2>
+      <div id="summary" class="summary"></div>
+      <table id="gapTable">
+        <thead>
+          <tr>
+            <th>状态</th><th>技能</th><th>岗位 / 部门</th>
+            <th>要求等级</th><th>需求人数</th><th>达标人数</th><th>缺口</th><th>未达标成员</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- 第四步：培训建议 -->
+    <section id="trainingSection" class="card hidden">
+      <h2>4. 培训建议（含依据）</h2>
+      <table id="sugTable">
+        <thead>
+          <tr><th>编号</th><th>技能</th><th>优先级</th><th>培训方式</th><th>目标等级</th><th>参训成员</th><th>培训依据</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- 第五步：保存报告 -->
+    <section id="saveSection" class="card hidden">
+      <h2>5. 保存分析报告</h2>
+      <div class="row">
+        <input type="text" id="reportTitle" placeholder="报告标题（可留空使用默认标题）">
+        <button id="saveReportBtn" type="button" class="primary">保存报告（含快照与依据）</button>
+      </div>
+      <p id="saveMsg" class="msg"></p>
+    </section>
+
+    <!-- 版本与历史 -->
+    <section id="historySection" class="card hidden">
+      <h2>版本映射与历史报告</h2>
+      <h3>导入版本</h3>
+      <table id="versionTable">
+        <thead><tr><th>版本</th><th>来源</th><th>导入时间</th><th>岗位数</th><th>成员数</th><th>变更映射</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <h3>历史报告（保留原始依据）</h3>
+      <table id="reportTable">
+        <thead><tr><th>报告</th><th>标题</th><th>保存时间</th><th>数据版本</th><th>范围</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div id="reportDetail" class="hidden"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
