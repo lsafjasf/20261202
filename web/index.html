@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>反馈语气改写台 · 事实约束与分支版本</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="反馈语气改写台首页">
+      <span class="brand-mark" aria-hidden="true">改</span>
+      <span class="brand-text">
+        <strong>反馈语气改写台</strong>
+        <small>原始反馈 → 三种语气 → 事实可核 → 确认保存</small>
+      </span>
+    </a>
+    <div class="system-meta">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="catalog-badge">目录载入中…</span>
+      <span class="meta-divider" aria-hidden="true"></span>
+      <span id="model-badge" class="model-badge">本地 Mock</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="card intake-card">
+        <div class="eyebrow">01 · 输入原始反馈</div>
+        <h1>管理者写下原始反馈，<br>系统负责把语气改得体。</h1>
+        <p class="lede">选择「事实清晰 / 支持改进 / 简洁直接」任一方式，系统生成改写、保留事实点并给出逐句修改说明；你确认后才保存为正式版本。</p>
+        <form id="create-form" novalidate>
+          <label class="field">
+            <span class="field-label">管理者</span>
+            <input id="manager" name="manager" type="text" autocomplete="name" maxlength="80" placeholder="例如：赵磊" required>
+          </label>
+          <label class="field">
+            <span class="field-label">反馈主题 <em>可选</em></span>
+            <input id="title" name="title" type="text" maxlength="120" placeholder="留空则自动取反馈首句">
+          </label>
+          <label class="field">
+            <span class="field-label">原始反馈</span>
+            <textarea id="raw-text" name="raw_text" maxlength="8000" rows="8"
+              placeholder="粘贴管理者的原始反馈，例如：林晓负责的支付模块原定 11月30日上线，结果到 12月2日才提测……" required></textarea>
+            <span class="field-hint">保存后原文不可改写；事实点可在下一步编辑并追踪。</span>
+          </label>
+          <div class="sample-row">
+            <button type="button" id="load-sample" class="button button-quiet button-small">载入示例反馈</button>
+            <button type="button" id="load-sample2" class="button button-quiet button-small">第二个示例</button>
+          </div>
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <button id="create-button" class="button button-primary button-wide" type="submit">
+            <span>抽取事实并建立工作台</span><span aria-hidden="true">→</span>
+          </button>
+        </form>
+      </section>
+
+      <section class="card recent-card">
+        <div class="section-title-row">
+          <div>
+            <div class="eyebrow">反馈记录</div>
+            <h2>已建立的反馈</h2>
+          </div>
+          <button class="button button-quiet button-small" id="refresh-recent" type="button">刷新</button>
+        </div>
+        <div id="recent-list" class="recent-list"></div>
+      </section>
+
+      <div class="process-note">
+        <span class="process-number">闭环</span>
+        <p><strong>可复核、可比较、选择性失效</strong><br>
+          每个「收件人 × 模板版本」是独立分支，分别追踪事实约束；事实或称谓变更只标记并失效受影响分支，分支版本可并列比较。</p>
+      </div>
+    </aside>
+
+    <section class="workspace" aria-live="polite">
+      <div class="card empty-state" id="empty-state">
+        <div class="empty-orbit" aria-hidden="true"><span>改</span></div>
+        <h2>从一份原始反馈开始</h2>
+        <p>在左侧粘贴反馈并创建，或一键载入内置示例。随后你可以为不同收件人、不同模板版本建立分支，选择语气方式生成改写。</p>
+        <div class="empty-steps">
+          <span><b>1</b> 输入原文</span>
+          <span><b>2</b> 选择方式</span>
+          <span><b>3</b> 核对事实与说明</span>
+          <span><b>4</b> 确认保存</span>
+        </div>
+      </div>
+
+      <div id="workspace-root" hidden>
+        <section class="card fb-header-card">
+          <div class="fb-kicker">
+            <span id="fb-id" class="mono"></span>
+            <span id="fb-pills" class="chip-row"></span>
+          </div>
+          <h2 id="fb-title" class="fb-title"></h2>
+          <div class="fb-meta">
+            <span id="fb-manager"></span>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span id="fb-created"></span>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <button id="toggle-events" class="button button-quiet button-small" type="button">查看操作留痕</button>
+          </div>
+          <div id="impact-banner" class="impact-banner" hidden></div>
+        </section>
+
+        <section class="card facts-card">
+          <div class="section-title-row">
+            <div>
+              <div class="eyebrow">事实约束</div>
+              <h3>原始反馈与事实点</h3>
+            </div>
+            <div class="facts-head-actions">
+              <span id="fact-edit-state" class="edit-state"></span>
+              <button id="reset-facts" class="button button-quiet button-small" type="button" hidden>撤销编辑</button>
+            </div>
+          </div>
+          <blockquote id="raw-text-view" class="raw-quote"></blockquote>
+          <div id="facts-editor" class="facts-editor"></div>
+          <div class="facts-actions">
+            <button id="add-fact" class="button button-quiet button-small" type="button">＋ 添加事实点</button>
+            <button id="save-facts" class="button button-primary button-small" type="button">保存事实变更并标记影响</button>
+          </div>
+          <p class="field-hint">锚点是改写中必须逐字保留的关键片段（日期、数字、专有名词）。修改事实后，引用它的句子会高亮标记，只有关联该事实或旧称谓的分支会变为「已失效」。</p>
+        </section>
+
+        <section class="card branches-card">
+          <div class="section-title-row">
+            <div>
+              <div class="eyebrow">分支改写</div>
+              <h3>收件人 × 模板版本</h3>
+            </div>
+            <button id="add-branch-btn" class="button button-primary button-small" type="button">＋ 新增分支</button>
+          </div>
+          <div id="branch-tabs" class="branch-tabs" role="tablist"></div>
+          <div id="branch-panel"></div>
+        </section>
+
+        <section class="card compare-card">
+          <div class="section-title-row">
+            <div>
+              <div class="eyebrow">并列比较</div>
+              <h3>分支版本对照</h3>
+            </div>
+          </div>
+          <div class="compare-controls">
+            <label class="compare-pick">
+              <span>左侧版本</span>
+              <select id="compare-left"></select>
+            </label>
+            <span class="compare-vs" aria-hidden="true">VS</span>
+            <label class="compare-pick">
+              <span>右侧版本</span>
+              <select id="compare-right"></select>
+            </label>
+            <button id="run-compare" class="button button-primary" type="button">并列比较</button>
+          </div>
+          <div id="compare-result" class="compare-result">
+            <p class="placeholder-text">选择任意两个已保存版本（或待确认提案），这里会按句子对齐并标出相同、改写与独有内容。</p>
+          </div>
+        </section>
+
+        <section class="card events-card" id="events-card" hidden>
+          <div class="section-title-row">
+            <div>
+              <div class="eyebrow">可复核留痕</div>
+              <h3>操作事件时间线</h3>
+            </div>
+          </div>
+          <ol id="events-list" class="events-list"></ol>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <div id="branch-modal" class="modal-backdrop" hidden>
+    <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="branch-modal-title">
+      <div class="modal-head">
+        <h3 id="branch-modal-title">新增改写分支</h3>
+        <button id="branch-modal-close" class="icon-button" type="button" aria-label="关闭弹窗">×</button>
+      </div>
+      <form id="branch-form" novalidate>
+        <label class="field">
+          <span class="field-label">收件人类型</span>
+          <select id="nb-recipient"></select>
+        </label>
+        <div class="field-grid">
+          <label class="field">
+            <span class="field-label">收件人姓名</span>
+            <input id="nb-name" type="text" maxlength="80" placeholder="例如：林晓">
+          </label>
+          <label class="field">
+            <span class="field-label">称谓（用于改写开场）</span>
+            <input id="nb-salutation" type="text" maxlength="40" placeholder="例如：林晓 / 林工">
+          </label>
+        </div>
+        <label class="field">
+          <span class="field-label">模板版本</span>
+          <select id="nb-template"></select>
+        </label>
+        <div class="field">
+          <span class="field-label">该分支追踪的事实约束</span>
+          <div id="nb-facts" class="fact-checks"></div>
+        </div>
+        <p id="branch-form-error" class="form-error" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button type="button" id="branch-cancel" class="button button-quiet">取消</button>
+          <button type="submit" class="button button-primary">创建分支</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>
