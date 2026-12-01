@@ -1,0 +1,13 @@
+# 运行期 JSON 状态与模型调用日志
+/data/
+
+# 编译产物
+/formhelp
+/formhelp-*
+*.test
+
+# 临时与系统文件
+*.tmp
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>表单帮助文案工作台 · 帮助文案生成工具</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h9' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22"><rect width="32" height="32" rx="8" fill="#4f46e5"/><path d="M9 11h14M9 16h14M9 21h9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </span>
+        <div>
+          <h1>表单帮助文案工作台</h1>
+          <p class="brand-sub">字段说明 / 示例生成 · 歧义标注 · 依赖链重算 · 人工版本保护</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="tech-badge">Go 1.24 标准库</span>
+        <span class="tech-badge">JSON 文件</span>
+        <span class="tech-badge">本地 Mock 模型</span>
+        <button class="btn btn-ghost" id="btn-refresh" type="button">刷新数据</button>
+        <button class="btn btn-danger-ghost" id="btn-reset" type="button">重置示例</button>
+      </div>
+    </div>
+    <nav class="tabnav" role="tablist">
+      <button class="tab-btn active" data-tab="form" role="tab">📋 表单页<span class="tab-hint">宿主页面</span></button>
+      <button class="tab-btn" data-tab="writer" role="tab">✍️ 文案工具<span class="tab-badge" id="badge-conflicts-top" hidden>0</span></button>
+      <button class="tab-btn" data-tab="rules" role="tab">🔗 规则与依赖<span class="tab-badge" id="badge-conflicts-rules" hidden>0</span></button>
+      <button class="tab-btn" data-tab="logs" role="tab">📜 运行记录</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="tab-panel active" id="panel-form" role="tabpanel"></section>
+    <section class="tab-panel" id="panel-writer" role="tabpanel" hidden></section>
+    <section class="tab-panel" id="panel-rules" role="tabpanel" hidden></section>
+    <section class="tab-panel" id="panel-logs" role="tabpanel" hidden></section>
+  </main>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
