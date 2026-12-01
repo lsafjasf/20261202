@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>搜索主题简报生成器</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>搜索主题简报生成器</h1>
+    <nav class="tabs">
+      <button class="tab active" data-tab="briefings">简报</button>
+      <button class="tab" data-tab="materials">内部资料</button>
+      <button class="tab" data-tab="tasks">待写任务</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-briefings" class="view active">
+      <div class="card">
+        <h2>生成主题简报</h2>
+        <div class="form-row">
+          <label>关键词
+            <input id="brief-keyword" type="text" placeholder="例如：内容平台">
+          </label>
+          <label>目标读者
+            <input id="brief-audience" type="text" placeholder="例如：内容运营">
+          </label>
+          <button id="btn-create-briefing" class="primary">生成简报</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>简报列表</h2>
+        <div id="briefing-list" class="list"></div>
+      </div>
+      <div id="briefing-detail" class="card hidden">
+        <div class="detail-head">
+          <h2 id="briefing-title"></h2>
+          <div class="actions">
+            <button id="btn-recompute">重新计算建议</button>
+            <button id="btn-close-detail" class="ghost">关闭</button>
+          </div>
+        </div>
+        <p id="briefing-meta" class="meta"></p>
+        <div id="suggestion-groups"></div>
+        <h3>事件记录</h3>
+        <ul id="briefing-events" class="events"></ul>
+        <h3>历史版本</h3>
+        <div id="briefing-history" class="history"></div>
+      </div>
+    </section>
+
+    <section id="view-materials" class="view">
+      <div class="card">
+        <h2>新增内部资料</h2>
+        <div class="form-row">
+          <label>标题<input id="mat-title" type="text" placeholder="资料标题"></label>
+          <label>摘要<input id="mat-summary" type="text" placeholder="一句话摘要"></label>
+          <label>标签<input id="mat-tags" type="text" placeholder="逗号分隔，如：产品, 数据"></label>
+          <button id="btn-create-material" class="primary">新增</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>资料库（已归档来源不参与简报）</h2>
+        <div id="material-list" class="list"></div>
+      </div>
+    </section>
+
+    <section id="view-tasks" class="view">
+      <div class="card">
+        <h2>待写任务</h2>
+        <div id="task-list" class="list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
