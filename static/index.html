@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>团队决策记录</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>团队决策记录</h1>
+  <nav>
+    <button class="tab active" data-tab="submit">提交讨论</button>
+    <button class="tab" data-tab="list">记录列表</button>
+    <button class="tab" data-tab="merged">议题沿革</button>
+  </nav>
+</header>
+
+<main>
+  <!-- 1. 提交讨论记录 -> mock 提取 -> 可编辑草稿 -> 保存 -->
+  <section id="tab-submit" class="panel active">
+    <h2>1. 提交讨论记录</h2>
+    <div class="row">
+      <label>主题 <input id="sub-topic" placeholder="如：存储方案"></label>
+      <label>标题 <input id="sub-title" placeholder="如：2026-12-02 存储选型会"></label>
+      <label>提交人 <input id="sub-actor" placeholder="你的名字"></label>
+    </div>
+    <textarea id="sub-text" rows="12" placeholder="粘贴讨论记录，支持轻量格式：&#10;选项A：重写日记存储&#10;张三：我支持方案A，实现简单&#10;王五：反对，崩溃时可能丢数据&#10;决定：采用方案A&#10;决定人：李四&#10;行动：补充崩溃恢复测试 @王五 截止:2026-12-10"></textarea>
+    <button id="btn-extract">提取记录（本地模型）</button>
+
+    <div id="draft-area" class="hidden">
+      <h2>2. 校对并编辑提取结果</h2>
+      <div id="draft-form"></div>
+      <button id="btn-save">保存为决策记录</button>
+    </div>
+  </section>
+
+  <!-- 2. 按主题筛选的记录列表 -->
+  <section id="tab-list" class="panel">
+    <h2>决策记录</h2>
+    <div class="row">
+      <label>主题筛选 <select id="filter-topic"><option value="">全部</option></select></label>
+      <label>状态 <select id="filter-status">
+        <option value="">全部</option>
+        <option value="active">有效</option>
+        <option value="superseded">已废止</option>
+      </select></label>
+      <span class="spacer"></span>
+      <a id="export-json" href="/api/export?format=json" download>导出 JSON</a>
+      <a id="export-md" href="/api/export?format=md" download>导出 Markdown</a>
+      <a id="export-csv" href="/api/export?format=csv" download>导出 CSV</a>
+    </div>
+    <div id="record-list"></div>
+    <div id="record-detail" class="hidden"></div>
+  </section>
+
+  <!-- 3. 同一议题跨版本合并视图 -->
+  <section id="tab-merged" class="panel">
+    <h2>议题沿革（跨版本合并）</h2>
+    <div class="row">
+      <label>议题 <select id="merged-topic"></select></label>
+    </div>
+    <div id="merged-view"></div>
+  </section>
+</main>
+
+<div id="toast" class="hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>
