@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>发票审核工作台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>发票审核工作台</h1>
+    <div class="stats" id="stats"></div>
+    <button id="btn-recheck-all" class="btn ghost" title="按当前供应商与政策重新检查全部发票">全部重新检查</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="review">审核队列</button>
+    <button class="tab" data-tab="suppliers">供应商</button>
+    <button class="tab" data-tab="policies">政策版本</button>
+  </nav>
+
+  <main>
+    <section id="tab-review" class="tab-panel active">
+      <div class="upload-card">
+        <h2>上传发票文本</h2>
+        <p class="hint">粘贴发票文本（每行一个「字段: 值」），本地 mock 模型会解析商户、金额、日期、发票号。</p>
+        <textarea id="invoice-text" rows="7" placeholder="商户: 云岭科技&#10;发票号: INV-TEST-001&#10;金额: ￥3,200.00&#10;开票日期: 2026-11-20"></textarea>
+        <div class="row">
+          <button id="btn-upload" class="btn primary">上传并检查</button>
+          <button id="btn-sample" class="btn ghost">填入示例</button>
+          <span id="upload-msg" class="msg"></span>
+        </div>
+      </div>
+
+      <div class="filters row">
+        <input id="filter-keyword" type="search" placeholder="搜索商户 / 发票号 / 编号" />
+        <select id="filter-status">
+          <option value="">全部状态</option>
+          <option value="pending">待审核</option>
+          <option value="needs_recheck">待重新确认</option>
+          <option value="accepted">已接受</option>
+          <option value="rejected">已驳回</option>
+        </select>
+      </div>
+
+      <div id="invoice-list" class="invoice-list"></div>
+    </section>
+
+    <section id="tab-suppliers" class="tab-panel">
+      <div class="card">
+        <h2>供应商名录</h2>
+        <p class="hint">更新供应商会递增版本号，并自动重新检查引用该供应商的发票；历史审核结论与证据不会被覆盖。</p>
+        <table class="grid">
+          <thead><tr><th>编号</th><th>名称</th><th>别名</th><th>状态</th><th>日限额</th><th>合同到期</th><th>版本</th><th>操作</th></tr></thead>
+          <tbody id="supplier-rows"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>新增供应商</h2>
+        <form id="supplier-form" class="form-grid">
+          <label>名称 <input name="name" required /></label>
+          <label>别名（逗号分隔） <input name="aliases" /></label>
+          <label>状态
+            <select name="status"><option value="active">active</option><option value="suspended">suspended</option></select>
+          </label>
+          <label>日限额 <input name="dailyLimit" type="number" step="0.01" min="0" /></label>
+          <label>合同到期 (YYYY-MM-DD) <input name="contractExpiry" type="date" /></label>
+          <div class="row"><button class="btn primary" type="submit">新增</button><span class="msg" id="supplier-msg"></span></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="tab-policies" class="tab-panel">
+      <div class="card">
+        <h2>政策版本历史</h2>
+        <p class="hint">每次发布生成新版本并重新检查全部发票；已审核发票保留当时的证据快照，结论不可覆盖。</p>
+        <table class="grid">
+          <thead><tr><th>编号</th><th>版本</th><th>金额下限</th><th>金额上限</th><th>报销窗口(天)</th><th>说明</th><th>发布时间</th></tr></thead>
+          <tbody id="policy-rows"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>发布新政策版本</h2>
+        <form id="policy-form" class="form-grid">
+          <label>金额下限 <input name="minAmount" type="number" step="0.01" min="0" required /></label>
+          <label>金额上限 <input name="maxAmount" type="number" step="0.01" min="0" required /></label>
+          <label>报销窗口(天) <input name="allowedDateDays" type="number" min="1" required /></label>
+          <label class="wide">说明 <input name="notes" /></label>
+          <div class="row"><button class="btn primary" type="submit">发布并重新检查</button><span class="msg" id="policy-msg"></span></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="detail-modal" class="modal hidden">
+    <div class="modal-body">
+      <button class="modal-close" id="modal-close">×</button>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
