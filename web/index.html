@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>内容审批工作流 · Content Approval</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232f54eb'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E审%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">审</span>
+      <div class="brand-text">
+        <h1>内容审批工作流</h1>
+        <span class="brand-sub">Go 标准库 API · JSON 文件存储 · 本地 Mock 模型 · 原生无框架页面</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="role-switch" role="tablist" aria-label="切换工作身份">
+        <button type="button" class="role-btn" data-role="editor" role="tab">编辑</button>
+        <button type="button" class="role-btn" data-role="reviewer" role="tab">审阅人</button>
+      </div>
+      <label class="user-box">
+        <span>当前身份姓名</span>
+        <input id="userName" type="text" maxlength="20" autocomplete="off" placeholder="姓名">
+      </label>
+      <button type="button" class="btn ghost" id="resetBtn" title="清空当前状态并恢复内置演示数据">重置演示数据</button>
+      <a class="btn ghost" href="/api/health" target="_blank" rel="noopener">API 健康检查</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <h2>文章列表</h2>
+        <button type="button" class="btn primary small" id="newArticleBtn">＋ 新建文章</button>
+      </div>
+      <ul class="article-list" id="articleList" aria-label="文章列表"></ul>
+      <div class="sidebar-foot">
+        <div class="flow-mini">
+          <span class="flow-step" data-status="draft">草稿</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-step" data-status="submitted">待审阅</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-step" data-status="approved">通过</span>
+        </div>
+        <p class="sidebar-note">退回 / 要求补充后可继续修改并重新提交；意见、版本、状态全程留痕。</p>
+      </div>
+    </aside>
+
+    <main class="workspace" id="workspace" aria-live="polite"></main>
+  </div>
+
+  <div class="modal-root" id="modalRoot"></div>
+  <div class="toast-root" id="toastRoot" aria-live="assertive"></div>
+
+  <script src="/js/util.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/render.js"></script>
+  <script src="/js/modals.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# 运行时 JSON 文件存储（首次启动自动播种演示数据）
+/data/
+*.json.tmp
+
+# 本地构建产物
+/wf
+/contentapproval
+/bin/
+
+# 系统/编辑器杂项
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Python 辅助脚本缓存
+__pycache__/
+*.pyc
