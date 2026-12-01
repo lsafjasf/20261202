@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>会议未决问题追踪</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>会议未决问题追踪</h1>
+    <p class="sub">导入会议记录，自动提取未回答问题；跨会议合并追踪，保留完整历史。</p>
+  </header>
+
+  <section class="card">
+    <h2>导入会议记录</h2>
+    <input id="meeting-title" type="text" placeholder="会议标题，如：2026-12-02 周会">
+    <textarea id="meeting-content" rows="8"
+      placeholder="粘贴会议记录。每行一个问题，可带 @负责人 或 负责人：张三。以 ? 或 ？结尾、或包含疑问词的行会被识别为未决问题。"></textarea>
+    <button id="import-btn">导入并提取问题</button>
+    <span id="import-msg" class="msg"></span>
+  </section>
+
+  <section class="card">
+    <h2>未决问题列表
+      <span class="filters">
+        <button class="filter active" data-filter="all">全部</button>
+        <button class="filter" data-filter="open">待办</button>
+        <button class="filter" data-filter="closed">已关闭</button>
+      </span>
+    </h2>
+    <div id="question-list"></div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
