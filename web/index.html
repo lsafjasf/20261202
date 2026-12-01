@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>重复待办识别</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>重复待办识别</h1>
+      <p class="subtitle">扫描任务列表，识别标题或上下文高度相似的任务并给出合并建议</p>
+    </div>
+    <div class="topbar-actions">
+      <span id="scanTime" class="scan-time"></span>
+      <button id="scanBtn" class="btn primary" type="button">重新扫描</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats" id="stats" aria-label="扫描统计"></section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-filter="pending" role="tab" type="button">待处理 <span class="badge" id="count-pending">0</span></button>
+      <button class="tab" data-filter="merged" role="tab" type="button">已合并 <span class="badge" id="count-merged">0</span></button>
+      <button class="tab" data-filter="kept" role="tab" type="button">已保留 <span class="badge" id="count-kept">0</span></button>
+      <button class="tab" data-filter="ignored" role="tab" type="button">不重复 <span class="badge" id="count-ignored">0</span></button>
+    </nav>
+
+    <section id="groupList" class="group-list" aria-live="polite"></section>
+    <p id="emptyState" class="empty-state" hidden>当前分类下没有重复任务组。</p>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
