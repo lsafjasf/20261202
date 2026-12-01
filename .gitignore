@@ -1,0 +1,12 @@
+# Runtime JSON state (created by the server)
+/data/agendas/*.json
+/data/agendas/.tmp-*
+/data/*.json
+
+# Build artifacts
+/meeting-agenda
+/agenda-server
+
+# Editor / OS
+.DS_Store
+*.swp

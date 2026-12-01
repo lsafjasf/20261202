@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>会议议程生成器 · Meeting Agenda Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">议</span>
+      <div>
+        <h1>会议议程生成器</h1>
+        <p>选择目标 · 参会人 · 资料，一键生成时间安排与讨论目标</p>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span class="badge badge-model" id="modelBadge">本地 Mock 模型</span>
+      <span class="badge badge-ok" id="healthBadge"><span class="dot"></span>服务正常</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ============ 左侧：输入配置 ============ -->
+    <aside class="panel config-panel" aria-label="会议配置">
+      <section class="card">
+        <h2 class="card-title"><span class="step-no">1</span>会议设置</h2>
+        <label class="field">
+          <span class="field-label">会议目标</span>
+          <select id="goalSelect"></select>
+          <small class="field-hint" id="goalHint"></small>
+        </label>
+        <label class="field">
+          <span class="field-label">会议开始时间</span>
+          <input type="datetime-local" id="startAt" />
+        </label>
+        <label class="field">
+          <span class="field-label">议程标题（可选）</span>
+          <input type="text" id="agendaTitleInput" maxlength="60" placeholder="例如：Q3 产品方案决策会" />
+        </label>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title"><span class="step-no">2</span>参会人 <span class="count-pill" id="attendeeCount">0</span></h2>
+        <div class="dynamic-list" id="attendeeList"></div>
+        <button type="button" class="btn btn-ghost btn-block" id="addAttendeeBtn">＋ 添加参会人</button>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title"><span class="step-no">3</span>待讨论资料 <span class="count-pill" id="materialCount">0</span></h2>
+        <div class="dynamic-list" id="materialList"></div>
+        <button type="button" class="btn btn-ghost btn-block" id="addMaterialBtn">＋ 添加资料</button>
+      </section>
+
+      <div class="generate-wrap">
+        <button type="button" class="btn btn-primary btn-lg btn-block" id="generateBtn">
+          <span class="btn-label">生成议程</span>
+          <span class="spinner" hidden></span>
+        </button>
+        <p class="form-note">生成后修改参会人 / 资料 / 目标会自动重算时长；锁定的议题保持不动并提示超时。</p>
+      </div>
+
+      <details class="card dev-card">
+        <summary>故障演练与模型记录</summary>
+        <label class="switch-row">
+          <input type="checkbox" id="faultToggle" />
+          <span>注入「保存失败」（模拟 JSON 写入错误）</span>
+        </label>
+        <div class="dev-actions">
+          <button type="button" class="btn btn-small btn-ghost" id="refreshCallsBtn">查看 Mock 调用记录</button>
+        </div>
+        <pre class="calls-log" id="callsLog" hidden></pre>
+      </details>
+    </aside>
+
+    <!-- ============ 右侧：议程编排 ============ -->
+    <section class="workspace" aria-label="议程编排">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon" aria-hidden="true">📋</div>
+        <h2>还没有议程</h2>
+        <p>在左侧选择会议目标、添加参会人与待讨论资料，<br />点击「生成议程」即可得到时间安排、每项讨论目标与总时长。</p>
+      </div>
+
+      <div id="agendaPanel" hidden>
+        <section class="card agenda-head-card">
+          <div class="agenda-head-row">
+            <h2 id="agendaTitleView">会议议程</h2>
+            <span class="badge badge-goal" id="agendaGoalBadge"></span>
+          </div>
+          <div class="agenda-meta" id="agendaMeta"></div>
+
+          <div class="summary-strip">
+            <div class="stat">
+              <span class="stat-label">议题</span>
+              <strong class="stat-value" id="statItemCount">0</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">总时长</span>
+              <strong class="stat-value" id="statTotal">0 分钟</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">目标时长</span>
+              <strong class="stat-value" id="statPlanned">0 分钟</strong>
+            </div>
+            <div class="stat">
+              <span class="stat-label">时间安排</span>
+              <strong class="stat-value stat-time" id="statRange">--:--</strong>
+            </div>
+            <div class="stat stat-badge-wrap">
+              <span class="overtime-badge" id="overtimeBadge" hidden></span>
+            </div>
+          </div>
+          <div class="duration-track"><div class="duration-fill" id="durationFill"></div></div>
+
+          <div class="warning-box" id="warningBox" hidden>
+            <strong>重算提示</strong>
+            <ul id="warningList"></ul>
+          </div>
+
+          <div class="save-error" id="saveErrorBox" hidden role="alert">
+            <div class="save-error-text">
+              <strong>保存失败，当前编排已完整保留</strong>
+              <p id="saveErrorMessage"></p>
+            </div>
+            <button type="button" class="btn btn-danger" id="retrySaveBtn">重新提交保存</button>
+          </div>
+        </section>
+
+        <section class="card items-card">
+          <div class="items-head">
+            <h2 class="card-title">议程编排</h2>
+            <span class="items-hint">可直接改标题 / 讨论目标 / 时长；点 🔒 锁定后重算不会移动它</span>
+          </div>
+          <ol class="item-list" id="itemList"></ol>
+
+          <form class="add-item-form" id="addItemForm">
+            <input type="text" id="newItemTitle" placeholder="新议题标题（必填）" maxlength="80" required />
+            <input type="text" id="newItemGoal" placeholder="该议题的讨论目标（可选）" maxlength="160" />
+            <label class="duration-input-wrap">
+              <input type="number" id="newItemDuration" min="1" max="240" step="1" value="10" />
+              <span>分钟</span>
+            </label>
+            <button type="submit" class="btn btn-primary">＋ 添加议题</button>
+          </form>
+        </section>
+
+        <section class="card action-card">
+          <div class="action-row">
+            <button type="button" class="btn btn-secondary" id="copyBtn">📋 复制议程</button>
+            <button type="button" class="btn btn-primary btn-lg" id="saveBtn">💾 保存议程</button>
+            <span class="save-state" id="saveStateText">尚未保存到 JSON 状态文件</span>
+          </div>
+        </section>
+      </div>
+
+      <section class="card saved-card">
+        <div class="items-head">
+          <h2 class="card-title">已保存议程（JSON 状态）</h2>
+          <button type="button" class="btn btn-small btn-ghost" id="refreshSavedBtn">刷新列表</button>
+        </div>
+        <div class="saved-list" id="savedList"></div>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
