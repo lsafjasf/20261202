@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>课程版本影响中心</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="课程版本影响中心首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+          <path d="M5 17V9m7 8V5m7 12v-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M3 19h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <strong>版本雷达</strong>
+        <small>Course Change Review</small>
+      </span>
+    </a>
+    <div class="topbar-center">
+      <span class="model-status" id="model-status">
+        <span class="status-dot"></span>
+        <span>本地模型连接中</span>
+      </span>
+      <span class="topbar-divider"></span>
+      <span class="topbar-context">课程运营 · 影响评审</span>
+    </div>
+    <div class="reviewer">
+      <div class="reviewer-copy">
+        <span>当前负责人</span>
+        <strong>林岚</strong>
+      </div>
+      <span class="avatar avatar-dark">林</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">CURRICULUM IMPACT REVIEW</p>
+        <h1>课程版本影响中心</h1>
+        <p class="heading-note">对照课程版本，沿先修关系识别真实影响，再确认范围并派发更新任务。</p>
+      </div>
+      <div class="heading-meta">
+        <span class="meta-label">数据持久化</span>
+        <span class="meta-value"><span class="status-dot status-dot-idle"></span> JSON 实时保存</span>
+      </div>
+    </section>
+
+    <section class="version-console" aria-label="课程与版本选择">
+      <div class="console-field course-field">
+        <label for="course-select">课程</label>
+        <select id="course-select"></select>
+        <span class="course-code" id="course-code">DA-301</span>
+      </div>
+      <div class="console-field">
+        <label for="from-version">旧版本</label>
+        <select id="from-version"></select>
+      </div>
+      <span class="version-arrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+          <path d="M5 12h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <div class="console-field">
+        <label for="to-version">新版本</label>
+        <select id="to-version"></select>
+      </div>
+      <button class="button button-primary analyze-button" id="analyze-button" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+          <path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>重新对照</span>
+      </button>
+      <div class="console-state">
+        <span class="review-state-pill" id="review-state-pill">评审中</span>
+        <span class="console-updated" id="console-updated"></span>
+      </div>
+    </section>
+
+    <section class="metric-grid" id="metric-grid" aria-label="影响概览">
+      <div class="metric-card metric-added">
+        <span class="metric-icon">＋</span>
+        <div class="metric-copy"><strong id="metric-added">–</strong><span>新增章节</span></div>
+        <small>新版独有</small>
+      </div>
+      <div class="metric-card metric-deleted">
+        <span class="metric-icon">－</span>
+        <div class="metric-copy"><strong id="metric-deleted">–</strong><span>删除章节</span></div>
+        <small>已学记录保留</small>
+      </div>
+      <div class="metric-card metric-rewritten">
+        <span class="metric-icon">↻</span>
+        <div class="metric-copy"><strong id="metric-rewritten">–</strong><span>改写章节</span></div>
+        <small>内容或资料变化</small>
+      </div>
+      <div class="metric-card metric-propagated">
+        <span class="metric-icon">⌁</span>
+        <div class="metric-copy"><strong id="metric-propagated">–</strong><span>先修传播</span></div>
+        <small>下游自动识别</small>
+      </div>
+      <div class="metric-card metric-impact">
+        <span class="metric-icon">◷</span>
+        <div class="metric-copy"><strong id="metric-lessons">–</strong><span>受影响课时</span></div>
+        <small id="metric-practices">练习 – 项</small>
+      </div>
+      <div class="metric-card metric-people">
+        <span class="metric-icon">◎</span>
+        <div class="metric-copy"><strong id="metric-learners">–</strong><span>已学学员</span></div>
+        <small id="metric-arrangements">班次 – 个</small>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="contrast-panel" aria-labelledby="contrast-title">
+        <header class="panel-heading contrast-heading">
+          <div>
+            <div class="section-kicker">VERSION DIFF</div>
+            <h2 id="contrast-title">版本对照</h2>
+            <p>旧版与新版的章节级差异，先修传播项已自动展开。</p>
+          </div>
+          <div class="version-legend">
+            <div class="legend-version">
+              <span class="legend-swatch swatch-old"></span>
+              <div><small>旧版</small><strong id="legend-from">–</strong></div>
+            </div>
+            <div class="legend-version">
+              <span class="legend-swatch swatch-new"></span>
+              <div><small>新版</small><strong id="legend-to">–</strong></div>
+            </div>
+          </div>
+        </header>
+
+        <div class="filter-bar">
+          <div class="filter-chips" id="filter-chips" role="group" aria-label="章节类型筛选">
+            <button class="filter-chip is-active" data-filter="all" type="button">全部 <span>0</span></button>
+            <button class="filter-chip" data-filter="added" type="button">新增 <span>0</span></button>
+            <button class="filter-chip" data-filter="deleted" type="button">删除 <span>0</span></button>
+            <button class="filter-chip" data-filter="rewritten" type="button">改写 <span>0</span></button>
+            <button class="filter-chip" data-filter="propagated" type="button">先修传播 <span>0</span></button>
+            <button class="filter-chip filter-excluded" data-filter="excluded" type="button">已排除 <span>0</span></button>
+          </div>
+          <span class="comparison-id" id="comparison-id">对照生成中</span>
+        </div>
+
+        <div class="change-list" id="change-list" aria-live="polite"></div>
+      </section>
+
+      <aside class="review-column" aria-label="评审流程与任务">
+        <section class="workflow-card" id="workflow-card">
+          <header class="workflow-heading">
+            <div>
+              <div class="section-kicker">REVIEW FLOW</div>
+              <h2>评审进度</h2>
+            </div>
+            <span class="workflow-status" id="workflow-status">评审中</span>
+          </header>
+          <div class="stepper" id="stepper">
+            <div class="step is-done" data-step="compare">
+              <span class="step-index">1</span>
+              <div><strong>版本对照</strong><small>差异与先修链已计算</small></div>
+            </div>
+            <div class="step" data-step="confirm">
+              <span class="step-index">2</span>
+              <div><strong>确认影响范围</strong><small>排除误报后锁定范围</small></div>
+            </div>
+            <div class="step" data-step="tasks">
+              <span class="step-index">3</span>
+              <div><strong>生成更新任务</strong><small>指派责任人与截止日期</small></div>
+            </div>
+          </div>
+
+          <div class="impact-overview">
+            <div class="overview-title">
+              <span>当前有效影响</span>
+              <strong id="affected-count">0 个章节</strong>
+            </div>
+            <div class="overview-grid">
+              <div><strong id="overview-lessons">0</strong><span>课时</span></div>
+              <div><strong id="overview-practices">0</strong><span>练习</span></div>
+              <div><strong id="overview-arrangements">0</strong><span>班次</span></div>
+              <div><strong id="overview-owners">0</strong><span>负责人</span></div>
+            </div>
+            <p class="exclusion-note" id="exclusion-note">尚无排除项</p>
+          </div>
+
+          <div class="primary-actions" id="primary-actions"></div>
+          <div class="undo-bar" id="undo-bar" hidden>
+            <div>
+              <span>最近操作</span>
+              <strong id="last-action-text">–</strong>
+            </div>
+            <button class="button button-ghost button-small" id="undo-button" type="button">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+                <path d="M9 7 5 11l4 4M5 11h8a6 6 0 1 1 0 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              撤销
+            </button>
+          </div>
+          <div class="action-hint" id="action-hint">确认后仍可通过撤销回退本次操作。</div>
+        </section>
+
+        <section class="tasks-card" id="tasks-card">
+          <header class="tasks-heading">
+            <div>
+              <div class="section-kicker">UPDATE TASKS</div>
+              <h2>更新任务</h2>
+            </div>
+            <span class="task-count" id="task-count">0</span>
+          </header>
+          <div class="tasks-list" id="tasks-list">
+            <div class="empty-task">
+              <span class="empty-task-icon">◷</span>
+              <strong>尚未生成任务</strong>
+              <small>确认影响范围后，按章节与负责人生成任务。</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="history-card">
+          <button class="history-toggle" id="history-toggle" type="button" aria-expanded="false">
+            <span>操作记录</span>
+            <span class="history-chevron">⌄</span>
+          </button>
+          <ol class="history-list" id="history-list" hidden></ol>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <dialog class="exclude-dialog" id="exclude-dialog">
+    <form method="dialog" id="exclude-form">
+      <div class="dialog-icon">!</div>
+      <h3>排除误报</h3>
+      <p>将 <strong id="exclude-chapter-title">当前章节</strong> 从本次影响范围中移除。版本对照仍会保留，之后可撤销。</p>
+      <label for="exclude-reason">排除原因</label>
+      <textarea id="exclude-reason" rows="3" placeholder="例如：该章节仅内部参考，不进入本期交付"></textarea>
+      <div class="dialog-actions">
+        <button class="button button-ghost" value="cancel" type="button" id="exclude-cancel">取消</button>
+        <button class="button button-danger" value="confirm" type="submit">确认排除</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-mark" id="toast-mark">✓</span>
+    <span id="toast-message">操作成功</span>
+    <button id="toast-action" type="button" hidden>撤销</button>
+    <button class="toast-close" id="toast-close" type="button" aria-label="关闭">×</button>
+  </div>
+
+  <div class="loading-layer" id="loading-layer" hidden>
+    <div class="loading-card"><span class="spinner"></span><strong>正在读取最新状态…</strong></div>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1111 @@
+{
+  "courses": [
+    {
+      "id": "course-data-insight",
+      "title": "数据分析师进阶",
+      "description": "面向已有数据基础的分析师，训练口径治理、可视化表达与实验设计能力。",
+      "code": "DA-301",
+      "ownerId": "p-lin",
+      "versions": [
+        {
+          "id": "v-2025-fall",
+          "label": "2025 秋季版",
+          "note": "以固定报表和基础 SQL 为主线。",
+          "releasedAt": "2025-09-01",
+          "status": "archived",
+          "chapters": [
+            {
+              "key": "data-foundation",
+              "title": "数据基础与指标体系",
+              "summary": "从业务问题出发，建立统一、可追踪的指标口径。",
+              "objectives": [
+                "区分原子指标与派生指标",
+                "绘制指标口径树",
+                "识别常见口径陷阱"
+              ],
+              "contentHash": "df-2025-1",
+              "ownerId": "p-zhou",
+              "duration": 90,
+              "prerequisites": null,
+              "materials": [
+                {
+                  "id": "m-df-guide",
+                  "title": "指标体系讲义",
+                  "type": "讲义",
+                  "status": "active",
+                  "url": "/resources/m-df-guide"
+                },
+                {
+                  "id": "m-df-dashboard",
+                  "title": "经营看板样例",
+                  "type": "案例",
+                  "status": "active",
+                  "url": "/resources/m-df-dashboard"
+                }
+              ],
+              "lessons": [
+                {
+                  "id": "l-df-01",
+                  "title": "指标口径工作坊",
+                  "date": "2025-09-10",
+                  "time": "19:00",
+                  "duration": 90,
+                  "ownerId": "p-zhou",
+                  "status": "已排课"
+                }
+              ],
+              "practices": [
+                {
+                  "id": "x-df-01",
+                  "title": "为一个业务域梳理指标树",
+                  "type": "作业",
+                  "due": "2025-09-17",
+                  "ownerId": "p-yan",
+                  "status": "待提交"
+                }
+              ]
+            },
+            {
+              "key": "sql-analysis",
+              "title": "SQL 分析与固定口径",
+              "summary": "用 SQL 完成留存、漏斗和固定报表分析。",
+              "objectives": [
+                "编写可复用分析 SQL",
+                "核对查询与业务口径",
+                "解释结果异常"
+              ],
+              "contentHash": "sql-2025-1",
+              "ownerId": "p-su",
+              "duration": 120,
+              "prerequisites": [
+                "data-foundation"
+              ],
+              "materials": [
+                {
+                  "id": "m-sql-quickref",
+                  "title": "SQL 函数速查卡",
+                  "type": "速查卡",
+                  "status": "active",
+                  "url": "/resources/m-sql-quickref"
+                },
+                {
+                  "id": "m-sql-lab",
+                  "title": "留存分析实验数据",
+                  "type": "数据集",
+                  "status": "active",
+                  "url": "/resources/m-sql-lab"
+                }
+              ],
+              "lessons": [
+                {
+                  "id": "l-sql-01",
+                  "title": "分析 SQL 精讲",
+                  "date": "2025-09-17",
+                  "time": "19:00",
+                  "duration": 60,
+                  "ownerId": "p-su",
+                  "status": "已排课"
+                },
+                {
+                  "id": "l-sql-02",
+                  "title": "留存漏斗实战",
+                  "date": "2025-09-24",
+                  "time": "19:00",
+                  "duration": 60,
+                  "ownerId": "p-su",
+                  "status": "已排课"
+                }
+              ],
+              "practices": [
+                {
+                  "id": "x-sql-01",
+                  "title": "复现周留存漏斗",
+                  "type": "实验",
+                  "due": "2025-10-01",
+                  "ownerId": "p-yan",
+                  "status": "待提交"
+                }
+              ]
+            },
+            {
+              "key": "visualization",
+              "title": "可视化叙事",
+              "summary": "选择合适图表，把分析结论变成可行动的叙事。",
+              "objectives": [
+                "匹配图表与分析任务",
+                "构建结论优先的页面",
+                "完成一次数据故事汇报"
+              ],
+              "contentHash": "viz-2025-1",
+              "ownerId": "p-zhou",
+              "duration": 90,
+              "prerequisites": [
+                "sql-analysis"
+              ],
+              "materials": [
+                {
+                  "id": "m-viz-guide",
+                  "title": "图表选择手册",
+                  "type": "手册",
+                  "status": "active",
+                  "url": "/resources/m-viz-guide"
+                },
+                {
+                  "id": "m-viz-story",
+                  "title": "优秀数据故事拆解",
+                  "type": "案例",
+                  "status": "active",
+                  "url": "/resources/m-viz-story"
+                }
+              ],
+              "lessons": [
+                {
+                  "id": "l-viz-01",
+                  "title": "数据故事评审会",
+                  "date": "2025-10-15",
+                  "time": "19:00",
+                  "duration": 90,
+                  "ownerId": "p-zhou",
+                  "status": "已排课"
+                }
+              ],
+              "practices": [
+                {
+                  "id": "x-viz-01",
+                  "title": "制作一页指标复盘",
+                  "type": "作品",
+                  "due": "2025-10-22",
+                  "ownerId": "p-yan",
+                  "status": "待提交"
+                }
+              ]
+            },
+            {
+              "key": "modeling",
+              "title": "预测模型入门",
+              "summary": "理解特征、训练和评估，完成一个可解释的基线模型。",
+              "objectives": [
+                "划分训练与验证数据",
+                "解释模型评估指标",
+                "识别过拟合风险"
+              ],
+              "contentHash": "model-2025-1",
+              "ownerId": "p-gu",
+              "duration": 150,
+              "prerequisites": [
+                "sql-analysis"
+              ],
+              "materials": [
+                {
+                  "id": "m-model-feature",
+                  "title": "特征卡设计模板",
+                  "type": "模板",
+                  "status": "active",
+                  "url": "/resources/m-model-feature"
+                },
+                {
+                  "id": "m-model-notebook",
+                  "title": "流失预测 Notebook",
+                  "type": "实验",
+                  "status": "active",
+                  "url": "/resources/m-model-notebook"
+                }
+              ],
+              "lessons": [
+                {
+                  "id": "l-model-01",
+                  "title": "从问题到特征",
+                  "date": "2025-10-29",
+                  "time": "19:00",
+                  "duration": 75,
+                  "ownerId": "p-gu",
+                  "status": "已排课"
+                },
+                {
+                  "id": "l-model-02",
+                  "title": "模型评估门诊",
+                  "date": "2025-11-05",
+                  "time": "19:00",
+                  "duration": 75,
+                  "ownerId": "p-gu",
+                  "status": "已排课"
+                }
+              ],
+              "practices": [
+                {
+                  "id": "x-model-01",
+                  "title": "完成流失预测基线",
+                  "type": "项目",
+                  "due": "2025-11-19",
+                  "ownerId": "p-yan",
+                  "status": "待提交"
+                }
+              ]
+            },
+            {
+              "key": "legacy-report",
+              "title": "旧版报表专题",
+              "summary": "维护历史经营报表，并处理月末固定取数需求。",
+              "objectives": [
+                "维护旧版报表模板",
+                "完成月度取数检查"
+              ],
+              "contentHash": "legacy-2025-1",
+              "ownerId": "p-su",
+              "duration": 60,
+              "prerequisites": [
+                "sql-analysis"
+              ],
+              "materials": [
+                {
+                  "id": "m-legacy-report",
+                  "title": "旧版报表操作手册",
+                  "type": "手册",
+                  "status": "active",
+                  "url": "/resources/m-legacy-report"
+                }
+              ],
+              "lessons": [
+                {
+                  "id": "l-legacy-01",
+                  "title": "历史报表维护答疑",
+                  "date": "2025-11-12",
+                  "time": "19:00",
+                  "duration": 60,
+                  "ownerId": "p-su",
+                  "status": "已排课"
+                }
+              ],
+              "practices": [
+                {
+                  "id": "x-legacy-01",
+                  "title": "修复一张旧版月报",
+                  "type": "作业",
+                  "due": "2025-11-19",
+                  "ownerId": "p-yan",
+                  "status": "待提交"
+                }
+              ]
+            },
+            {
+              "key": "capstone",
+              "title": "结业项目：经营分析",
+              "summary": "围绕真实经营问题完成端到端分析并答辩。",
+              "objectives": [
+                "定义可验证的业务问题",
+                "组合使用分析与可视化",
+                "完成结论答辩"
+              ],
+              "contentHash": "cap-2025-1",
+              "ownerId": "p-lin",
+              "duration": 180,
+              "prerequisites": [
+                "visualization",
+                "modeling"
+              ],
+              "materials": [
+                {
+                  "id": "m-cap-brief",
+                  "title": "结业项目任务书",
+                  "type": "任务书",
+                  "status": "active",
+                  "url": "/resources/m-cap-brief"
+                },
+                {
+                  "id": "m-cap-rubric",
+                  "title": "答辩评分表",
+                  "type": "量表",
+                  "status": "active",
+                  "url": "/resources/m-cap-rubric"
+                }
+              ],
+              "lessons": [
+                {
+                  "id": "l-cap-01",
+                  "title": "结业项目答辩",
+                  "date": "2025-12-10",
+                  "time": "19:00",
+                  "duration": 180,
+                  "ownerId": "p-lin",
+                  "status": "已排课"
+                }
+              ],
+              "practices": [
+                {
+                  "id": "x-cap-01",
+                  "title": "提交经营分析报告",
+                  "type": "项目",
+                  "due": "2025-12-03",
+                  "ownerId": "p-yan",
+                  "status": "待提交"
+                }
+              ]
+            }
+          ],
+          "cohorts": [
+            {
+              "id": "c-fall-a",
+              "name": "2025 秋季 · 周三班",
+              "ownerId": "p-hao",
+              "learners": 24,
+              "schedule": "每周三 19:00 · 直播",
+              "status": "进行中",
+              "chapterKeys": [
+                "data-foundation",
+                "sql-analysis",
+                "visualization",
+                "modeling",
+                "legacy-report",
+                "capstone"
+              ]
+            },
+            {
+              "id": "c-fall-b",
+              "name": "2025 秋季 · 周末班",
+              "ownerId": "p-hao",
+              "learners": 18,
+              "schedule": "每周六 09:30 · 混合",
+              "status": "进行中",
+              "chapterKeys": [
+                "data-foundation",
+                "sql-analysis",
+                "visualization",
+                "modeling",
+                "legacy-report",
+                "capstone"
+              ]
+            }
+          ],
+          "progress": [
+            {
+              "id": "lp-01",
+              "cohortId": "c-fall-a",
+              "learner": "陈可",
+              "chapterKey": "data-foundation",
+              "completedAt": "2025-09-12",
+              "status": "completed"
+            },
+            {
+              "id": "lp-02",
+              "cohortId": "c-fall-a",
+              "learner": "赵一",
+              "chapterKey": "sql-analysis",
+              "completedAt": "2025-09-26",
+              "status": "completed"
+            },
+            {
+              "id": "lp-03",
+              "cohortId": "c-fall-a",
+              "learner": "孙禾",
+              "chapterKey": "visualization",
+              "completedAt": "2025-10-18",
+              "status": "completed"
+            },
+            {
+              "id": "lp-04",
+              "cohortId": "c-fall-a",
+              "learner": "钱多多",
+              "chapterKey": "legacy-report",
+              "completedAt": "2025-11-05",
+              "status": "completed"
+            },
+            {
+              "id": "lp-05",
+              "cohortId": "c-fall-b",
+              "learner": "林溪",
+              "chapterKey": "data-foundation",
+              "completedAt": "2025-09-14",
+              "status": "completed"
+            },
+            {
+              "id": "lp-06",
+              "cohortId": "c-fall-b",
+              "learner": "何一",
+              "chapterKey": "sql-analysis",
+              "completedAt": "2025-09-28",
+              "status": "completed"
+            },
+            {
+              "id": "lp-07",
+              "cohortId": "c-fall-b",
+              "learner": "白榆",
+              "chapterKey": "legacy-report",
+              "completedAt": "2025-11-09",
+              "status": "completed"
+            },
+            {
+              "id": "lp-08",
+              "cohortId": "c-fall-b",
+              "learner": "周然",
+              "chapterKey": "visualization",
+              "completedAt": "2025-10-20",
+              "status": "completed"
+            }
+          ]
+        },
+        {
+          "id": "v-2026-spring",
+          "label": "2026 春季版",
+          "note": "强化口径治理，新增实验设计，调整结业项目路径。",
+          "releasedAt": "2026-02-16",
+          "status": "published",
+          "chapters": [
+            {
+              "key": "data-foundation",
+              "title": "数据基础与指标体系",
+              "summary": "从业务问题出发，建立可评审、可追踪、可演进的指标口径。",
+              "objectives": [
+                "区分原子指标与派生指标",
+                "绘制指标口径树",
+                "建立指标变更日志"
+              ],
+              "contentHash": "df-2026-2",
+              "ownerId": "p-zhou",
+              "duration": 90,
+              "prerequisites": null,
+              "materials": [
+                {
+                  "id": "m-df-guide",
+                  "title": "指标体系讲义（2026）",
+                  "type": "讲义",
+                  "status": "active",
+                  "url": "/resources/m-df-guide"
+                },
+                {
+                  "id": "m-df-dashboard",
+                  "title": "经营看板样例",
+                  "type": "案例",
+                  "status": "active",
+                  "url": "/resources/m-df-dashboard"
+                },
+                {
+                  "id": "m-df-change",
+                  "title": "指标变更记录模板",
+                  "type": "模板",
+                  "status": "active",
+                  "url": "/resources/m-df-change"
+                }
+              ],
+              "lessons": [
+                {
+                  "id": "l-df-01",
+                  "title": "指标口径评审工作坊",
+                  "date": "2026-02-25",
+                  "time": "19:00",
+                  "duration": 90,
+                  "ownerId": "p-zhou",
+                  "status": "已排课"
+                }
+              ],
+              "practices": [
+                {
+                  "id": "x-df-01",
+                  "title": "提交指标树与变更日志",
+                  "type": "作业",
+                  "due": "2026-03-04",
+                  "ownerId": "p-yan",
+                  "status": "待提交"
+                }
+              ]
+            },
+            {
+              "key": "sql-analysis",
+              "title": "SQL 分析与数据口径",
+              "summary": "从查询技巧转向口径治理，确保分析结果可复现、可审计。",
+              "objectives": [
+                "编写可复用分析 SQL",
+                "设计口径校验流程",
+                "定位跨表口径偏差"
+              ],
+              "contentHash": "sql-2026-2",
+              "ownerId": "p-su",
+              "duration": 120,
+              "prerequisites": [
+                "data-foundation"
+              ],
+              "materials": [
+                {
+                  "id": "m-sql-quickref",
+                  "title": "SQL 函数速查卡（旧）",
+                  "type": "速查卡",
+                  "status": "disabled",
+                  "url": "/resources/m-sql-quickref"
+                },
+                {
+                  "id": "m-sql-lab",
+                  "title": "留存分析实验数据",
+                  "type": "数据集",
+                  "status": "active",
+                  "url": "/resources/m-sql-lab"
+                },
+                {
+                  "id": "m-sql-caliber",
+                  "title": "口径校验清单",
+                  "type": "清单",
+                  "status": "active",
+                  "url": "/resources/m-sql-caliber"
+                }
+              ],
+              "lessons": [
+                {
+                  "id": "l-sql-01",
+                  "title": "分析 SQL 与口径校验",
+                  "date": "2026-03-04",
+                  "time": "19:00",
+                  "duration": 60,
+                  "ownerId": "p-su",
+                  "status": "已排课"
+                },
+                {
+                  "id": "l-sql-02",
+                  "title": "留存漏斗审计",
+                  "date": "2026-03-11",
+                  "time": "19:00",
+                  "duration": 60,
+                  "ownerId": "p-su",
+                  "status": "已排课"
+                }
+              ],
+              "practices": [
+                {
+                  "id": "x-sql-01",
+                  "title": "提交留存口径审计报告",
+                  "type": "实验",
+                  "due": "2026-03-18",
+                  "ownerId": "p-yan",
+                  "status": "待提交"
+                }
+              ]
+            },
+            {
+              "key": "visualization",
+              "title": "可视化叙事",
+              "summary": "选择合适图表，把分析结论变成可行动的叙事。",
+              "objectives": [
+                "匹配图表与分析任务",
+                "构建结论优先的页面",
+                "完成一次数据故事汇报"
+              ],
+              "contentHash": "viz-2025-1",
+              "ownerId": "p-zhou",
+              "duration": 90,
+              "prerequisites": [
+                "sql-analysis"
+              ],
+              "materials": [
+                {
+                  "id": "m-viz-guide",
+                  "title": "图表选择手册",
+                  "type": "手册",
+                  "status": "active",
+                  "url": "/resources/m-viz-guide"
+                },
+                {
+                  "id": "m-viz-story",
+                  "title": "优秀数据故事拆解",
+                  "type": "案例",
+                  "status": "active",
+                  "url": "/resources/m-viz-story"
+                }
+              ],
+              "lessons": [
+                {
+                  "id": "l-viz-01",
+                  "title": "数据故事评审会",
+                  "date": "2026-03-25",
+                  "time": "19:00",
+                  "duration": 90,
+                  "ownerId": "p-zhou",
+                  "status": "已排课"
+                }
+              ],
+              "practices": [
+                {
+                  "id": "x-viz-01",
+                  "title": "制作一页指标复盘",
+                  "type": "作品",
+                  "due": "2026-04-01",
+                  "ownerId": "p-yan",
+                  "status": "待提交"
+                }
+              ]
+            },
+            {
+              "key": "modeling",
+              "title": "预测模型入门",
+              "summary": "理解特征、训练和评估，完成一个可解释的基线模型。",
+              "objectives": [
+                "划分训练与验证数据",
+                "解释模型评估指标",
+                "识别过拟合风险"
+              ],
+              "contentHash": "model-2025-1",
+              "ownerId": "p-gu",
+              "duration": 150,
+              "prerequisites": [
+                "sql-analysis"
+              ],
+              "materials": [
+                {
+                  "id": "m-model-feature",
+                  "title": "特征卡设计模板",
+                  "type": "模板",
+                  "status": "active",
+                  "url": "/resources/m-model-feature"
+                },
+                {
+                  "id": "m-model-notebook",
+                  "title": "流失预测 Notebook",
+                  "type": "实验",
+                  "status": "active",
+                  "url": "/resources/m-model-notebook"
+                }
+              ],
+              "lessons": [
+                {
+                  "id": "l-model-01",
+                  "title": "从问题到特征",
+                  "date": "2026-04-08",
+                  "time": "19:00",
+                  "duration": 75,
+                  "ownerId": "p-gu",
+                  "status": "已排课"
+                },
+                {
+                  "id": "l-model-02",
+                  "title": "模型评估门诊",
+                  "date": "2026-04-15",
+                  "time": "19:00",
+                  "duration": 75,
+                  "ownerId": "p-gu",
+                  "status": "已排课"
+                }
+              ],
+              "practices": [
+                {
+                  "id": "x-model-01",
+                  "title": "完成流失预测基线",
+                  "type": "项目",
+                  "due": "2026-04-22",
+                  "ownerId": "p-yan",
+                  "status": "待提交"
+                }
+              ]
+            },
+            {
+              "key": "ab-testing",
+              "title": "实验设计与 A/B 测试",
+              "summary": "设计可解释的增长实验，正确读取显著性与业务收益。",
+              "objectives": [
+                "写出可证伪的实验假设",
+                "计算样本量",
+                "识别实验中的偏差"
+              ],
+              "contentHash": "ab-2026-1",
+              "ownerId": "p-gu",
+              "duration": 120,
+              "prerequisites": [
+                "sql-analysis"
+              ],
+              "materials": [
+                {
+                  "id": "m-ab-design",
+                  "title": "实验设计单",
+                  "type": "模板",
+                  "status": "active",
+                  "url": "/resources/m-ab-design"
+                },
+                {
+                  "id": "m-ab-cases",
+                  "title": "实验失败案例集",
+                  "type": "案例",
+                  "status": "active",
+                  "url": "/resources/m-ab-cases"
+                }
+              ],
+              "lessons": [
+                {
+                  "id": "l-ab-01",
+                  "title": "实验设计工作坊",
+                  "date": "2026-04-22",
+                  "time": "19:00",
+                  "duration": 60,
+                  "ownerId": "p-gu",
+                  "status": "已排课"
+                },
+                {
+                  "id": "l-ab-02",
+                  "title": "实验结果辩论会",
+                  "date": "2026-04-29",
+                  "time": "19:00",
+                  "duration": 60,
+                  "ownerId": "p-gu",
+                  "status": "已排课"
+                }
+              ],
+              "practices": [
+                {
+                  "id": "x-ab-01",
+                  "title": "设计一次首页改版实验",
+                  "type": "项目",
+                  "due": "2026-05-06",
+                  "ownerId": "p-yan",
+                  "status": "待提交"
+                }
+              ]
+            },
+            {
+              "key": "capstone",
+              "title": "结业项目：增长决策分析",
+              "summary": "围绕真实增长问题，完成从实验设计到决策建议的端到端答辩。",
+              "objectives": [
+                "定义可验证的业务问题",
+                "组合使用分析与实验证据",
+                "提交可执行的决策建议"
+              ],
+              "contentHash": "cap-2026-2",
+              "ownerId": "p-lin",
+              "duration": 180,
+              "prerequisites": [
+                "visualization",
+                "modeling",
+                "ab-testing"
+              ],
+              "materials": [
+                {
+                  "id": "m-cap-brief",
+                  "title": "结业项目任务书（2026）",
+                  "type": "任务书",
+                  "status": "active",
+                  "url": "/resources/m-cap-brief"
+                },
+                {
+                  "id": "m-cap-rubric",
+                  "title": "决策答辩评分表",
+                  "type": "量表",
+                  "status": "active",
+                  "url": "/resources/m-cap-rubric"
+                }
+              ],
+              "lessons": [
+                {
+                  "id": "l-cap-01",
+                  "title": "结业项目决策答辩",
+                  "date": "2026-05-20",
+                  "time": "19:00",
+                  "duration": 180,
+                  "ownerId": "p-lin",
+                  "status": "已排课"
+                }
+              ],
+              "practices": [
+                {
+                  "id": "x-cap-01",
+                  "title": "提交增长决策分析报告",
+                  "type": "项目",
+                  "due": "2026-05-13",
+                  "ownerId": "p-yan",
+                  "status": "待提交"
+                }
+              ]
+            }
+          ],
+          "cohorts": [
+            {
+              "id": "c-spring-a",
+              "name": "2026 春季 · 周三班",
+              "ownerId": "p-hao",
+              "learners": 28,
+              "schedule": "每周三 19:00 · 直播",
+              "status": "筹备中",
+              "chapterKeys": [
+                "data-foundation",
+                "sql-analysis",
+                "visualization",
+                "modeling",
+                "ab-testing",
+                "capstone"
+              ]
+            },
+            {
+              "id": "c-spring-b",
+              "name": "企业定制 · 增长分析班",
+              "ownerId": "p-hao",
+              "learners": 16,
+              "schedule": "每周五 14:00 · 线下",
+              "status": "已签约",
+              "chapterKeys": [
+                "data-foundation",
+                "sql-analysis",
+                "visualization",
+                "modeling",
+                "ab-testing",
+                "capstone"
+              ]
+            }
+          ],
+          "progress": []
+        }
+      ]
+    },
+    {
+      "id": "course-product-growth",
+      "title": "产品增长实验营",
+      "description": "通过真实增长案例掌握实验设计、指标拆解和迭代复盘。",
+      "code": "PG-204",
+      "ownerId": "p-lin",
+      "versions": [
+        {
+          "id": "pg-v1",
+          "label": "2025 基础版",
+          "note": "增长实验入门版本。",
+          "releasedAt": "2025-06-10",
+          "status": "archived",
+          "chapters": [
+            {
+              "key": "growth-metrics",
+              "title": "增长指标地图",
+              "summary": "从北极星指标到过程指标。",
+              "objectives": [
+                "识别北极星指标",
+                "搭建指标树"
+              ],
+              "contentHash": "pg-1",
+              "ownerId": "p-gu",
+              "duration": 90,
+              "prerequisites": null,
+              "materials": [
+                {
+                  "id": "m-growth-map",
+                  "title": "指标树模板",
+                  "type": "模板",
+                  "status": "active",
+                  "url": "/resources/m-growth-map"
+                }
+              ],
+              "lessons": [
+                {
+                  "id": "l-growth-map",
+                  "title": "指标地图工作坊",
+                  "date": "2025-07-03",
+                  "time": "19:00",
+                  "duration": 90,
+                  "ownerId": "p-gu",
+                  "status": "已排课"
+                }
+              ],
+              "practices": [
+                {
+                  "id": "x-growth-map",
+                  "title": "搭建产品指标树",
+                  "type": "作业",
+                  "due": "2025-07-10",
+                  "ownerId": "p-yan",
+                  "status": "待提交"
+                }
+              ]
+            }
+          ],
+          "cohorts": [
+            {
+              "id": "c-growth-old",
+              "name": "增长夜校 A 班",
+              "ownerId": "p-hao",
+              "learners": 12,
+              "schedule": "周四 19:00",
+              "status": "已结课",
+              "chapterKeys": [
+                "growth-metrics"
+              ]
+            }
+          ],
+          "progress": null
+        },
+        {
+          "id": "pg-v2",
+          "label": "2026 实战版",
+          "note": "新增实验复盘，练习改为真实案例。",
+          "releasedAt": "2026-01-20",
+          "status": "published",
+          "chapters": [
+            {
+              "key": "growth-metrics",
+              "title": "增长指标地图",
+              "summary": "从北极星指标到过程指标。",
+              "objectives": [
+                "识别北极星指标",
+                "搭建指标树"
+              ],
+              "contentHash": "pg-1",
+              "ownerId": "p-gu",
+              "duration": 90,
+              "prerequisites": null,
+              "materials": [
+                {
+                  "id": "m-growth-map",
+                  "title": "指标树模板",
+                  "type": "模板",
+                  "status": "active",
+                  "url": "/resources/m-growth-map"
+                }
+              ],
+              "lessons": [
+                {
+                  "id": "l-growth-map",
+                  "title": "指标地图工作坊",
+                  "date": "2025-07-03",
+                  "time": "19:00",
+                  "duration": 90,
+                  "ownerId": "p-gu",
+                  "status": "已排课"
+                }
+              ],
+              "practices": [
+                {
+                  "id": "x-growth-map",
+                  "title": "搭建产品指标树",
+                  "type": "作业",
+                  "due": "2025-07-10",
+                  "ownerId": "p-yan",
+                  "status": "待提交"
+                }
+              ]
+            },
+            {
+              "key": "growth-retro",
+              "title": "增长实验复盘",
+              "summary": "用证据链还原实验结果。",
+              "objectives": [
+                "解释实验结论",
+                "沉淀复用假设"
+              ],
+              "contentHash": "pg-2",
+              "ownerId": "p-gu",
+              "duration": 60,
+              "prerequisites": [
+                "growth-metrics"
+              ],
+              "materials": [
+                {
+                  "id": "m-retro",
+                  "title": "复盘画布",
+                  "type": "模板",
+                  "status": "active",
+                  "url": "/resources/m-retro"
+                }
+              ],
+              "lessons": [
+                {
+                  "id": "l-retro",
+                  "title": "实验复盘诊所",
+                  "date": "2026-02-04",
+                  "time": "19:00",
+                  "duration": 60,
+                  "ownerId": "p-gu",
+                  "status": "已排课"
+                }
+              ],
+              "practices": [
+                {
+                  "id": "x-retro",
+                  "title": "复盘一次失败实验",
+                  "type": "案例",
+                  "due": "2026-02-11",
+                  "ownerId": "p-yan",
+                  "status": "待提交"
+                }
+              ]
+            }
+          ],
+          "cohorts": [
+            {
+              "id": "c-growth-new",
+              "name": "增长实战 B 班",
+              "ownerId": "p-hao",
+              "learners": 18,
+              "schedule": "周四 19:00",
+              "status": "筹备中",
+              "chapterKeys": [
+                "growth-metrics",
+                "growth-retro"
+              ]
+            }
+          ],
+          "progress": null
+        }
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "p-lin",
+      "name": "林岚",
+      "role": "培训负责人",
+      "avatar": "林",
+      "department": "人才发展中心"
+    },
+    {
+      "id": "p-zhou",
+      "name": "周宁",
+      "role": "课程架构师",
+      "avatar": "周",
+      "department": "数据学院"
+    },
+    {
+      "id": "p-su",
+      "name": "苏禾",
+      "role": "高级讲师",
+      "avatar": "苏",
+      "department": "数据学院"
+    },
+    {
+      "id": "p-hao",
+      "name": "郝然",
+      "role": "学习运营",
+      "avatar": "郝",
+      "department": "人才发展中心"
+    },
+    {
+      "id": "p-yan",
+      "name": "严可",
+      "role": "考核设计",
+      "avatar": "严",
+      "department": "数据学院"
+    },
+    {
+      "id": "p-gu",
+      "name": "顾言",
+      "role": "数据专家",
+      "avatar": "顾",
+      "department": "增长实验室"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "REV-20261202-001",
+      "courseId": "course-data-insight",
+      "fromVersion": "v-2025-fall",
+      "toVersion": "v-2026-spring",
+      "status": "reviewing",
+      "exclusions": [],
+      "taskIds": [],
+      "history": [
+        {
+          "id": "ACT-SEED",
+          "type": "created",
+          "message": "发起版本影响评审",
+          "createdAt": "2026-12-02T08:00:00Z",
+          "undone": false,
+          "snapshot": {
+            "status": "",
+            "exclusions": null,
+            "taskIds": null
+          }
+        }
+      ],
+      "createdAt": "2026-12-02T08:00:00Z",
+      "updatedAt": "2026-12-02T08:00:00Z"
+    }
+  ],
+  "tasks": []
+}
