@@ -1,0 +1,57 @@
+{
+  "indexes": {
+    "kb-main": { "name": "主知识库", "version": "v3" },
+    "kb-hr": { "name": "人事制度库", "version": "v2" }
+  },
+  "users": {
+    "u-alice": { "name": "Alice", "tenantId": "tenant-a", "scopes": ["public", "internal"] },
+    "u-bob": { "name": "Bob", "tenantId": "tenant-a", "scopes": ["public"] },
+    "u-carol": { "name": "Carol", "tenantId": "tenant-b", "scopes": ["public", "internal"] }
+  },
+  "modelVersions": {
+    "mock-1.0": "本地 mock 模型 1.0",
+    "mock-1.1": "本地 mock 模型 1.1"
+  },
+  "docs": {
+    "kb-main": [
+      {
+        "id": "doc-101",
+        "title": "年假申请流程",
+        "scopes": ["public"],
+        "content": "员工通过自助门户提交年假申请，注明起止日期与工作交接人，直属主管审批后生效。"
+      },
+      {
+        "id": "doc-102",
+        "title": "费用报销规则",
+        "scopes": ["internal"],
+        "content": "差旅与办公费用需在发生后三十天内提交发票，部门负责人审批，财务复核后打款。"
+      },
+      {
+        "id": "doc-103",
+        "title": "年度调薪方案",
+        "scopes": ["confidential"],
+        "content": "调薪预算与个人涨幅属于保密信息，仅限管理层与人力资源团队查阅，不得对外传播。"
+      },
+      {
+        "id": "doc-104",
+        "title": "访客登记制度",
+        "scopes": ["public"],
+        "content": "外部访客进入办公区需在前台登记身份信息并领取访客牌，由接待员工全程陪同。"
+      }
+    ],
+    "kb-hr": [
+      {
+        "id": "doc-201",
+        "title": "绩效考核办法",
+        "scopes": ["hr"],
+        "content": "绩效考核每半年进行一次，包含目标完成度、协作评价与能力评估三个维度。"
+      },
+      {
+        "id": "doc-202",
+        "title": "入职培训安排",
+        "scopes": ["internal"],
+        "content": "新员工入职首周参加合规、信息安全与产品培训，培训结束后完成在线测验。"
+      }
+    ]
+  }
+}

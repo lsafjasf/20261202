@@ -1,0 +1,7 @@
+# 运行期 JSON 数据（缓存与审计日志）
+data/runtime/
+
+# 编译产物
+semcache
+semcache.exe
+*.tmp

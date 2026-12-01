@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>语义缓存演示 · 四维匹配与分层淘汰</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>语义缓存控制台</h1>
+    <p>规范化问题 · 模型版本 · 知识索引 · 权限范围 四维匹配，租户硬隔离</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. 问答请求</h2>
+      <div class="grid">
+        <label>租户
+          <select id="tenantId"></select>
+        </label>
+        <label>用户（决定权限范围）
+          <select id="userId"></select>
+        </label>
+        <label>模型版本
+          <select id="modelVersion"></select>
+        </label>
+        <label>知识索引
+          <select id="indexId"></select>
+        </label>
+      </div>
+      <label>问题
+        <textarea id="question" rows="3" placeholder="例如：年假怎么申请？"></textarea>
+      </label>
+      <div class="actions">
+        <button id="btnAsk" class="primary">提问（优先读缓存）</button>
+        <button id="btnRegen">重新生成（绕过缓存）</button>
+      </div>
+      <div id="answer" class="answer hidden"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. 分层淘汰</h2>
+      <p class="hint">只清理命中以下任一维度的缓存，其余条目保留并记录原因；租户必填，淘汰不跨租户。</p>
+      <div class="grid">
+        <label>租户
+          <select id="invTenant"></select>
+        </label>
+        <label>模型版本（可选）
+          <select id="invModel"><option value="">不限定</option></select>
+        </label>
+        <label>索引（可选）
+          <select id="invIndex"><option value="">不限定</option></select>
+        </label>
+        <label>索引版本（可选，留空匹配该索引全部版本）
+          <input id="invIndexVersion" placeholder="如 v3" />
+        </label>
+      </div>
+      <label>受影响权限范围（可选，逗号分隔，如 confidential,hr）
+        <input id="invScopes" placeholder="confidential,hr" />
+      </label>
+      <label>操作原因
+        <input id="invReason" placeholder="如：索引 v3 发布 / 权限收紧" />
+      </label>
+      <div class="actions">
+        <button id="btnInvalidate" class="danger">执行分层淘汰</button>
+      </div>
+      <div id="invResult"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. 缓存条目 <button id="btnRefresh" class="link">刷新</button></h2>
+      <div id="cacheList" class="table-wrap"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. 审计日志（命中 / 未命中 / 失效原因）</h2>
+      <div id="auditList" class="table-wrap"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
