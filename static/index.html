@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>周度经营指标摘要</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>周度经营指标摘要</h1>
+    <div id="version-badges" class="badges"></div>
+  </header>
+
+  <section class="controls">
+    <label>本周
+      <select id="this-week"></select>
+    </label>
+    <label>上周
+      <select id="last-week"></select>
+    </label>
+    <button id="btn-generate">生成摘要</button>
+    <button id="btn-recompute" disabled>重算受影响段落</button>
+    <button id="btn-save" disabled>保存编辑</button>
+  </section>
+
+  <div id="banner" class="banner hidden"></div>
+  <div id="period" class="period"></div>
+
+  <main id="summary"></main>
+
+  <template id="section-tpl">
+    <article class="section-card">
+      <header>
+        <span class="metric-name"></span>
+        <span class="badge stale hidden">已过期</span>
+        <span class="badge edited hidden">已编辑</span>
+        <span class="badge biggest hidden">变化最大</span>
+      </header>
+      <div class="numbers"></div>
+      <textarea rows="3"></textarea>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

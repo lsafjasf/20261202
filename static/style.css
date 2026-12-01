@@ -1,0 +1,54 @@
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  margin: 0 auto; max-width: 960px; padding: 24px; color: #1f2329;
+  background: #f7f8fa;
+}
+h1 { font-size: 22px; margin: 0 0 4px; }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.badges { display: flex; gap: 8px; }
+.badge {
+  font-size: 12px; padding: 2px 8px; border-radius: 10px;
+  background: #e8eaed; color: #555;
+}
+.badge.stale { background: #fde7e9; color: #c0392b; }
+.badge.edited { background: #e3f0ff; color: #1a6fd4; }
+.badge.biggest { background: #fff3d6; color: #b07d00; }
+.controls {
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  margin: 16px 0; padding: 12px; background: #fff; border-radius: 8px;
+}
+.controls label { font-size: 14px; display: flex; align-items: center; gap: 6px; }
+select, button {
+  font-size: 14px; padding: 6px 10px; border: 1px solid #d0d3d9;
+  border-radius: 6px; background: #fff; cursor: pointer;
+}
+button { background: #1a6fd4; color: #fff; border-color: #1a6fd4; }
+button:disabled { background: #b9c6d8; border-color: #b9c6d8; cursor: not-allowed; }
+.banner {
+  padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; font-size: 14px;
+  background: #fde7e9; color: #c0392b; border: 1px solid #f5c6cb;
+}
+.banner.info { background: #fff8e1; color: #8a6d00; border-color: #f0e0a8; }
+.hidden { display: none !important; }
+.period { font-size: 14px; color: #666; margin: 8px 0 16px; }
+.group-title { font-size: 16px; margin: 20px 0 8px; }
+.group-title.up { color: #c0392b; }
+.group-title.down { color: #1e8e3e; }
+.group-title.flat { color: #777; }
+.section-card {
+  background: #fff; border-radius: 8px; padding: 14px 16px; margin-bottom: 10px;
+  border: 1px solid #e8eaed;
+}
+.section-card.stale { border-color: #f0b4ba; background: #fffafa; }
+.section-card header { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+.metric-name { font-weight: 600; }
+.numbers { font-size: 13px; color: #555; margin-bottom: 8px; }
+.numbers .pct-up { color: #c0392b; font-weight: 600; }
+.numbers .pct-down { color: #1e8e3e; font-weight: 600; }
+.numbers .pct-flat { color: #777; font-weight: 600; }
+textarea {
+  width: 100%; font-size: 13px; line-height: 1.6; padding: 8px;
+  border: 1px solid #e0e3e8; border-radius: 6px; resize: vertical;
+  font-family: inherit;
+}

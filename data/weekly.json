@@ -1,0 +1,29 @@
+{
+  "dataVersion": 1,
+  "weeks": [
+    {
+      "week": "2026-W46",
+      "start": "2026-11-09",
+      "end": "2026-11-15",
+      "values": { "revenue": 1180000, "orders": 9200, "aov": 128.3, "conversion": 3.1, "refund_rate": 2.4, "dau": 45200 }
+    },
+    {
+      "week": "2026-W47",
+      "start": "2026-11-16",
+      "end": "2026-11-22",
+      "values": { "revenue": 1265000, "orders": 9800, "aov": 129.1, "conversion": 3.3, "refund_rate": 2.6, "dau": 47100 }
+    },
+    {
+      "week": "2026-W48",
+      "start": "2026-11-23",
+      "end": "2026-11-29",
+      "values": { "revenue": 1498000, "orders": 12100, "aov": 123.8, "conversion": 3.6, "refund_rate": 3.1, "dau": 52300 }
+    },
+    {
+      "week": "2026-W49",
+      "start": "2026-11-30",
+      "end": "2026-12-06",
+      "values": { "revenue": 1320000, "orders": 10400, "aov": 126.9, "conversion": 3.4, "refund_rate": 2.8, "dau": 49800 }
+    }
+  ]
+}

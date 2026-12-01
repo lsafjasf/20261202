@@ -1,0 +1,11 @@
+{
+  "specVersion": 1,
+  "metrics": [
+    { "id": "revenue", "name": "销售额", "unit": "元", "higherIsBetter": true, "version": 1 },
+    { "id": "orders", "name": "订单量", "unit": "单", "higherIsBetter": true, "version": 1 },
+    { "id": "aov", "name": "客单价", "unit": "元", "higherIsBetter": true, "version": 1 },
+    { "id": "conversion", "name": "转化率", "unit": "%", "higherIsBetter": true, "version": 1 },
+    { "id": "refund_rate", "name": "退款率", "unit": "%", "higherIsBetter": false, "version": 1 },
+    { "id": "dau", "name": "活跃用户数", "unit": "人", "higherIsBetter": true, "version": 1 }
+  ]
+}
