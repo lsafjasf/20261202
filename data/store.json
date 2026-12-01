@@ -1,0 +1,425 @@
+{
+  "project": {
+    "id": "project-orbit",
+    "name": "星轨研发协作平台",
+    "description": "任务依赖提取与版本治理工作台"
+  },
+  "currentRevisionId": "rev-history-02",
+  "draft": {
+    "tasks": [
+      {
+        "id": "task-01",
+        "code": "T01",
+        "title": "梳理需求与验收口径",
+        "stage": "需求",
+        "module": "产品定义",
+        "owner": "产品",
+        "summary": "明确抽取范围、循环拦截与版本验收标准",
+        "position": {
+          "x": 346,
+          "y": 64
+        }
+      },
+      {
+        "id": "task-02",
+        "code": "T02",
+        "title": "规划任务图谱信息架构",
+        "stage": "设计",
+        "module": "架构设计",
+        "owner": "设计",
+        "summary": "输出节点、分层与四类依赖规范",
+        "position": {
+          "x": 218,
+          "y": 186
+        }
+      },
+      {
+        "id": "task-03",
+        "code": "T03",
+        "title": "定义依赖提取接口",
+        "stage": "设计",
+        "module": "智能服务",
+        "owner": "架构",
+        "summary": "梳理本地模型调用、保存校验与历史快照",
+        "position": {
+          "x": 474,
+          "y": 186
+        }
+      },
+      {
+        "id": "task-04",
+        "code": "T04",
+        "title": "实现本地模型提取服务",
+        "stage": "开发",
+        "module": "智能服务",
+        "owner": "后端",
+        "summary": "解析任务清单并生成带类型的依赖",
+        "position": {
+          "x": 218,
+          "y": 308
+        }
+      },
+      {
+        "id": "task-05",
+        "code": "T05",
+        "title": "构建依赖图编辑画布",
+        "stage": "开发",
+        "module": "前端体验",
+        "owner": "前端",
+        "summary": "支持拖拽、删边、补边和循环高亮",
+        "position": {
+          "x": 474,
+          "y": 308
+        }
+      },
+      {
+        "id": "task-06",
+        "code": "T06",
+        "title": "执行循环依赖场景测试",
+        "stage": "测试",
+        "module": "质量保障",
+        "owner": "QA",
+        "summary": "覆盖循环、任务替换与历史回溯",
+        "position": {
+          "x": 346,
+          "y": 430
+        }
+      },
+      {
+        "id": "task-07",
+        "code": "T07",
+        "title": "灰度发布依赖工作台",
+        "stage": "发布",
+        "module": "交付运维",
+        "owner": "运维",
+        "summary": "监控保存失败与版本回滚",
+        "position": {
+          "x": 346,
+          "y": 552
+        }
+      }
+    ],
+    "dependencies": [
+      {
+        "id": "edge-01",
+        "from": "task-01",
+        "to": "task-02",
+        "type": "artifact",
+        "label": "交付物就绪"
+      },
+      {
+        "id": "edge-02",
+        "from": "task-01",
+        "to": "task-03",
+        "type": "finish_to_start",
+        "label": "完成⇢开始"
+      },
+      {
+        "id": "edge-03",
+        "from": "task-02",
+        "to": "task-04",
+        "type": "artifact",
+        "label": "交付物就绪"
+      },
+      {
+        "id": "edge-04",
+        "from": "task-03",
+        "to": "task-05",
+        "type": "finish_to_start",
+        "label": "完成⇢开始"
+      },
+      {
+        "id": "edge-05",
+        "from": "task-04",
+        "to": "task-06",
+        "type": "review",
+        "label": "评审通过"
+      },
+      {
+        "id": "edge-06",
+        "from": "task-05",
+        "to": "task-06",
+        "type": "review",
+        "label": "评审通过"
+      },
+      {
+        "id": "edge-07",
+        "from": "task-06",
+        "to": "task-07",
+        "type": "finish_to_start",
+        "label": "完成⇢开始"
+      }
+    ]
+  },
+  "inputs": {
+    "requirement": "为研发协作平台增加任务依赖提取能力。用户提交需求、任务清单和说明文档后，自动生成带阶层与依赖类型的任务关系图，并支持人工校正和版本追踪。",
+    "taskList": "[需求] 梳理需求与验收口径 | 产品 | 明确抽取范围、循环拦截与版本验收标准\n[设计] 规划任务图谱信息架构 | 设计 | 输出节点、分层与四类依赖规范\n[设计] 定义依赖提取接口 | 架构 | 梳理本地模型调用、保存校验与历史快照\n[开发] 实现本地模型提取服务 | 后端 | 解析任务清单并生成带类型的依赖\n[开发] 构建依赖图编辑画布 | 前端 | 支持拖拽、删边、补边和循环高亮\n[测试] 执行循环依赖场景测试 | QA | 覆盖循环、任务替换与历史回溯\n[发布] 灰度发布依赖工作台 | 运维 | 监控保存失败与版本回滚",
+    "documents": "PRD-依赖图谱-v2.md\n依赖提取接口说明.md\n验收测试清单.xlsx"
+  },
+  "revisions": [
+    {
+      "id": "rev-history-01",
+      "version": 1,
+      "label": "v1",
+      "createdAt": "2026-11-29T21:46:28.558266733Z",
+      "summary": "建立首个依赖基线，覆盖需求、设计、开发与测试链路",
+      "source": {
+        "requirement": "为交付平台设计任务依赖关系图，支持依赖类型的展示与人工校正。",
+        "taskList": "[需求] 梳理任务依赖需求 | 产品 | 明确依赖类型与验收口径\n[设计] 设计依赖模型与层级规则 | 架构 | 设计节点层级和关系数据结构\n[开发] 实现任务关系原型 | 前端 | 完成基础画布与拖拽能力\n[测试] 验证手工调整流程 | QA | 覆盖删边、补边与保存校验",
+        "documents": "需求摘要.md\n依赖模型草图.png"
+      },
+      "graph": {
+        "tasks": [
+          {
+            "id": "task-01",
+            "code": "T01",
+            "title": "梳理任务依赖需求",
+            "stage": "需求",
+            "module": "产品定义",
+            "owner": "产品",
+            "summary": "明确依赖类型与验收口径",
+            "position": {
+              "x": 346,
+              "y": 64
+            }
+          },
+          {
+            "id": "task-02",
+            "code": "T02",
+            "title": "设计依赖模型与层级规则",
+            "stage": "设计",
+            "module": "智能服务",
+            "owner": "架构",
+            "summary": "设计节点层级和关系数据结构",
+            "position": {
+              "x": 346,
+              "y": 186
+            }
+          },
+          {
+            "id": "task-03",
+            "code": "T03",
+            "title": "实现任务关系原型",
+            "stage": "开发",
+            "module": "前端体验",
+            "owner": "前端",
+            "summary": "完成基础画布与拖拽能力",
+            "position": {
+              "x": 346,
+              "y": 308
+            }
+          },
+          {
+            "id": "task-04",
+            "code": "T04",
+            "title": "验证手工调整流程",
+            "stage": "测试",
+            "module": "测试工作流",
+            "owner": "QA",
+            "summary": "覆盖删边、补边与保存校验",
+            "position": {
+              "x": 346,
+              "y": 430
+            }
+          }
+        ],
+        "dependencies": [
+          {
+            "id": "edge-01",
+            "from": "task-01",
+            "to": "task-02",
+            "type": "finish_to_start",
+            "label": "完成⇢开始"
+          },
+          {
+            "id": "edge-02",
+            "from": "task-02",
+            "to": "task-03",
+            "type": "finish_to_start",
+            "label": "完成⇢开始"
+          },
+          {
+            "id": "edge-03",
+            "from": "task-03",
+            "to": "task-04",
+            "type": "review",
+            "label": "评审通过"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rev-history-02",
+      "version": 2,
+      "label": "v2",
+      "parentId": "rev-history-01",
+      "createdAt": "2026-12-01T16:46:28.558266733Z",
+      "summary": "拆分前后端任务，补充评审与发布依赖",
+      "source": {
+        "requirement": "为研发协作平台增加任务依赖提取能力。用户提交需求、任务清单和说明文档后，自动生成带阶层与依赖类型的任务关系图，并支持人工校正和版本追踪。",
+        "taskList": "[需求] 梳理需求与验收口径 | 产品 | 明确抽取范围、循环拦截与版本验收标准\n[设计] 规划任务图谱信息架构 | 设计 | 输出节点、分层与四类依赖规范\n[设计] 定义依赖提取接口 | 架构 | 梳理本地模型调用、保存校验与历史快照\n[开发] 实现本地模型提取服务 | 后端 | 解析任务清单并生成带类型的依赖\n[开发] 构建依赖图编辑画布 | 前端 | 支持拖拽、删边、补边和循环高亮\n[测试] 执行循环依赖场景测试 | QA | 覆盖循环、任务替换与历史回溯\n[发布] 灰度发布依赖工作台 | 运维 | 监控保存失败与版本回滚",
+        "documents": "PRD-依赖图谱-v2.md\n依赖提取接口说明.md\n验收测试清单.xlsx"
+      },
+      "graph": {
+        "tasks": [
+          {
+            "id": "task-01",
+            "code": "T01",
+            "title": "梳理需求与验收口径",
+            "stage": "需求",
+            "module": "产品定义",
+            "owner": "产品",
+            "summary": "明确抽取范围、循环拦截与版本验收标准",
+            "position": {
+              "x": 346,
+              "y": 64
+            }
+          },
+          {
+            "id": "task-02",
+            "code": "T02",
+            "title": "规划任务图谱信息架构",
+            "stage": "设计",
+            "module": "架构设计",
+            "owner": "设计",
+            "summary": "输出节点、分层与四类依赖规范",
+            "position": {
+              "x": 218,
+              "y": 186
+            }
+          },
+          {
+            "id": "task-03",
+            "code": "T03",
+            "title": "定义依赖提取接口",
+            "stage": "设计",
+            "module": "智能服务",
+            "owner": "架构",
+            "summary": "梳理本地模型调用、保存校验与历史快照",
+            "position": {
+              "x": 474,
+              "y": 186
+            }
+          },
+          {
+            "id": "task-04",
+            "code": "T04",
+            "title": "实现本地模型提取服务",
+            "stage": "开发",
+            "module": "智能服务",
+            "owner": "后端",
+            "summary": "解析任务清单并生成带类型的依赖",
+            "position": {
+              "x": 218,
+              "y": 308
+            }
+          },
+          {
+            "id": "task-05",
+            "code": "T05",
+            "title": "构建依赖图编辑画布",
+            "stage": "开发",
+            "module": "前端体验",
+            "owner": "前端",
+            "summary": "支持拖拽、删边、补边和循环高亮",
+            "position": {
+              "x": 474,
+              "y": 308
+            }
+          },
+          {
+            "id": "task-06",
+            "code": "T06",
+            "title": "执行循环依赖场景测试",
+            "stage": "测试",
+            "module": "质量保障",
+            "owner": "QA",
+            "summary": "覆盖循环、任务替换与历史回溯",
+            "position": {
+              "x": 346,
+              "y": 430
+            }
+          },
+          {
+            "id": "task-07",
+            "code": "T07",
+            "title": "灰度发布依赖工作台",
+            "stage": "发布",
+            "module": "交付运维",
+            "owner": "运维",
+            "summary": "监控保存失败与版本回滚",
+            "position": {
+              "x": 346,
+              "y": 552
+            }
+          }
+        ],
+        "dependencies": [
+          {
+            "id": "edge-01",
+            "from": "task-01",
+            "to": "task-02",
+            "type": "artifact",
+            "label": "交付物就绪"
+          },
+          {
+            "id": "edge-02",
+            "from": "task-01",
+            "to": "task-03",
+            "type": "finish_to_start",
+            "label": "完成⇢开始"
+          },
+          {
+            "id": "edge-03",
+            "from": "task-02",
+            "to": "task-04",
+            "type": "artifact",
+            "label": "交付物就绪"
+          },
+          {
+            "id": "edge-04",
+            "from": "task-03",
+            "to": "task-05",
+            "type": "finish_to_start",
+            "label": "完成⇢开始"
+          },
+          {
+            "id": "edge-05",
+            "from": "task-04",
+            "to": "task-06",
+            "type": "review",
+            "label": "评审通过"
+          },
+          {
+            "id": "edge-06",
+            "from": "task-05",
+            "to": "task-06",
+            "type": "review",
+            "label": "评审通过"
+          },
+          {
+            "id": "edge-07",
+            "from": "task-06",
+            "to": "task-07",
+            "type": "finish_to_start",
+            "label": "完成⇢开始"
+          }
+        ]
+      }
+    }
+  ],
+  "extractionRuns": [
+    {
+      "id": "run-seed-02",
+      "model": "local-taskgraph-mock-v1",
+      "createdAt": "2026-12-01T16:46:28.558266733Z",
+      "durationMs": 418,
+      "source": {
+        "requirement": "为研发协作平台增加任务依赖提取能力。用户提交需求、任务清单和说明文档后，自动生成带阶层与依赖类型的任务关系图，并支持人工校正和版本追踪。",
+        "taskList": "[需求] 梳理需求与验收口径 | 产品 | 明确抽取范围、循环拦截与版本验收标准\n[设计] 规划任务图谱信息架构 | 设计 | 输出节点、分层与四类依赖规范\n[设计] 定义依赖提取接口 | 架构 | 梳理本地模型调用、保存校验与历史快照\n[开发] 实现本地模型提取服务 | 后端 | 解析任务清单并生成带类型的依赖\n[开发] 构建依赖图编辑画布 | 前端 | 支持拖拽、删边、补边和循环高亮\n[测试] 执行循环依赖场景测试 | QA | 覆盖循环、任务替换与历史回溯\n[发布] 灰度发布依赖工作台 | 运维 | 监控保存失败与版本回滚",
+        "documents": "PRD-依赖图谱-v2.md\n依赖提取接口说明.md\n验收测试清单.xlsx"
+      }
+    }
+  ],
+  "updatedAt": "2026-12-01T19:46:28.558266733Z"
+}
