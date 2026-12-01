@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSV 数据质量检查台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">▦</span>
+      <div>
+        <h1>CSV 数据质量检查台</h1>
+        <p class="brand-sub">缺失值 · 重复记录 · 格式异常 · 疑似异常数值 — 增量规则引擎</p>
+      </div>
+      <span class="mock-badge" id="model-badge" title="模型响应来自进程内本地 Mock，不访问网络">本地 Mock 模型</span>
+    </div>
+    <div class="top-actions">
+      <label class="dataset-picker">数据集
+        <select id="dataset-select" aria-label="选择数据集"></select>
+      </label>
+      <button class="btn primary" id="btn-import">＋ 导入 CSV</button>
+      <button class="btn" id="btn-reimport" title="用新的 CSV 文件替换当前数据（列可重命名，字段标识复用）">重新导入</button>
+      <button class="btn ghost" id="btn-reset" title="清空当前 JSON 数据并恢复内置示例">重置示例</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-tab="issues">检查结果</button>
+    <button class="tab" data-tab="mapping">字段映射</button>
+    <button class="tab" data-tab="rules">规则与版本</button>
+    <button class="tab" data-tab="audit">审计日志</button>
+  </nav>
+
+  <main>
+    <!-- 检查结果 -->
+    <section id="tab-issues" class="tab-panel active">
+      <div class="cards" id="summary-cards"></div>
+
+      <div class="panel run-panel">
+        <div class="run-summary" id="run-summary">加载运行信息中…</div>
+        <div class="run-actions">
+          <button class="btn" id="btn-run-plan">查看增量计划</button>
+          <button class="btn primary" id="btn-run">▶ 增量检查</button>
+          <button class="btn" id="btn-run-force">强制全量重跑</button>
+          <button class="btn accent" id="btn-ai-summary">✦ AI 质检摘要（Mock）</button>
+        </div>
+        <div id="plan-box" class="plan-box hidden"></div>
+      </div>
+
+      <div class="panel">
+        <div class="toolbar">
+          <select id="filter-kind" aria-label="按类别筛选">
+            <option value="">全部类别</option>
+            <option value="missing">缺失值</option>
+            <option value="duplicate">重复记录</option>
+            <option value="format">格式异常</option>
+            <option value="outlier">疑似异常数值</option>
+          </select>
+          <select id="filter-state" aria-label="按状态筛选">
+            <option value="open">待处理 + 已忽略</option>
+            <option value="active">仅待处理</option>
+            <option value="ignored">仅已忽略</option>
+            <option value="resolved">已消失</option>
+            <option value="all">全部（含已消失）</option>
+          </select>
+          <input type="search" id="filter-q" placeholder="搜索字段 / 列 / 值 / 描述…" />
+          <div class="toolbar-spacer"></div>
+          <button class="btn danger-soft hidden" id="btn-bulk-ignore">批量忽略所选 (<span id="selected-count">0</span>)</button>
+          <div class="export-group">
+            <button class="btn" id="btn-export-csv">导出 CSV</button>
+            <button class="btn" id="btn-export-json">导出 JSON</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="issues-table">
+            <thead>
+              <tr>
+                <th class="col-check"><input type="checkbox" id="check-all" aria-label="全选" /></th>
+                <th class="col-state">状态</th>
+                <th class="col-kind">类别</th>
+                <th class="col-loc">位置（行 / 列）</th>
+                <th class="col-field">稳定字段</th>
+                <th class="col-value">原始值</th>
+                <th class="col-msg">问题描述</th>
+                <th class="col-rule">规则</th>
+                <th class="col-actions">操作</th>
+              </tr>
+            </thead>
+            <tbody id="issues-tbody"></tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <span id="pager-info"></span>
+          <div class="pager-btns">
+            <button class="btn small" id="page-prev">上一页</button>
+            <span id="page-num"></span>
+            <button class="btn small" id="page-next">下一页</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 字段映射 -->
+    <section id="tab-mapping" class="tab-panel">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>CSV 列 → 稳定字段标识</h2>
+          <p class="hint">列重命名或类型迁移时，把列绑定到同一个 <code>fld_…</code> 字段即可复用身份；规则只重跑受影响项，忽略理由保留。</p>
+        </div>
+        <div id="mapping-meta" class="mapping-meta"></div>
+        <div class="table-wrap">
+          <table class="mapping-table">
+            <thead>
+              <tr><th>#</th><th>CSV 列名（当前版本）</th><th>预览值</th><th>绑定稳定字段</th><th>字段类型</th><th>稳定字段 ID</th></tr>
+            </thead>
+            <tbody id="mapping-tbody"></tbody>
+          </table>
+        </div>
+        <div class="mapping-actions">
+          <button class="btn primary" id="btn-save-mapping">保存映射 / 类型迁移并重跑受影响规则</button>
+          <button class="btn" id="btn-autofill-mapping">恢复自动匹配</button>
+          <span id="mapping-dirty" class="dirty-hint hidden">有未保存的映射修改</span>
+        </div>
+        <div id="mapping-result" class="run-result"></div>
+      </div>
+    </section>
+
+    <!-- 规则与版本 -->
+    <section id="tab-rules" class="tab-panel">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>规则与版本</h2>
+          <div class="head-actions">
+            <button class="btn primary" id="btn-new-rule">＋ 新建规则</button>
+          </div>
+        </div>
+        <p class="hint">编辑配置会升级规则版本（v1 → v2…）。增量引擎对比规则版本、配置指纹、字段类型签名、映射绑定签名与数据指纹，仅重跑变化规则。</p>
+        <div id="rules-list" class="rules-list"></div>
+      </div>
+    </section>
+
+    <!-- 审计 -->
+    <section id="tab-audit" class="tab-panel">
+      <div class="panel">
+        <div class="panel-head"><h2>忽略与操作审计日志</h2><button class="btn" id="btn-refresh-audit">刷新</button></div>
+        <p class="hint">所有导入、映射提交、类型迁移、规则版本变更、忽略（含理由）、导出与检查均写入 <code>data/audit.jsonl</code> 追加日志。</p>
+        <div id="audit-list" class="audit-list"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>本地 Mock 模型调用记录</h2></div>
+        <div id="model-calls" class="calls-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <input type="file" id="file-input" accept=".csv,text/csv" class="hidden" />
+  <script src="app.js"></script>
+</body>
+</html>
