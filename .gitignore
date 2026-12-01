@@ -1,0 +1,14 @@
+# Runtime JSON storage and append-only audit trail are generated on first run.
+/data/store.json
+/data/audit.jsonl
+
+# Build artifacts
+/goalflow
+/goalflow.exe
+*.test
+/tmp-*
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

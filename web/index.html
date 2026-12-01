@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f54eb'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3EGF%3C/text%3E%3C/svg%3E" />
+  <title>GoalFlow · 季度目标拆解与冲突复核</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">GF</div>
+      <div class="brand-text">
+        <h1>GoalFlow 季度目标拆解</h1>
+        <p>Go 1.24 标准库 · JSON 文件持久化 · 本地 Mock 模型 · 全链路可复核</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <label class="actor-switch">
+        <span class="actor-label">Mock 身份</span>
+        <select id="actorSelect" aria-label="切换当前操作者身份"></select>
+      </label>
+      <span class="env-pill" id="envPill" title="数据文件路径"></span>
+      <button class="btn btn-ghost" id="resetBtn" type="button">重置演示数据</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist">
+    <button class="tab active" data-view="workspace" role="tab">员工工作台</button>
+    <button class="tab" data-view="review" role="tab">主管审核<span class="tab-badge" id="reviewBadge"></span></button>
+    <button class="tab" data-view="cascade" role="tab">上级目标 · 传播冲突<span class="tab-badge danger" id="conflictBadge"></span></button>
+    <button class="tab" data-view="audit" role="tab">复核中心</button>
+  </nav>
+
+  <main id="main" class="main"></main>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/components.js"></script>
+  <script src="/js/modals.js"></script>
+  <script src="/js/views.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
