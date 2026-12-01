@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学员答题反馈</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 860px; margin: 0 auto; padding: 16px; color: #222; }
+  h1 { font-size: 20px; }
+  .card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  textarea { width: 100%; min-height: 120px; box-sizing: border-box; padding: 8px; }
+  input, select { padding: 6px; }
+  button { padding: 8px 16px; cursor: pointer; }
+  .error-item { color: #b00020; margin: 4px 0; }
+  .score { font-size: 18px; font-weight: bold; }
+  details { margin: 4px 0; }
+  .section-item { background: #f4f7ff; border-radius: 4px; padding: 6px 10px; margin: 4px 0; }
+  .muted { color: #777; font-size: 13px; }
+  .hidden { display: none; }
+  .history-item { border-top: 1px dashed #ccc; padding: 8px 0; }
+</style>
+</head>
+<body>
+<h1>学员答题反馈</h1>
+
+<div class="card">
+  <label>学号：<input id="studentId" value="s001"></label>
+  <label>题目：<select id="questionSelect"></select></label>
+</div>
+
+<div class="card" id="questionCard">
+  <h2 id="qTitle"></h2>
+  <p id="qPrompt"></p>
+  <textarea id="answer" placeholder="在此输入你的答案"></textarea>
+  <p>
+    <button id="submitBtn">提交答案</button>
+    <button id="retryBtn" class="hidden">重试本题</button>
+  </p>
+</div>
+
+<div class="card hidden" id="feedbackCard">
+  <h2>反馈结果</h2>
+  <p class="score">得分：<span id="fbScore"></span> / <span id="fbMax"></span>
+     <span class="muted" id="fbRule"></span></p>
+  <div id="fbErrors"></div>
+  <h3>提示（点击展开）</h3>
+  <div id="fbHints"></div>
+  <h3>推荐复习段落</h3>
+  <div id="fbSections"></div>
+  <div id="fbReference"></div>
+</div>
+
+<div class="card">
+  <h2>我的提交记录</h2>
+  <div id="historyList" class="muted">暂无</div>
+</div>
+
+<script src="/static/student.js"></script>
+</body>
+</html>

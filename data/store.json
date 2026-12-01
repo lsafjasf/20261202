@@ -1,0 +1,264 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "title": "光合作用",
+      "prompt": "请简述光合作用的主要过程，并说明其发生的场所。",
+      "referenceAnswer": "光合作用分为光反应和暗反应两个阶段。光反应在类囊体薄膜上进行，将光能转化为 ATP 和 NADPH；暗反应在叶绿体基质中进行，利用 CO2 合成有机物。",
+      "wrongPhrases": [
+        "线粒体",
+        "呼吸作用产生氧气"
+      ],
+      "keyPoints": [
+        {
+          "id": "kp1",
+          "text": "说明光反应阶段及场所（类囊体薄膜）",
+          "keywords": [
+            "光反应",
+            "类囊体"
+          ],
+          "hint": "想一想：光能被捕获的第一步发生在哪里？涉及哪种膜结构？",
+          "section": "必修一 第5章第4节 ·「光反应阶段」"
+        },
+        {
+          "id": "kp2",
+          "text": "说明暗反应阶段及场所（叶绿体基质）",
+          "keywords": [
+            "暗反应",
+            "基质"
+          ],
+          "hint": "CO2 是在哪里被固定并合成有机物的？",
+          "section": "必修一 第5章第4节 ·「暗反应阶段」"
+        },
+        {
+          "id": "kp3",
+          "text": "提到能量或物质的转化产物（ATP / NADPH / 有机物）",
+          "keywords": [
+            "atp",
+            "nadph",
+            "有机物"
+          ],
+          "hint": "光反应的产物有哪些？它们如何被暗反应利用？",
+          "section": "必修一 第5章第4节 ·「能量转化」"
+        }
+      ],
+      "hideAnswer": true
+    },
+    {
+      "id": "q2",
+      "title": "牛顿第二定律",
+      "prompt": "写出牛顿第二定律的表达式，并说明各物理量的含义。",
+      "referenceAnswer": "F = ma。F 表示物体所受合外力，m 表示物体质量，a 表示加速度，加速度方向与合外力方向相同。",
+      "wrongPhrases": [
+        "f=mv",
+        "速度与力成正比"
+      ],
+      "keyPoints": [
+        {
+          "id": "kp1",
+          "text": "写出表达式 F = ma",
+          "keywords": [
+            "f=ma",
+            "f = ma"
+          ],
+          "hint": "合外力、质量、加速度三者之间是什么关系？",
+          "section": "必修一 第4章第3节 ·「牛顿第二定律表达式」"
+        },
+        {
+          "id": "kp2",
+          "text": "说明 F 是合外力",
+          "keywords": [
+            "合外力",
+            "合力"
+          ],
+          "hint": "F 指的是某一个力，还是所有力的矢量和？",
+          "section": "必修一 第4章第3节 ·「合外力的含义」"
+        },
+        {
+          "id": "kp3",
+          "text": "说明加速度方向与合外力方向一致",
+          "keywords": [
+            "方向"
+          ],
+          "hint": "加速度的方向由什么决定？",
+          "section": "必修一 第4章第3节 ·「矢量性」"
+        }
+      ],
+      "hideAnswer": false
+    }
+  ],
+  "rules": {
+    "q1": {
+      "questionId": "q1",
+      "version": 2,
+      "points": [
+        {
+          "keyPointId": "kp1",
+          "weight": 20
+        },
+        {
+          "keyPointId": "kp2",
+          "weight": 30
+        },
+        {
+          "keyPointId": "kp3",
+          "weight": 50
+        }
+      ],
+      "updatedAt": "2026-12-02T01:16:33.415691319+08:00"
+    },
+    "q2": {
+      "questionId": "q2",
+      "version": 1,
+      "points": [
+        {
+          "keyPointId": "kp1",
+          "weight": 10
+        },
+        {
+          "keyPointId": "kp2",
+          "weight": 10
+        },
+        {
+          "keyPointId": "kp3",
+          "weight": 10
+        }
+      ],
+      "updatedAt": "2026-12-02T01:10:53.393054371+08:00"
+    }
+  },
+  "submissions": [
+    {
+      "id": "sub-1796145353144235153",
+      "questionId": "q1",
+      "studentId": "s001",
+      "answer": "光合作用发生在线粒体中，光反应产生ATP。",
+      "attempt": 1,
+      "feedbackId": "fb-1796145353144244566",
+      "rejudgedFeedbackId": "fb-1796145402148802431",
+      "createdAt": "2026-12-02T01:15:53.144244526+08:00"
+    },
+    {
+      "id": "sub-1796145393391173563",
+      "questionId": "q1",
+      "studentId": "s001",
+      "answer": "光合作用发生在线粒体中，光反应产生ATP。",
+      "attempt": 2,
+      "feedbackId": "fb-1796145393391177314",
+      "rejudgedFeedbackId": "",
+      "createdAt": "2026-12-02T01:16:33.391177247+08:00"
+    },
+    {
+      "id": "sub-1796145393402832611",
+      "questionId": "q1",
+      "studentId": "s001",
+      "answer": "光合作用发生在线粒体中，光反应产生ATP。",
+      "attempt": 3,
+      "feedbackId": "fb-1796145393402836430",
+      "rejudgedFeedbackId": "",
+      "createdAt": "2026-12-02T01:16:33.402836385+08:00"
+    }
+  ],
+  "feedbacks": [
+    {
+      "id": "fb-1796145353144244566",
+      "submissionId": "sub-1796145353144235153",
+      "ruleVersion": 1,
+      "score": 20,
+      "maxScore": 30,
+      "errors": [
+        {
+          "location": "答案整体",
+          "message": "缺少要点：说明暗反应阶段及场所（叶绿体基质）"
+        },
+        {
+          "location": "第 8-10 字「线粒体」",
+          "message": "此处表述有误，请对照复习段落修正"
+        }
+      ],
+      "hints": [
+        "CO2 是在哪里被固定并合成有机物的？"
+      ],
+      "reviewSections": [
+        "必修一 第5章第4节 ·「暗反应阶段」"
+      ],
+      "rejudged": false,
+      "createdAt": "2026-12-02T01:15:53.144244889+08:00"
+    },
+    {
+      "id": "fb-1796145393391177314",
+      "submissionId": "sub-1796145393391173563",
+      "ruleVersion": 1,
+      "score": 20,
+      "maxScore": 30,
+      "errors": [
+        {
+          "location": "答案整体",
+          "message": "缺少要点：说明暗反应阶段及场所（叶绿体基质）"
+        },
+        {
+          "location": "第 8-10 字「线粒体」",
+          "message": "此处表述有误，请对照复习段落修正"
+        }
+      ],
+      "hints": [
+        "CO2 是在哪里被固定并合成有机物的？"
+      ],
+      "reviewSections": [
+        "必修一 第5章第4节 ·「暗反应阶段」"
+      ],
+      "rejudged": false,
+      "createdAt": "2026-12-02T01:16:33.391177553+08:00"
+    },
+    {
+      "id": "fb-1796145393402836430",
+      "submissionId": "sub-1796145393402832611",
+      "ruleVersion": 1,
+      "score": 20,
+      "maxScore": 30,
+      "errors": [
+        {
+          "location": "答案整体",
+          "message": "缺少要点：说明暗反应阶段及场所（叶绿体基质）"
+        },
+        {
+          "location": "第 8-10 字「线粒体」",
+          "message": "此处表述有误，请对照复习段落修正"
+        }
+      ],
+      "hints": [
+        "CO2 是在哪里被固定并合成有机物的？"
+      ],
+      "reviewSections": [
+        "必修一 第5章第4节 ·「暗反应阶段」"
+      ],
+      "rejudged": false,
+      "createdAt": "2026-12-02T01:16:33.402836751+08:00"
+    },
+    {
+      "id": "fb-1796145402148802431",
+      "submissionId": "sub-1796145353144235153",
+      "ruleVersion": 2,
+      "score": 70,
+      "maxScore": 100,
+      "errors": [
+        {
+          "location": "答案整体",
+          "message": "缺少要点：说明暗反应阶段及场所（叶绿体基质）"
+        },
+        {
+          "location": "第 8-10 字「线粒体」",
+          "message": "此处表述有误，请对照复习段落修正"
+        }
+      ],
+      "hints": [
+        "CO2 是在哪里被固定并合成有机物的？"
+      ],
+      "reviewSections": [
+        "必修一 第5章第4节 ·「暗反应阶段」"
+      ],
+      "rejudged": true,
+      "createdAt": "2026-12-02T01:16:42.148807063+08:00"
+    }
+  ]
+}

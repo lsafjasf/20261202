@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教师管理 · 评分规则</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 960px; margin: 0 auto; padding: 16px; color: #222; }
+  h1 { font-size: 20px; }
+  .card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; font-size: 14px; }
+  input[type=number] { width: 64px; }
+  button { padding: 6px 12px; cursor: pointer; }
+  .muted { color: #777; font-size: 13px; }
+  .rejudge { color: #0b5cad; }
+</style>
+</head>
+<body>
+<h1>教师管理</h1>
+
+<div class="card">
+  <label>题目：<select id="questionSelect"></select></label>
+  <label style="margin-left:16px">
+    <input type="checkbox" id="hideAnswer"> 对学生隐藏参考答案
+  </label>
+</div>
+
+<div class="card">
+  <h2>评分规则 <span class="muted" id="ruleVersion"></span></h2>
+  <table>
+    <thead><tr><th>要点</th><th>权重</th></tr></thead>
+    <tbody id="ruleBody"></tbody>
+  </table>
+  <p><button id="saveRuleBtn">保存规则（版本 +1）</button></p>
+  <p class="muted">保存新规则后，可对学生作答执行“重判”；重判结果与历史成绩分别展示，互不影响。</p>
+</div>
+
+<div class="card">
+  <h2>学生作答记录</h2>
+  <table>
+    <thead>
+      <tr><th>学号</th><th>次数</th><th>答案</th><th>历史成绩</th><th>重判结果</th><th>操作</th></tr>
+    </thead>
+    <tbody id="subBody"></tbody>
+  </table>
+</div>
+
+<script src="/static/teacher.js"></script>
+</body>
+</html>
