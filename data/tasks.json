@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-02T09:42:18+08:00",
+  "tasks": [
+    {
+      "id": "task-billing-1048",
+      "title": "Q3 账单核对与调账",
+      "goal": "核对华东区 Q3 发票与账本，自动修复小额价格差异；高风险写入必须留痕。",
+      "status": "failed",
+      "agent": "Finance Ops Agent",
+      "model": "local/qwen-mock",
+      "trigger": "定时任务 · finance-reconcile",
+      "startedAt": "2026-12-02T09:21:34+08:00",
+      "endedAt": "2026-12-02T09:21:41+08:00",
+      "calls": [
+        {
+          "id": "bill-c01",
+          "label": "读取账单与规则",
+          "tool": "workspace.read",
+          "category": "file",
+          "status": "success",
+          "startedAt": "2026-12-02T09:21:34.080+08:00",
+          "durationMs": 86,
+          "permission": {"scope": "read", "mode": "auto", "grantedBy": "系统策略", "resource": "ops/billing/*", "risk": "low"},
+          "params": {"paths": ["ops/billing/2026Q3-invoices.csv", "ops/billing/rules.yaml"], "includeHidden": false},
+          "returnStatus": "OK · 2 files",
+          "returnSummary": "读取 2 个文件，共 184 KB；规则版本 r17。",
+          "sideEffects": ["file:read"],
+          "impacts": []
+        },
+        {
+          "id": "bill-c02",
+          "parentId": "bill-c01",
+          "label": "分析账单差异",
+          "tool": "model.reason",
+          "category": "model",
+          "status": "success",
+          "startedAt": "2026-12-02T09:21:34.180+08:00",
+          "durationMs": 620,
+          "permission": {"scope": "internal", "mode": "auto", "grantedBy": "系统策略", "resource": "local/qwen-mock", "risk": "low"},
+          "params": {"model": "local/qwen-mock", "temperature": 0.1, "maxTokens": 512, "prompt": "比较 Q3 账单与客户账户记录，列出可自动调账项"},
+          "returnStatus": "200 OK",
+          "returnSummary": "识别 3 个差异项；建议调账 ¥184.20，无越权项。",
+          "sideEffects": ["model:inference"],
+          "impacts": []
+        },
+        {
+          "id": "bill-c03",
+          "parentId": "bill-c02",
+          "label": "检索客户账本",
+          "tool": "crm.search",
+          "category": "record",
+          "status": "success",
+          "startedAt": "2026-12-02T09:21:34.810+08:00",
+          "durationMs": 214,
+          "permission": {"scope": "read", "mode": "auto", "grantedBy": "系统策略", "resource": "crm:acct-8841", "risk": "medium"},
+          "params": {"query": "account:acct-8841", "fields": ["name", "plan", "balance"], "apiKey": "crm_mock_7c9b2f"},
+          "returnStatus": "200 · 1 record",
+          "returnSummary": "客户「远岚科技」，当前余额 ¥12,680.00，账本状态正常。",
+          "sideEffects": ["record:read"],
+          "impacts": []
+        },
+        {
+          "id": "bill-c04",
+          "parentId": "bill-c03",
+          "label": "批量写入调账记录",
+          "tool": "ledger.batchUpdate",
+          "category": "record",
+          "status": "failed",
+          "startedAt": "2026-12-02T09:21:35.030+08:00",
+          "durationMs": 1480,
+          "permission": {"scope": "write", "mode": "approved", "grantedBy": "张敏 · 财务主管", "resource": "ledger:acct-8841", "risk": "high"},
+          "params": {"accountId": "acct-8841", "currency": "CNY", "adjustments": [{"invoice": "INV-8841-03", "amount": 184.2, "memo": "Price rule correction"}], "authorization": "Bearer mock-live-9e2a"},
+          "returnStatus": "409 Conflict",
+          "returnSummary": "",
+          "error": "事务死锁：账本行被并发锁定（lock_timeout=1200ms），事务已回滚。",
+          "sideEffects": ["database:write", "record:update", "audit:append"],
+          "impacts": [
+            {"kind": "file", "id": "ops/billing/2026Q3-invoices.csv", "label": "Q3 账单导出缓存", "state": "partial", "detail": "导出缓存已刷新至 v18，源文件未完成写入，校验和停留在 v17。"},
+            {"kind": "record", "id": "ledger:acct-8841", "label": "客户 8841 账本余额", "state": "unchanged", "detail": "事务已回滚；余额保持 ¥12,680.00，未生成调账流水。"},
+            {"kind": "record", "id": "audit:tx-7f21", "label": "审计事务 tx-7f21", "state": "partial", "detail": "审计日志记录了尝试与失败，但没有对应的成功事件。"}
+          ]
+        },
+        {
+          "id": "bill-c05",
+          "parentId": "bill-c04",
+          "label": "重试调账写入",
+          "tool": "ledger.batchUpdate",
+          "category": "record",
+          "status": "failed",
+          "startedAt": "2026-12-02T09:21:36.540+08:00",
+          "durationMs": 932,
+          "permission": {"scope": "write", "mode": "approved", "grantedBy": "张敏 · 财务主管", "resource": "ledger:acct-8841", "risk": "high"},
+          "params": {"accountId": "acct-8841", "idempotencyKey": "bill-7f21-retry-1", "adjustments": [{"invoice": "INV-8841-03", "amount": 184.2}], "authorization": "Bearer mock-live-9e2a"},
+          "returnStatus": "503 Service Unavailable",
+          "returnSummary": "",
+          "error": "账本服务触发限流；该任务的自动重试预算已耗尽，未继续写入。",
+          "sideEffects": ["database:write_attempt", "audit:append"],
+          "relation": {"type": "retry", "originCallId": "bill-c04", "reason": "事务死锁，按指数退避重试 1 次"},
+          "impacts": [
+            {"kind": "record", "id": "ledger:acct-8841", "label": "客户 8841 账本余额", "state": "unchanged", "detail": "重试请求被限流，未进入事务阶段。"}
+          ]
+        },
+        {
+          "id": "bill-c06",
+          "parentId": "bill-c04",
+          "label": "降级生成调账补丁",
+          "tool": "workspace.write",
+          "category": "file",
+          "status": "degraded",
+          "startedAt": "2026-12-02T09:21:37.490+08:00",
+          "durationMs": 354,
+          "permission": {"scope": "write", "mode": "approved", "grantedBy": "张敏 · 财务主管", "resource": "ops/billing/compensation/*", "risk": "medium"},
+          "params": {"path": "ops/billing/compensation/20261202-acct-8841.csv", "mode": "create", "checksum": "sha256:7b12…"},
+          "returnStatus": "201 Created",
+          "returnSummary": "已生成可复核的 CSV 补丁，包含 1 条调账记录与回滚说明。",
+          "sideEffects": ["file:create", "audit:append"],
+          "relation": {"type": "fallback", "originCallId": "bill-c04", "reason": "账本写入连续失败，切换为文件补丁 + 人工导入"},
+          "impacts": [
+            {"kind": "file", "id": "ops/billing/compensation/20261202-acct-8841.csv", "label": "调账补丁 CSV", "state": "created", "detail": "降级产物已落盘，等待财务人工导入账本。"}
+          ]
+        },
+        {
+          "id": "bill-c07",
+          "parentId": "bill-c04",
+          "label": "创建人工复核工单",
+          "tool": "workflow.createTicket",
+          "category": "record",
+          "status": "success",
+          "startedAt": "2026-12-02T09:21:37.860+08:00",
+          "durationMs": 322,
+          "permission": {"scope": "write", "mode": "approved", "grantedBy": "张敏 · 财务主管", "resource": "workflow:finance-review", "risk": "medium"},
+          "params": {"title": "Q3 调账失败复核 · acct-8841", "priority": "P1", "reviewerEmail": "finance-ops@example.com", "dueInHours": 4},
+          "returnStatus": "201 · TCK-4821",
+          "returnSummary": "工单 TCK-4821 已创建并分配给财务复核组，SLA 4 小时。",
+          "sideEffects": ["record:create", "workflow:assign"],
+          "relation": {"type": "compensation", "originCallId": "bill-c04", "reason": "为失败写入建立人工补偿路径"},
+          "impacts": [
+            {"kind": "record", "id": "ticket:TCK-4821", "label": "财务复核工单", "state": "created", "detail": "包含失败上下文、补丁路径与幂等键。"}
+          ]
+        },
+        {
+          "id": "bill-c08",
+          "parentId": "bill-c07",
+          "label": "发送审批 Webhook",
+          "tool": "notify.send",
+          "category": "external",
+          "status": "failed",
+          "startedAt": "2026-12-02T09:21:38.200+08:00",
+          "durationMs": 1812,
+          "permission": {"scope": "external", "mode": "approved", "grantedBy": "张敏 · 财务主管", "resource": "webhook:finance-approval", "risk": "high"},
+          "params": {"channel": "webhook", "url": "https://hooks.mock.local/finance/approval", "body": {"ticket": "TCK-4821", "phone": "13800138000", "customerEmail": "ops@example.com", "amount": "184.20"}, "webhookSecret": "whsec_mock_5a11"},
+          "returnStatus": "TIMEOUT · 1800ms",
+          "returnSummary": "",
+          "error": "外部审批 Webhook 未在 1800ms 内响应；因无法确认是否送达，未自动重试。",
+          "sideEffects": ["external:webhook", "notification:attempt"],
+          "relation": {"type": "compensation", "originCallId": "bill-c04", "reason": "尝试将补偿工单同步到外部审批系统"},
+          "impacts": [
+            {"kind": "external", "id": "webhook:finance-approval", "label": "财务审批 Webhook", "state": "failed", "detail": "POST 超时；幂等键 tck-4821，供应商未确认收讫。需人工核对外部审批队列。"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "task-refund-1032",
+      "title": "大额退款审批与回执",
+      "goal": "审批客户 8841 的退款申请，调用支付网关退款并完成审计与邮件回执。",
+      "status": "success",
+      "agent": "Support Ops Agent",
+      "model": "local/qwen-mock",
+      "trigger": "人工触发 · 工单 CS-7719",
+      "startedAt": "2026-12-02T09:02:12+08:00",
+      "endedAt": "2026-12-02T09:02:16+08:00",
+      "calls": [
+        {
+          "id": "ref-c01",
+          "label": "读取退款订单",
+          "tool": "orders.get",
+          "category": "record",
+          "status": "success",
+          "startedAt": "2026-12-02T09:02:12.120+08:00",
+          "durationMs": 44,
+          "permission": {"scope": "read", "mode": "auto", "grantedBy": "系统策略", "resource": "orders:SO-20261128", "risk": "low"},
+          "params": {"orderId": "SO-20261128", "includePaymentEvents": true},
+          "returnStatus": "200 OK",
+          "returnSummary": "订单金额 ¥4,280.00，已支付，退款窗口剩 2 天。",
+          "sideEffects": ["record:read"],
+          "impacts": []
+        },
+        {
+          "id": "ref-c02",
+          "parentId": "ref-c01",
+          "label": "评估退款政策",
+          "tool": "model.reason",
+          "category": "model",
+          "status": "success",
+          "startedAt": "2026-12-02T09:02:12.170+08:00",
+          "durationMs": 388,
+          "permission": {"scope": "internal", "mode": "auto", "grantedBy": "系统策略", "resource": "local/qwen-mock", "risk": "low"},
+          "params": {"model": "local/qwen-mock", "temperature": 0, "maxTokens": 256, "orderId": "SO-20261128"},
+          "returnStatus": "200 OK",
+          "returnSummary": "符合全额退款；无风控拦截，需财务二次确认。",
+          "sideEffects": ["model:inference"],
+          "impacts": []
+        },
+        {
+          "id": "ref-c03",
+          "parentId": "ref-c02",
+          "label": "发起支付网关退款",
+          "tool": "payments.refund",
+          "category": "external",
+          "status": "failed",
+          "startedAt": "2026-12-02T09:02:12.560+08:00",
+          "durationMs": 1204,
+          "permission": {"scope": "external", "mode": "approved", "grantedBy": "李悦 · 财务复核", "resource": "payment:gateway-prod", "risk": "high"},
+          "params": {"orderId": "SO-20261128", "amount": 4280, "currency": "CNY", "customerEmail": "river@example.com", "cardLast4": "6222027788991204"},
+          "returnStatus": "429 Too Many Requests",
+          "returnSummary": "",
+          "error": "支付网关请求频率限制；未分配退款流水号。",
+          "sideEffects": ["external:payment", "record:write_attempt"],
+          "impacts": [
+            {"kind": "external", "id": "payment:gateway-prod", "label": "支付网关退款请求", "state": "failed", "detail": "请求在限流器处被拒绝，退款未创建。"},
+            {"kind": "record", "id": "refund:SO-20261128", "label": "本地退款申请", "state": "unchanged", "detail": "未写入退款流水号，保持待处理状态。"}
+          ]
+        },
+        {
+          "id": "ref-c04",
+          "parentId": "ref-c03",
+          "label": "重试支付网关退款",
+          "tool": "payments.refund",
+          "category": "external",
+          "status": "success",
+          "startedAt": "2026-12-02T09:02:13.830+08:00",
+          "durationMs": 880,
+          "permission": {"scope": "external", "mode": "approved", "grantedBy": "李悦 · 财务复核", "resource": "payment:gateway-prod", "risk": "high"},
+          "params": {"orderId": "SO-20261128", "amount": 4280, "currency": "CNY", "idempotencyKey": "refund-SO-20261128-r1", "cardLast4": "6222027788991204"},
+          "returnStatus": "201 · refund RF-99102",
+          "returnSummary": "退款已受理，流水号 RF-99102，预计 1–3 个工作日到账。",
+          "sideEffects": ["external:payment", "record:update", "audit:append"],
+          "relation": {"type": "retry", "originCallId": "ref-c03", "reason": "429 限流后等待 1.2 秒，以同一幂等键重试"},
+          "impacts": [
+            {"kind": "external", "id": "payment:gateway-prod", "label": "支付网关退款请求", "state": "recovered", "detail": "重试已受理并返回流水号 RF-99102。"},
+            {"kind": "record", "id": "refund:SO-20261128", "label": "本地退款申请", "state": "created", "detail": "退款记录已关联网关流水号 RF-99102。"}
+          ]
+        },
+        {
+          "id": "ref-c05",
+          "parentId": "ref-c04",
+          "label": "写入退款审计",
+          "tool": "audit.append",
+          "category": "record",
+          "status": "success",
+          "startedAt": "2026-12-02T09:02:14.730+08:00",
+          "durationMs": 122,
+          "permission": {"scope": "write", "mode": "auto", "grantedBy": "系统策略", "resource": "audit:refund", "risk": "medium"},
+          "params": {"event": "refund.approved", "orderId": "SO-20261128", "refundId": "RF-99102", "operator": "agent/support-ops"},
+          "returnStatus": "201 Created",
+          "returnSummary": "审计事件 audit:evt-09f4 已持久化，包含审批人与重试链路。",
+          "sideEffects": ["audit:append", "record:create"],
+          "impacts": []
+        },
+        {
+          "id": "ref-c06",
+          "parentId": "ref-c05",
+          "label": "发送退款回执",
+          "tool": "notify.email",
+          "category": "external",
+          "status": "success",
+          "startedAt": "2026-12-02T09:02:14.880+08:00",
+          "durationMs": 201,
+          "permission": {"scope": "external", "mode": "approved", "grantedBy": "李悦 · 财务复核", "resource": "mail:customer-receipt", "risk": "medium"},
+          "params": {"to": "river@example.com", "template": "refund-receipt-v3", "refundId": "RF-99102", "smtpToken": "smtp_mock_1c2d"},
+          "returnStatus": "202 Accepted",
+          "returnSummary": "邮件已进入发件队列，回执 ID mail-2a61。",
+          "sideEffects": ["external:email", "notification:send"],
+          "impacts": [
+            {"kind": "external", "id": "mail:customer-receipt", "label": "客户退款邮件", "state": "created", "detail": "已进入队列，消息 ID mail-2a61。"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "task-reindex-1107",
+      "title": "知识库增量索引重建",
+      "goal": "扫描最近变更的 47 篇文档，更新向量索引并校验检索质量。",
+      "status": "degraded",
+      "agent": "Knowledge Agent",
+      "model": "local/embed-mock",
+      "trigger": "文件变更 · docs/**",
+      "startedAt": "2026-12-02T08:50:02+08:00",
+      "endedAt": "2026-12-02T08:50:07+08:00",
+      "calls": [
+        {
+          "id": "idx-c01",
+          "label": "扫描变更文档",
+          "tool": "workspace.scan",
+          "category": "file",
+          "status": "success",
+          "startedAt": "2026-12-02T08:50:02.030+08:00",
+          "durationMs": 109,
+          "permission": {"scope": "read", "mode": "auto", "grantedBy": "系统策略", "resource": "docs/**", "risk": "low"},
+          "params": {"roots": ["docs/guides", "docs/security", "docs/api"], "changedSince": "2026-12-01T00:00:00Z"},
+          "returnStatus": "OK · 47 documents",
+          "returnSummary": "发现 47 篇变更文档，其中 3 篇包含解析告警。",
+          "sideEffects": ["file:read"],
+          "impacts": []
+        },
+        {
+          "id": "idx-c02",
+          "parentId": "idx-c01",
+          "label": "批量生成向量",
+          "tool": "index.embed",
+          "category": "model",
+          "status": "degraded",
+          "startedAt": "2026-12-02T08:50:02.150+08:00",
+          "durationMs": 2280,
+          "permission": {"scope": "internal", "mode": "auto", "grantedBy": "系统策略", "resource": "local/embed-mock", "risk": "low"},
+          "params": {"model": "local/embed-mock", "batchSize": 16, "documents": 47, "cacheToken": "cache_mock_8e11"},
+          "returnStatus": "206 Partial Content",
+          "returnSummary": "44 篇完成向量化；3 篇因解析失败被跳过。",
+          "error": "3 篇文档缺少可提取文本：docs/security/runbook.md 等，已保留旧向量。",
+          "sideEffects": ["model:inference", "cache:write"],
+          "impacts": [
+            {"kind": "file", "id": "docs/security/runbook.md", "label": "安全运行手册", "state": "partial", "detail": "正文解析失败，索引仍指向 11 月版本，可能返回过期步骤。"},
+            {"kind": "record", "id": "index:nodes-1204", "label": "向量索引节点集", "state": "partial", "detail": "已写入 44 篇文档的新节点，3 篇保留旧节点。"}
+          ]
+        },
+        {
+          "id": "idx-c03",
+          "parentId": "idx-c02",
+          "label": "降级重建索引",
+          "tool": "index.rebuild",
+          "category": "record",
+          "status": "success",
+          "startedAt": "2026-12-02T08:50:04.450+08:00",
+          "durationMs": 940,
+          "permission": {"scope": "write", "mode": "approved", "grantedBy": "自动策略 · 低风险降级", "resource": "index:knowledge-v3", "risk": "medium"},
+          "params": {"index": "knowledge-v3", "strategy": "incremental-merge", "preserveStale": true, "expectedNodes": 47},
+          "returnStatus": "200 OK",
+          "returnSummary": "索引已合并；44 个新节点 + 3 个旧节点，检索服务保持在线。",
+          "sideEffects": ["record:update", "cache:write"],
+          "relation": {"type": "fallback", "originCallId": "idx-c02", "reason": "向量化部分失败，改用增量合并保留旧索引"},
+          "impacts": [
+            {"kind": "record", "id": "index:knowledge-v3", "label": "知识库索引 v3", "state": "partial", "detail": "已合并新旧节点，需人工重新解析 3 篇文档。"}
+          ]
+        },
+        {
+          "id": "idx-c04",
+          "parentId": "idx-c03",
+          "label": "抽查检索质量",
+          "tool": "index.query",
+          "category": "record",
+          "status": "success",
+          "startedAt": "2026-12-02T08:50:05.410+08:00",
+          "durationMs": 176,
+          "permission": {"scope": "read", "mode": "auto", "grantedBy": "系统策略", "resource": "index:knowledge-v3", "risk": "low"},
+          "params": {"queries": ["deploy rollback", "api auth token", "security checklist"], "topK": 5},
+          "returnStatus": "200 OK",
+          "returnSummary": "3 个抽查查询均命中；1 条返回旧版运行手册内容。",
+          "sideEffects": ["record:read"],
+          "impacts": []
+        },
+        {
+          "id": "idx-c05",
+          "parentId": "idx-c04",
+          "label": "通知索引负责人",
+          "tool": "notify.slack",
+          "category": "external",
+          "status": "success",
+          "startedAt": "2026-12-02T08:50:05.610+08:00",
+          "durationMs": 312,
+          "permission": {"scope": "external", "mode": "auto", "grantedBy": "系统策略", "resource": "slack:knowledge-ops", "risk": "medium"},
+          "params": {"channel": "#knowledge-ops", "template": "index-degraded", "staleFiles": 3, "webhookToken": "slack_mock_44af"},
+          "returnStatus": "200 OK",
+          "returnSummary": "已在 #knowledge-ops 发送降级摘要与人工修复提示。",
+          "sideEffects": ["external:message", "notification:send"],
+          "relation": {"type": "compensation", "originCallId": "idx-c02", "reason": "通知负责人处理 3 篇解析失败文档"},
+          "impacts": [
+            {"kind": "external", "id": "slack:knowledge-ops", "label": "知识库运维频道", "state": "created", "detail": "消息已送达，包含旧索引影响范围。"}
+          ]
+        }
+      ]
+    }
+  ]
+}
