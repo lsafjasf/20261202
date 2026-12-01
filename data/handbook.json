@@ -1,0 +1,190 @@
+{
+  "title": "星禾科技员工手册",
+  "version": "2026.12",
+  "effective_from": "2026-12-01",
+  "employment_types": [
+    {"value": "full_time", "label": "全职员工"},
+    {"value": "part_time", "label": "兼职员工"},
+    {"value": "dispatch", "label": "劳务派遣"},
+    {"value": "intern", "label": "实习生"},
+    {"value": "rehire", "label": "退休返聘"}
+  ],
+  "work_locations": [
+    {"value": "beijing", "label": "北京"},
+    {"value": "shanghai", "label": "上海"},
+    {"value": "shenzhen", "label": "深圳"},
+    {"value": "hangzhou", "label": "杭州"},
+    {"value": "chengdu", "label": "成都"},
+    {"value": "remote", "label": "远程办公"}
+  ],
+  "clauses": [
+    {
+      "id": "annual-leave",
+      "title": "年休假申请与折算",
+      "chapter": "第四章 假期与休息",
+      "article": "第 18 条",
+      "page": 32,
+      "summary": "员工按累计工作年限享受年休假，入职、离职或假期类型变化时按当年度在职时间折算。",
+      "text": "员工连续工作满十二个月后，按累计工作年限享受带薪年休假。年度内入职、离职或岗位属性发生变化的，按实际在职月份折算。",
+      "employment_types": ["full_time", "dispatch"],
+      "work_locations": ["beijing", "shanghai", "shenzhen", "hangzhou", "chengdu", "remote"],
+      "trigger_keywords": ["年假", "年休假", "休假", "请假", "折算", "入职", "离职"],
+      "exceptions": [
+        "试用期员工当年度年休假按实际在职时间折算。",
+        "已享受寒暑假或高于法定标准假期的员工，按当地规定另行核算。"
+      ],
+      "facts_to_confirm": [
+        {"question": "员工的累计工作年限是多少？", "reason": "累计工作年限决定年休假天数。"},
+        {"question": "员工本年度已休年假天数是多少？", "reason": "需要扣除已使用额度后计算剩余天数。"},
+        {"question": "员工是否处于试用期或已提出离职？", "reason": "这些状态会触发折算规则。"}
+      ]
+    },
+    {
+      "id": "remote-work",
+      "title": "远程办公申请与信息安全",
+      "chapter": "第五章 工作方式",
+      "article": "第 5.2 条",
+      "page": 41,
+      "summary": "远程办公须经直线经理批准并完成信息安全培训，远程地点应满足保密和网络要求。",
+      "text": "员工因居住地、照护或业务安排需要远程办公的，应提前提交申请。远程办公期间须遵守信息安全规范，不得在公共网络处理机密资料。",
+      "employment_types": ["full_time", "part_time", "intern"],
+      "work_locations": ["remote", "beijing", "shanghai", "hangzhou"],
+      "trigger_keywords": ["远程", "居家", "在家", "办公地点", "异地办公", "网络", "信息安全"],
+      "exceptions": [
+        "客户现场驻场期间不适用远程办公安排。",
+        "涉及机密数据或受监管岗位的远程申请须经信息安全负责人额外批准。"
+      ],
+      "facts_to_confirm": [
+        {"question": "直线经理是否已批准该员工的远程办公申请？", "reason": "远程办公须有事先审批记录。"},
+        {"question": "员工是否已完成当年度信息安全培训？", "reason": "未完成培训不得处理公司数据。"},
+        {"question": "远程办公地点是否固定并符合保密要求？", "reason": "不同地点适用的税务和信息安全规则可能不同。"}
+      ]
+    },
+    {
+      "id": "probation",
+      "title": "试用期约定与转正",
+      "chapter": "第二章 聘用与入职",
+      "article": "第 7 条",
+      "page": 13,
+      "summary": "试用期期限应与劳动合同期限匹配，期满前完成转正评估，不得重复约定试用期。",
+      "text": "新员工试用期依据劳动合同期限依法约定。试用期届满前，直线经理应完成绩效与合规评估，并提交转正意见。",
+      "employment_types": ["full_time", "dispatch"],
+      "work_locations": ["beijing", "shanghai", "shenzhen", "hangzhou", "chengdu"],
+      "trigger_keywords": ["试用", "转正", "试用期", "考核", "劳动合同", "延长"],
+      "exceptions": [
+        "劳动合同期限不满三个月的，不得约定试用期。",
+        "同一用人单位与同一员工只能约定一次试用期。"
+      ],
+      "facts_to_confirm": [
+        {"question": "劳动合同期限和已约定的试用期分别是多少？", "reason": "试用期上限由合同期限决定。"},
+        {"question": "员工此前是否在本公司有过用工记录？", "reason": "需要判断是否存在重复约定试用期。"},
+        {"question": "转正评估是否已经完成并留档？", "reason": "转正处理应有书面评估依据。"}
+      ]
+    },
+    {
+      "id": "overtime",
+      "title": "加班审批与调休",
+      "chapter": "第六章 工时与考勤",
+      "article": "第 6.4 条",
+      "page": 48,
+      "summary": "加班须事先申请并经直属负责人审批，实际加班以审批单和考勤记录共同认定。",
+      "text": "因工作需要延长工作时间的，员工应事先提交加班申请。经批准的加班可依法安排调休或支付加班费，法定节假日加班不适用调休替代。",
+      "employment_types": ["full_time", "dispatch"],
+      "work_locations": ["beijing", "shanghai", "shenzhen", "hangzhou", "chengdu", "remote"],
+      "trigger_keywords": ["加班", "调休", "周末", "法定节假日", "工时", "考勤", "延时"],
+      "exceptions": [
+        "未经审批的自愿延时不属于公司安排的加班。",
+        "不定时工作制岗位按审批备案的工时制度执行。"
+      ],
+      "facts_to_confirm": [
+        {"question": "加班是否事先取得直属负责人审批？", "reason": "审批记录是认定公司安排加班的关键。"},
+        {"question": "加班发生的具体日期和时长是多少？", "reason": "需要与考勤记录交叉核对。"},
+        {"question": "该日期是否为法定节假日？", "reason": "法定节假日加班的补偿规则不同。"}
+      ]
+    },
+    {
+      "id": "business-travel",
+      "title": "出差审批与差旅标准",
+      "chapter": "第七章 差旅与费用",
+      "article": "第 7.1 条",
+      "page": 56,
+      "summary": "员工出差前须完成行程审批，交通、住宿和补贴按目的地及职级标准执行。",
+      "text": "员工因公出差应预先提交行程与预算，经直属负责人批准后成行。出差期间应保留合规票据，并在返程后十个工作日内完成报销。",
+      "employment_types": ["full_time", "part_time", "dispatch", "rehire"],
+      "work_locations": ["beijing", "shanghai", "shenzhen", "hangzhou", "chengdu", "remote"],
+      "trigger_keywords": ["出差", "差旅", "外地", "行程", "报销", "住宿", "交通"],
+      "exceptions": [
+        "境外差旅须额外取得事业部负责人和合规团队批准。",
+        "客户承担费用的差旅不得重复报销。"
+      ],
+      "facts_to_confirm": [
+        {"question": "出差目的地、起止日期和预计天数是什么？", "reason": "目的地和时长决定差旅标准。"},
+        {"question": "是否已完成出差审批和预算确认？", "reason": "未经审批的差旅费用可能无法报销。"},
+        {"question": "交通与住宿费用是否由客户或其他方承担？", "reason": "需要避免重复报销。"}
+      ]
+    },
+    {
+      "id": "part-time-pay",
+      "title": "非全日制与兼职人员结算",
+      "chapter": "第三章 薪酬与福利",
+      "article": "第 12.3 条",
+      "page": 27,
+      "summary": "兼职及非全日制人员按实际工时结算，结算周期、个税和工伤保险按用工协议执行。",
+      "text": "非全日制员工的劳动报酬以小时计酬为主，结算周期不得超过十五日。兼职人员应签署相应协议，并按实际出勤记录核算报酬。",
+      "employment_types": ["part_time", "dispatch", "intern", "rehire"],
+      "work_locations": ["beijing", "shanghai", "shenzhen", "hangzhou", "chengdu", "remote"],
+      "trigger_keywords": ["兼职", "非全日制", "时薪", "工时", "结算", "报酬", "派遣", "实习补贴"],
+      "exceptions": [
+        "非全日制用工不得约定试用期。",
+        "劳务派遣人员的工资和社保由派遣单位依法承担，公司按协议结算服务费。"
+      ],
+      "facts_to_confirm": [
+        {"question": "员工的用工协议类型和计薪方式是什么？", "reason": "不同用工类型适用不同的结算规则。"},
+        {"question": "本期实际出勤工时和已结算金额是多少？", "reason": "需要核对工时记录与支付记录。"},
+        {"question": "工资或服务费由公司还是派遣单位支付？", "reason": "支付主体决定审批与留档要求。"}
+      ]
+    },
+    {
+      "id": "confidentiality",
+      "title": "保密义务与资料管理",
+      "chapter": "第九章 行为规范",
+      "article": "第 9.5 条",
+      "page": 73,
+      "summary": "员工对业务、客户和技术资料负有保密义务，离职时须完成资料与设备交接。",
+      "text": "员工在任职期间及离职后均应保护公司及客户的机密信息。未经授权不得复制、外传或用于个人目的，发现泄露风险应立即报告。",
+      "employment_types": ["full_time", "part_time", "dispatch", "intern", "rehire"],
+      "work_locations": ["beijing", "shanghai", "shenzhen", "hangzhou", "chengdu", "remote"],
+      "trigger_keywords": ["保密", "机密", "客户资料", "外传", "复制", "离职", "设备", "泄露", "信息安全"],
+      "exceptions": [
+        "已公开信息或员工能够证明在入职前已合法掌握的信息不属于保密范围。",
+        "依法向监管机关披露的，应在法律允许范围内事先通知公司。"
+      ],
+      "facts_to_confirm": [
+        {"question": "涉及的信息属于哪一级密级？", "reason": "不同密级对应不同的访问和传输要求。"},
+        {"question": "信息是否已经公开或由员工合法独立取得？", "reason": "这会影响保密义务的适用范围。"},
+        {"question": "员工是否仍持有公司设备或需交接的资料？", "reason": "离职或转岗时应完成资产清点。"}
+      ]
+    },
+    {
+      "id": "work-injury",
+      "title": "工伤报告与就医安排",
+      "chapter": "第八章 安全与健康",
+      "article": "第 8.2 条",
+      "page": 65,
+      "summary": "发生工作相关伤害时应立即就医并报告，公司协助开展工伤认定和后续保障。",
+      "text": "员工在工作时间和工作场所内因工作原因受到伤害的，应立即就医并通知直属负责人及人力资源部门。公司依法协助申请工伤认定。",
+      "employment_types": ["full_time", "part_time", "dispatch", "intern", "rehire"],
+      "work_locations": ["beijing", "shanghai", "shenzhen", "hangzhou", "chengdu", "remote"],
+      "trigger_keywords": ["受伤", "工伤", "事故", "就医", "安全", "职业伤害", "通勤"],
+      "exceptions": [
+        "故意犯罪、醉酒或吸毒导致伤亡的，不认定为工伤。",
+        "劳务派遣人员的工伤认定申请主体以派遣单位和参保地规定为准。"
+      ],
+      "facts_to_confirm": [
+        {"question": "伤害发生的时间、地点和具体经过是什么？", "reason": "需要判断是否与工作原因相关。"},
+        {"question": "员工是否已就医并取得诊断记录？", "reason": "医疗材料是后续认定和保障的基础。"},
+        {"question": "员工的社保参保地和用工主体是谁？", "reason": "工伤认定与待遇支付主体可能不同。"}
+      ]
+    }
+  ]
+}

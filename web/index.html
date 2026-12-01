@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>手册条款适用性检查</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true">章</span>
+        <span>
+          <strong>手册条款罗盘</strong>
+          <small>员工手册条款适用性检查</small>
+        </span>
+      </a>
+      <div class="system-meta">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="policy-badge">正在载入政策…</span>
+        <span class="meta-divider" aria-hidden="true"></span>
+        <span id="model-badge">本地 Mock</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="intake-column" aria-labelledby="intake-title">
+        <div class="card intake-card">
+          <div class="eyebrow">01 · 输入事实</div>
+          <h1 id="intake-title">这项情形，<br>手册怎么说？</h1>
+          <p class="lede">输入员工类型、工作地点和具体情形，系统会列出可能适用的条款、例外及仍需核实的事实。</p>
+
+          <form id="create-form" novalidate>
+            <label class="field">
+              <span class="field-label">确认人</span>
+              <input id="manager" name="manager" type="text" autocomplete="name" maxlength="80" placeholder="填写本次检查的负责人" required>
+            </label>
+
+            <div class="field-grid">
+              <label class="field">
+                <span class="field-label">员工雇佣类型</span>
+                <select id="employment-type" name="employment_type" required>
+                  <option value="">请选择</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label">工作地点</span>
+                <select id="work-location" name="work_location" required>
+                  <option value="">请选择</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="field-label">具体情形</span>
+              <textarea id="situation" name="situation" maxlength="4000" rows="7" placeholder="例如：员工入职 3 个月，在上海办公，计划下月起每周远程办公 2 天，需要确认年假和远程办公规则。" required></textarea>
+              <span class="field-hint">请写明时间、地点、已采取的动作和希望确认的问题。</span>
+            </label>
+
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+            <button id="create-button" class="button button-primary button-wide" type="submit">
+              <span>开始条款判定</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="card recent-card" id="recent-section" hidden>
+          <div class="section-title-row">
+            <div>
+              <div class="eyebrow">最近检查</div>
+              <h2>已保存的记录</h2>
+            </div>
+            <button class="button button-quiet button-small" id="refresh-recent" type="button">刷新</button>
+          </div>
+          <div id="recent-list" class="recent-list"></div>
+        </div>
+
+        <div class="process-note">
+          <span class="process-number">3</span>
+          <p><strong>完整留痕</strong><br>每次重新判定都会生成新版本；旧版本和政策版本不会被覆盖，人工确认以追加记录保存。</p>
+        </div>
+      </section>
+
+      <section class="result-column" aria-live="polite">
+        <div class="card empty-state" id="empty-state">
+          <div class="empty-orbit" aria-hidden="true">
+            <span>条</span>
+          </div>
+          <h2>等待一次情形描述</h2>
+          <p>判定结果会在这里按条款展开。你可以逐条确认，也可以在员工类型或工作地点变化后重新判定。</p>
+          <div class="empty-steps">
+            <span><b>1</b> 提交事实</span>
+            <span><b>2</b> 核对条款</span>
+            <span><b>3</b> 逐条确认</span>
+          </div>
+        </div>
+
+        <div id="result-root" hidden>
+          <section class="card result-header-card">
+            <div class="result-kicker">
+              <span id="check-id">检查记录</span>
+              <span id="save-state" class="save-state">已保存</span>
+            </div>
+            <div class="result-title-row">
+              <div>
+                <h2 id="result-title">条款判定结果</h2>
+                <p id="result-context" class="result-context"></p>
+              </div>
+              <div class="revision-stamp">
+                <span>当前版本</span>
+                <strong id="current-revision">v1</strong>
+              </div>
+            </div>
+            <div id="result-chips" class="chip-row"></div>
+
+            <form id="reassess-form" class="reassess-panel">
+              <div class="reassess-heading">
+                <div>
+                  <strong>员工信息有变化？</strong>
+                  <span>更新雇佣类型或工作地点后将重新判断并保存为新版本。</span>
+                </div>
+                <span class="mini-label">RE-EVALUATE</span>
+              </div>
+              <div class="reassess-controls">
+                <label class="field field-compact">
+                  <span class="field-label">雇佣类型</span>
+                  <select id="reassess-employment-type" required></select>
+                </label>
+                <label class="field field-compact">
+                  <span class="field-label">工作地点</span>
+                  <select id="reassess-work-location" required></select>
+                </label>
+                <button id="reassess-button" class="button button-secondary" type="submit">保存变更并重新判定</button>
+              </div>
+              <p id="reassess-error" class="form-error" role="alert" hidden></p>
+            </form>
+          </section>
+
+          <section class="card assessment-card">
+            <div class="section-title-row">
+              <div>
+                <div class="eyebrow">02 · 条款清单</div>
+                <h2>可能适用的条款</h2>
+              </div>
+              <span id="assessment-count" class="count-pill"></span>
+            </div>
+            <p id="historical-notice" class="historical-notice" hidden>你正在查看历史版本。历史确认记录保留在下方，但不能在此版本新增确认。</p>
+            <div id="assessment-list" class="assessment-list"></div>
+          </section>
+
+          <section class="card revision-card">
+            <div class="section-title-row">
+              <div>
+                <div class="eyebrow">版本与政策</div>
+                <h2>判定历史</h2>
+              </div>
+              <span class="count-pill" id="revision-count"></span>
+            </div>
+            <div id="revision-list" class="revision-list"></div>
+          </section>
+
+          <section class="card audit-card">
+            <div class="section-title-row">
+              <div>
+                <div class="eyebrow">03 · 人工确认</div>
+                <h2>确认记录</h2>
+              </div>
+              <span class="count-pill" id="confirmation-count"></span>
+            </div>
+            <p class="section-copy">确认操作只追加记录，不会覆盖旧版本或旧结论。</p>
+            <div id="confirmation-list" class="confirmation-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>星禾科技 · 员工关系工作台</span>
+      <span>结果用于辅助判断，最终决定应有事实依据并留档。</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
