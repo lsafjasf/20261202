@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%232f5fe0'/%3E%3Cpath d='M4 16l4.5-5 3 2.5L16 8l4 4.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='8' r='2' fill='%23ffd76a'/%3E%3C/svg%3E" />
+  <title>指标异常解释工作台</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 17l5-6 4 3 5-7 4 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="7" r="2.4" fill="currentColor"/></svg>
+      </span>
+      <div>
+        <h1>指标异常解释工作台</h1>
+        <p>点选异常时间点 · 维度下钻 · 相似历史区间 · 原因证据与人工结论</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="badge badge-model" id="model-badge" data-testid="model-badge">本地 Mock 模型</span>
+      <span class="badge badge-data" id="data-version-badge" data-testid="data-version-badge">数据 v1</span>
+      <label class="analyst-field">分析员
+        <input id="analyst-input" data-testid="analyst-input" maxlength="20" placeholder="输入姓名" />
+      </label>
+      <button class="btn btn-ghost" id="btn-reset" data-testid="reset-btn" type="button">重置演示数据</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="card chart-card" aria-label="指标趋势图">
+      <div class="card-head">
+        <div>
+          <h2 id="chart-title">指标趋势</h2>
+          <p class="card-sub" id="chart-sub">红色菱形为检测到的异常时间点，点击查看解释</p>
+        </div>
+        <div class="legend" id="chart-legend">
+          <span><i class="lg-line"></i>指标值</span>
+          <span><i class="lg-baseline"></i>基线</span>
+          <span><i class="lg-anomaly"></i>异常点</span>
+          <span><i class="lg-backfill"></i>回刷修正</span>
+        </div>
+      </div>
+      <div class="chart-wrap" id="chart-wrap">
+        <div id="chart" data-testid="chart"></div>
+        <div class="chart-tip" id="chart-tip" hidden></div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="col col-left">
+        <article class="card">
+          <div class="card-head"><h2>异常时间点</h2><span class="count-pill" id="anomaly-count">0</span></div>
+          <div class="anomaly-list" id="anomaly-list" data-testid="anomaly-list"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h2>操作审计</h2><button class="link-btn" id="btn-refresh-audit" type="button">刷新</button></div>
+          <div class="audit-list" id="audit-list" data-testid="audit-list"></div>
+        </article>
+      </section>
+
+      <section class="col col-detail">
+        <div class="detail-empty card" id="detail-empty">
+          <div class="empty-icon">◎</div>
+          <p>请在上方趋势图或左侧列表中点选一个异常时间点</p>
+          <p class="muted">系统将列出相关维度、相似历史区间、可能原因与证据</p>
+        </div>
+        <div id="detail" hidden>
+          <div id="detail-banner"></div>
+
+          <article class="card" data-testid="cause-section">
+            <div class="card-head">
+              <h2>可能原因 <span class="muted small" id="cause-count"></span></h2>
+              <div class="filter-chips" id="cause-filters">
+                <button class="chip active" data-filter="all" type="button">全部</button>
+                <button class="chip" data-filter="pending" type="button">待判断</button>
+                <button class="chip" data-filter="confirmed" type="button">已确认</button>
+                <button class="chip" data-filter="excluded" type="button">已排除</button>
+              </div>
+            </div>
+            <div class="cause-list" id="cause-list" data-testid="cause-list"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head"><h2>相关维度</h2><span class="card-sub">异常窗口 vs 基线</span></div>
+            <div id="dimension-list" data-testid="dimension-list"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head"><h2>相似历史区间</h2><span class="card-sub">本地 Mock 波形相似度</span></div>
+            <div class="similar-list" id="similar-list" data-testid="similar-list"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head"><h2>分析备注</h2></div>
+            <textarea id="note-text" class="textarea" rows="3" maxlength="2000" placeholder="记录分析过程、判断依据、跟进人或后续动作…"></textarea>
+            <div class="row-end">
+              <button class="btn btn-primary" id="btn-save-note" data-testid="save-note-btn" type="button">保存备注</button>
+            </div>
+            <div class="note-list" id="note-list" data-testid="note-list"></div>
+          </article>
+
+          <article class="card conclusion-card">
+            <div class="card-head"><h2>异常结论</h2><span id="conclusion-status"></span></div>
+            <textarea id="conclusion-summary" class="textarea" rows="3" placeholder="填写最终结论：主因、排除项依据、后续跟进…"></textarea>
+            <div class="row-end">
+              <button class="btn btn-primary" id="btn-conclude" data-testid="conclude-btn" type="button">完成结论</button>
+              <button class="btn btn-ghost" id="btn-manual-reopen" data-testid="manual-reopen-btn" type="button">重新打开结论</button>
+            </div>
+            <div id="conclusion-meta" class="conclusion-meta"></div>
+          </article>
+        </div>
+      </section>
+
+      <aside class="col col-side">
+        <article class="card">
+          <div class="card-head"><h2>数据回刷</h2></div>
+          <p class="card-text">回刷晚高峰埋点数据后，系统会重新验证全部原因；<strong>人工确认/排除与备注不会被覆盖</strong>，证据变化的确认项会被标记。</p>
+          <button class="btn btn-warn btn-block" id="btn-backfill" data-testid="backfill-btn" type="button">执行数据回刷（演示场景）</button>
+          <div id="backfill-result" class="action-result" data-testid="backfill-result"></div>
+          <div class="backfill-history" id="backfill-history"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><h2>相关事件</h2><span class="card-sub">撤回后重开结论</span></div>
+          <div class="event-list" id="event-list" data-testid="event-list"></div>
+        </article>
+
+        <article class="card">
+          <details>
+            <summary class="details-summary">Mock 模型调用记录 <span class="muted small" id="model-call-count"></span></summary>
+            <div class="model-call-list" id="model-call-list" data-testid="model-call-list"></div>
+          </details>
+        </article>
+      </aside>
+    </div>
+  </main>
+
+  <div class="modal-mask" id="withdraw-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="withdraw-title">
+      <h3 id="withdraw-title">撤回相关事件</h3>
+      <p class="modal-event" id="withdraw-event-name"></p>
+      <label class="field-label" for="withdraw-reason">撤回原因（将写入审计与证据失效说明）</label>
+      <textarea id="withdraw-reason" class="textarea" rows="3"></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="withdraw-cancel" type="button">取消</button>
+        <button class="btn btn-danger" id="withdraw-confirm" data-testid="withdraw-confirm-btn" type="button">确认撤回</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
