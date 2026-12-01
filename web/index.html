@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draftline · 岗位说明工作台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" role="img"><path d="M5 5h11l7 7v11H5z"></path><path d="M16 5v7h7M9 16h10M9 20h7"></path></svg>
+        </span>
+        <div>
+          <strong>Draftline</strong>
+          <span>岗位说明工作台</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="model-pill"><i></i> Local Mock</span>
+        <button class="button button-quiet" id="compareButton" type="button">比较与合并</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="left-column" aria-label="需求输入与版本">
+        <section class="panel input-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">BRIEF</p>
+              <h2>岗位需求</h2>
+            </div>
+            <span class="step-mark">01</span>
+          </div>
+          <label class="field">
+            <span>岗位名称</span>
+            <input id="jobTitle" type="text" autocomplete="off" placeholder="例如：高级后端工程师">
+          </label>
+          <label class="field">
+            <span>团队背景</span>
+            <textarea id="teamBackground" rows="3" placeholder="团队使命、协作对象与业务上下文"></textarea>
+          </label>
+          <div class="field-group">
+            <div class="field-label-row">
+              <span>岗位职责</span>
+              <button class="text-action" type="button" id="addResponsibility">+ 添加</button>
+            </div>
+            <div class="input-list" id="responsibilityList"></div>
+          </div>
+          <div class="field-group">
+            <div class="field-label-row">
+              <span>技能要求</span>
+              <button class="text-action" type="button" id="addSkill">+ 添加</button>
+            </div>
+            <div class="input-list" id="skillList"></div>
+          </div>
+          <button class="button button-primary generate-button" type="button" id="generateButton">
+            <span>生成新草稿</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"></path></svg>
+          </button>
+          <p class="helper-text">生成结果来自本地 mock，不会发送到外部服务。</p>
+        </section>
+
+        <section class="panel versions-panel">
+          <div class="panel-heading compact">
+            <div>
+              <p class="eyebrow">HISTORY</p>
+              <h2>版本记录</h2>
+            </div>
+            <span class="count-badge" id="versionCount">0</span>
+          </div>
+          <div class="version-list" id="versionList"></div>
+        </section>
+      </aside>
+
+      <section class="editor-column" aria-label="岗位说明编辑器">
+        <div id="emptyState" class="empty-state hidden">
+          <span class="empty-mark">Aa</span>
+          <h2>从岗位需求开始</h2>
+          <p>填写职责、技能和团队背景，生成第一版岗位说明草稿。</p>
+        </div>
+        <div id="editor" class="editor hidden">
+          <header class="editor-header">
+            <div class="editor-title-row">
+              <div>
+                <p class="eyebrow">LIVE DOCUMENT</p>
+                <input class="version-name-input" id="versionName" aria-label="版本名称">
+              </div>
+              <div class="editor-actions">
+                <button class="button button-quiet" type="button" id="localizeButton">本地化</button>
+                <button class="button button-quiet" type="button" id="alignButton">对齐最新需求</button>
+                <button class="button button-quiet" type="button" id="saveAsButton">另存版本</button>
+                <button class="button button-primary" type="button" id="saveButton">保存修改</button>
+              </div>
+            </div>
+            <div class="version-meta" id="versionMeta"></div>
+          </header>
+          <div class="quality-strip" id="qualityStrip"></div>
+          <div class="section-list" id="sectionList"></div>
+          <div class="editor-footer">
+            <button class="button button-dashed" type="button" id="addSectionButton">+ 添加条款</button>
+            <span id="saveState">尚未修改</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="right-column" aria-label="质量与冲突检查">
+        <section class="panel insight-panel">
+          <div class="panel-heading compact">
+            <div>
+              <p class="eyebrow">REVIEW</p>
+              <h2>质量提示</h2>
+            </div>
+            <span class="count-badge warning" id="qualityCount">0</span>
+          </div>
+          <p class="panel-intro">检查过于宽泛、难以验收或彼此重复的要求。</p>
+          <div class="flag-list" id="qualityList"></div>
+        </section>
+
+        <section class="panel insight-panel">
+          <div class="panel-heading compact">
+            <div>
+              <p class="eyebrow">CONFLICTS</p>
+              <h2>版本冲突</h2>
+            </div>
+            <span class="count-badge conflict" id="conflictCount">0</span>
+          </div>
+          <div class="conflict-list" id="conflictList"></div>
+        </section>
+
+        <section class="source-legend">
+          <p class="eyebrow">SOURCE TRACE</p>
+          <div><span class="source-dot mock"></span>本地 mock 生成</div>
+          <div><span class="source-dot manual"></span>人工修改</div>
+          <div><span class="source-dot merge"></span>合并 / 对齐</div>
+          <div><span class="source-dot locked"></span>锁定措辞</div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+    <div class="modal modal-wide">
+      <header class="modal-header">
+        <div>
+          <p class="eyebrow">COMPARE &amp; MERGE</p>
+          <h2 id="compareTitle">比较版本</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-modal aria-label="关闭">×</button>
+      </header>
+      <div class="compare-controls">
+        <label class="field compact-field">
+          <span>基础版本</span>
+          <select id="compareLeft"></select>
+        </label>
+        <button class="swap-button" type="button" id="swapVersions" title="交换版本" aria-label="交换版本">⇄</button>
+        <label class="field compact-field">
+          <span>传入版本</span>
+          <select id="compareRight"></select>
+        </label>
+        <button class="button button-quiet" type="button" id="runCompare">查看差异</button>
+      </div>
+      <div class="compare-legend">
+        <span><i class="legend-swatch removed"></i>仅在基础版本</span>
+        <span><i class="legend-swatch added"></i>仅在传入版本</span>
+        <span><i class="legend-swatch locked"></i>锁定条款，自动合并不会覆盖</span>
+      </div>
+      <div class="compare-body" id="compareBody"></div>
+      <footer class="modal-footer">
+        <div class="merge-name">
+          <label class="field compact-field">
+            <span>合并版本名称</span>
+            <input id="mergeName" type="text" placeholder="合并版本 · 手动整理">
+          </label>
+          <span class="helper-text" id="mergeHint">差异条款可选择保留的基础或传入版本。</span>
+        </div>
+        <div class="modal-footer-actions">
+          <button class="button button-quiet" type="button" data-close-modal>取消</button>
+          <button class="button button-primary" type="button" id="mergeButton" disabled>合并为新版本</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
