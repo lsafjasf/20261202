@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "job": {
+    "id": "job_product_manager",
+    "title": "产品经理",
+    "version": 1,
+    "competencies": [
+      {
+        "id": "comp_insight",
+        "name": "用户洞察",
+        "description": "从用户反馈和研究中识别真实需求与机会"
+      },
+      {
+        "id": "comp_problem",
+        "name": "复杂问题解决",
+        "description": "拆解模糊问题，比较方案并推动验证"
+      },
+      {
+        "id": "comp_collaboration",
+        "name": "跨团队协作",
+        "description": "在没有直接汇报关系时对齐目标并推动落地"
+      },
+      {
+        "id": "comp_data",
+        "name": "数据分析",
+        "description": "用指标和证据定位问题、评估决策质量"
+      }
+    ],
+    "createdAt": "2026-12-02T02:28:01.024785574+08:00",
+    "updatedAt": "2026-12-02T02:28:01.024785574+08:00"
+  },
+  "candidateExperience": "",
+  "questions": []
+}

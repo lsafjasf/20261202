@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>面试深潜 · 行为面试题生成器</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="面试深潜首页">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>
+        <strong>面试深潜</strong>
+        <small>BEHAVIORAL INTERVIEW STUDIO</small>
+      </span>
+    </a>
+    <div class="topbar-meta">
+      <span class="mock-pill"><span class="live-dot"></span>本地 Mock 模型</span>
+      <span class="job-chip" id="header-job">产品经理 · v1</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="control-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">INTERVIEW BRIEF</p>
+          <h1>设定面试坐标</h1>
+        </div>
+        <span class="version-badge" id="version-badge">岗位 v1</span>
+      </div>
+
+      <section class="form-section">
+        <div class="section-title-row">
+          <div>
+            <h2>岗位能力模型</h2>
+            <p>每个能力会生成独立的行为题。</p>
+          </div>
+          <button class="text-button" id="add-competency" type="button">
+            <span aria-hidden="true">＋</span> 添加能力
+          </button>
+        </div>
+        <label class="field-label" for="job-title">岗位名称</label>
+        <input class="text-input" id="job-title" type="text" maxlength="60" autocomplete="off">
+        <div class="competency-list" id="competency-list"></div>
+        <div class="save-row">
+          <button class="secondary-button" id="save-job" type="button">
+            <span class="button-icon" aria-hidden="true">↻</span>
+            保存并升级版本
+          </button>
+          <span class="save-state" id="save-state">已保存</span>
+        </div>
+        <p class="version-note">修改能力并保存后，旧版本题目会保留但标记为过期。</p>
+      </section>
+
+      <section class="form-section experience-section">
+        <div class="section-title-row">
+          <div>
+            <h2>候选人经历</h2>
+            <p>用项目、角色与结果帮助模型聚焦追问。</p>
+          </div>
+          <span class="char-count" id="experience-count">0 / 4000</span>
+        </div>
+        <textarea class="text-area" id="experience" maxlength="4000" rows="8"
+          placeholder="例如：负责会员产品增长，在 6 个月内从 0 到 1 搭建续费体系，协调运营、研发和数据团队完成三轮实验，续费率提升 12%。"></textarea>
+        <div class="generate-row">
+          <button class="primary-button" id="generate" type="button">
+            <span class="spark" aria-hidden="true">✦</span>
+            生成行为面试题
+          </button>
+        </div>
+        <div class="privacy-note">
+          <span aria-hidden="true">⌂</span>
+          数据只写入本机 JSON 文件，不调用外部服务
+        </div>
+      </section>
+    </aside>
+
+    <section class="question-area">
+      <div class="question-header">
+        <div>
+          <p class="eyebrow">QUESTION BANK</p>
+          <h2>面试题库</h2>
+          <p class="subcopy">每条能力保留不同措辞的变体，重复生成会自动去重。</p>
+        </div>
+        <div class="stats-strip" aria-label="题目统计">
+          <div class="stat"><strong id="stat-active">0</strong><span>有效</span></div>
+          <div class="stat warning"><strong id="stat-stale">0</strong><span>过期</span></div>
+          <div class="stat accent"><strong id="stat-favorite">0</strong><span>收藏</span></div>
+        </div>
+      </div>
+
+      <div class="toolbar" aria-label="题目筛选">
+        <label class="select-wrap">
+          <span class="sr-only">按能力筛选</span>
+          <select id="filter-competency">
+            <option value="">全部能力</option>
+          </select>
+        </label>
+        <label class="select-wrap">
+          <span class="sr-only">按状态筛选</span>
+          <select id="filter-status">
+            <option value="active">当前有效</option>
+            <option value="stale">仅看过期</option>
+            <option value="all">全部状态</option>
+          </select>
+        </label>
+        <button class="filter-button" id="filter-favorite" type="button" aria-pressed="false">
+          <span aria-hidden="true">☆</span> 只看收藏
+        </button>
+        <label class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="sr-only">搜索题目</span>
+          <input id="search" type="search" placeholder="搜索问题或考察点" autocomplete="off">
+        </label>
+        <button class="icon-text-button" id="clear-filters" type="button">清除</button>
+      </div>
+
+      <div class="list-meta">
+        <span id="question-count">0 道题</span>
+        <label class="history-toggle">
+          <input id="show-history" type="checkbox">
+          <span>显示已替换变体</span>
+        </label>
+      </div>
+
+      <div class="question-list" id="question-list" aria-live="polite"></div>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <div class="empty-orbit" aria-hidden="true"><span></span></div>
+        <h3>还没有匹配的面试题</h3>
+        <p>填写左侧候选人经历，点击“生成行为面试题”开始。</p>
+      </div>
+    </section>
+  </main>
+
+  <template id="competency-template">
+    <div class="competency-row">
+      <span class="drag-dot" aria-hidden="true">⠿</span>
+      <div class="competency-fields">
+        <input class="competency-name" type="text" maxlength="60" placeholder="能力名称" aria-label="能力名称">
+        <input class="competency-desc" type="text" maxlength="240" placeholder="这项能力具体考察什么？" aria-label="能力说明">
+      </div>
+      <button class="remove-competency" type="button" aria-label="删除这项能力">×</button>
+    </div>
+  </template>
+
+  <template id="question-template">
+    <article class="question-card">
+      <div class="card-rail" aria-hidden="true"></div>
+      <header class="card-header">
+        <div class="card-tags">
+          <span class="competency-tag"></span>
+          <span class="version-tag"></span>
+          <span class="stale-tag" hidden>已过期</span>
+          <span class="archive-tag" hidden>已替换</span>
+        </div>
+        <button class="favorite-button" type="button" aria-label="收藏题目" aria-pressed="false">
+          <span aria-hidden="true">☆</span>
+        </button>
+      </header>
+      <h3 class="question-text"></h3>
+      <p class="stale-reason" hidden></p>
+      <div class="assessment-box">
+        <span class="assessment-label">考察点</span>
+        <span class="assessment-value"></span>
+      </div>
+      <div class="followup-block">
+        <p class="followup-label">建议追问</p>
+        <ol class="followup-list"></ol>
+      </div>
+      <details class="source-details" hidden>
+        <summary>变体来源</summary>
+        <p class="source-text"></p>
+        <p class="source-meta"></p>
+      </details>
+      <footer class="card-footer">
+        <div class="variant-meta">
+          <span class="variant-label"></span>
+          <span class="origin-label"></span>
+        </div>
+        <div class="card-actions">
+          <button class="action-button replace-action" type="button">替换</button>
+          <button class="action-button danger delete-action" type="button">删除</button>
+        </div>
+      </footer>
+    </article>
+  </template>
+
+  <dialog class="confirm-dialog" id="confirm-dialog">
+    <form method="dialog">
+      <span class="dialog-mark" aria-hidden="true">?</span>
+      <h3 id="confirm-title">确认操作</h3>
+      <p id="confirm-message"></p>
+      <div class="dialog-actions">
+        <button class="secondary-button" value="cancel">取消</button>
+        <button class="danger-button" id="confirm-accept" value="confirm">确认</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <div class="loading-line" id="loading-line" hidden></div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
