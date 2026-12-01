@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按套餐版本控制模型、上下文、工具与并发额度的账号能力控制台。">
+  <title>账号能力 · Quota Console</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="返回能力概览">
+        <span class="brand-mark">Q</span>
+        <span><strong>Quota Console</strong><small>LOCAL ENTITLEMENT LAB</small></span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a class="active" href="#overview"><span>01</span>能力概览</a>
+        <a href="#lab"><span>02</span>请求实验室</a>
+        <a href="#tasks"><span>03</span>并发任务</a>
+        <a href="#history"><span>04</span>权益版本</a>
+        <a href="#audit"><span>05</span>权限审计</a>
+      </nav>
+      <div class="side-note">
+        <i></i>
+        <strong>本地 Mock 已启用</strong>
+        <p>模型响应、账单与时间线均在本机生成，不访问外部服务。</p>
+      </div>
+      <div class="side-account">
+        <div class="avatar" id="account-avatar">林</div>
+        <div><strong id="account-name">载入中</strong><small id="account-workspace">—</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumbs"><span>账号</span><i>/</i><strong>能力与额度</strong></div>
+        <div class="top-actions">
+          <div class="sync"><i></i><span id="sync-status">正在同步</span></div>
+          <button class="icon-btn" id="refresh-btn" type="button" title="刷新数据" aria-label="刷新数据">↻</button>
+        </div>
+      </header>
+
+      <section class="section" id="overview">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">ACCOUNT CAPABILITIES</span>
+            <h1>账号能力</h1>
+            <p>套餐权益按版本生效。变更立即约束新请求，运行中任务继续使用启动快照。</p>
+          </div>
+          <div class="version-chip" id="version-chip">权益版本载入中</div>
+        </div>
+
+        <div class="overview-grid">
+          <article class="plan-hero">
+            <div class="hero-orbit orbit-one"></div>
+            <div class="hero-orbit orbit-two"></div>
+            <div class="hero-top">
+              <div>
+                <span class="hero-label">CURRENT ENTITLEMENT</span>
+                <h2 id="plan-name">—</h2>
+                <p id="plan-tagline">正在读取套餐权益</p>
+              </div>
+              <span class="status-pill"><i></i><span id="plan-status">有效</span></span>
+            </div>
+            <div class="hero-body">
+              <div class="quota-ring" id="quota-ring">
+                <div><strong id="remaining-percent">0%</strong><span>剩余额度</span></div>
+              </div>
+              <div class="hero-quota">
+                <span>当前账期剩余 Token</span>
+                <strong id="remaining-tokens">—</strong>
+                <small id="period-text">—</small>
+              </div>
+            </div>
+            <div class="hero-foot">
+              <div class="hero-price"><span>套餐价格</span><strong id="plan-price">—</strong></div>
+              <div class="hero-actions">
+                <button class="btn ghost light" id="renew-btn" type="button">模拟续费</button>
+                <button class="btn primary" id="rollback-btn" type="button">回退上一版本</button>
+              </div>
+            </div>
+          </article>
+
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span class="metric-icon blue">M</span>
+              <span class="metric-label">可用模型</span>
+              <strong id="metric-models">—</strong>
+              <small id="metric-models-note">—</small>
+            </article>
+            <article class="metric-card">
+              <span class="metric-icon cyan">C</span>
+              <span class="metric-label">上下文上限</span>
+              <strong id="metric-context">—</strong>
+              <small>tokens / 单次请求</small>
+            </article>
+            <article class="metric-card">
+              <span class="metric-icon amber">T</span>
+              <span class="metric-label">工具权限</span>
+              <strong id="metric-tools">—</strong>
+              <small id="metric-tools-note">—</small>
+            </article>
+            <article class="metric-card">
+              <span class="metric-icon green">P</span>
+              <span class="metric-label">并发占用</span>
+              <strong id="metric-concurrency">—</strong>
+              <small>运行中 / 套餐上限</small>
+            </article>
+          </div>
+        </div>
+
+        <div class="two-column">
+          <article class="panel capability-panel">
+            <div class="panel-head">
+              <div><span class="eyebrow">CAPABILITY MAP</span><h3>能力明细</h3></div>
+              <span class="tiny-badge" id="capability-version">v—</span>
+            </div>
+            <div class="capability-block">
+              <div class="block-head"><strong>模型</strong><span id="models-count">—</span></div>
+              <div class="model-list" id="model-list"></div>
+            </div>
+            <div class="capability-block">
+              <div class="block-head"><strong>工具</strong><span id="tools-count">—</span></div>
+              <div class="tool-list" id="tool-list"></div>
+            </div>
+            <div class="context-meter">
+              <div><strong>上下文窗口</strong><span id="context-number">—</span></div>
+              <div class="meter"><i id="context-fill"></i></div>
+              <p>当前套餐允许单次请求携带的最大上下文。</p>
+            </div>
+          </article>
+
+          <div class="stack">
+            <article class="panel quota-panel">
+              <div class="panel-head">
+                <div><span class="eyebrow">TOKEN QUOTA</span><h3>本期额度</h3></div>
+                <span class="tiny-badge amber" id="quota-state">—</span>
+              </div>
+              <div class="quota-numbers">
+                <div><span>剩余</span><strong id="quota-remaining">—</strong></div>
+                <div><span>已用</span><strong id="quota-used">—</strong></div>
+                <div><span>包含</span><strong id="quota-total">—</strong></div>
+              </div>
+              <div class="meter large"><i id="quota-fill"></i></div>
+              <div class="quota-meta">
+                <span id="quota-period">—</span>
+                <span id="quota-requests">—</span>
+              </div>
+            </article>
+            <article class="panel billing-panel">
+              <div class="panel-head">
+                <div><span class="eyebrow">MOCK BILLING</span><h3>本地模拟账单</h3></div>
+                <span class="tiny-badge" id="billing-status">—</span>
+              </div>
+              <div class="billing-row"><span>套餐费</span><strong id="billing-plan">—</strong></div>
+              <div class="billing-row"><span>用量费</span><strong id="billing-usage">—</strong></div>
+              <div class="billing-row"><span>税额</span><strong id="billing-tax">—</strong></div>
+              <div class="billing-total"><span id="billing-id">—</span><strong id="billing-total">—</strong></div>
+            </article>
+          </div>
+        </div>
+
+        <article class="panel options-panel">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow">PLAN OPTIONS</span>
+              <h3>套餐与降级选项</h3>
+              <p>降级后，超出目标套餐的能力会立即从新请求中移除。</p>
+            </div>
+            <span class="tiny-badge">按请求时间生效</span>
+          </div>
+          <div class="option-grid" id="option-grid"></div>
+        </article>
+      </section>
+
+      <section class="section" id="lab">
+        <div class="section-head compact">
+          <div>
+            <span class="eyebrow">REQUEST LAB</span>
+            <h2>请求准入实验室</h2>
+            <p>构造一次模型请求，查看它命中的权益版本与确定性的拒绝原因。</p>
+          </div>
+        </div>
+        <div class="lab-grid">
+          <article class="panel request-form-panel">
+            <div class="panel-head"><h3>构造请求</h3><span class="tiny-badge">Mock</span></div>
+            <form id="request-form" class="form">
+              <div class="field-row">
+                <label class="field"><span>模型</span><select id="request-model"></select></label>
+                <label class="field"><span>上下文 tokens</span><input id="request-context" type="number" min="0" step="1000" value="9000"></label>
+              </div>
+              <div class="field-row">
+                <label class="field"><span>预计总消耗 tokens</span><input id="request-tokens" type="number" min="0" step="1000" value="0"><em>0 = 由 Mock 自动估算</em></label>
+                <label class="field"><span>运行模式</span><input type="text" value="同步 · 立即完成" disabled></label>
+              </div>
+              <div class="field"><span>工具</span><div class="tool-picker" id="request-tools"></div></div>
+              <label class="field"><span>提示词</span><textarea id="request-prompt" rows="4">总结本周客户访谈，并输出三个可执行的行动项。</textarea></label>
+              <div class="asof">
+                <label class="check"><input id="request-custom-time" type="checkbox"><span>按指定时间解析权益</span></label>
+                <input id="request-at" type="datetime-local" disabled>
+              </div>
+              <button class="btn primary wide" id="request-submit" type="submit">提交并校验权益</button>
+            </form>
+          </article>
+          <article class="panel result-panel" id="request-result">
+            <div class="empty-state"><span>↳</span><h3>等待请求</h3><p>提交后会显示命中的版本、额度快照与准入结论。</p></div>
+          </article>
+        </div>
+
+        <article class="panel resolver-panel">
+          <div class="resolver-copy">
+            <span class="eyebrow">POINT-IN-TIME RESOLVER</span>
+            <h3>按请求时间确定权益版本</h3>
+            <p>降级、续费与超量记录并存时，系统选择请求时间之前最近生效的事件，而不是“最后写入”的事件。</p>
+          </div>
+          <div class="resolver-controls">
+            <input id="resolve-at" type="datetime-local">
+            <button class="btn dark" id="resolve-btn" type="button">解析版本</button>
+          </div>
+          <div class="resolver-result" id="resolve-result"></div>
+        </article>
+      </section>
+
+      <section class="section" id="tasks">
+        <div class="section-head compact">
+          <div>
+            <span class="eyebrow">RUNNING TASKS</span>
+            <h2>并发任务与启动快照</h2>
+            <p>任务启动时固化完整权益快照。后续降级或回退不会中断任务执行。</p>
+          </div>
+          <span class="tiny-badge" id="task-count-badge">—</span>
+        </div>
+        <div class="task-grid">
+          <article class="panel task-form-panel">
+            <div class="panel-head"><h3>启动后台任务</h3><span class="tiny-badge">并发占用 +1</span></div>
+            <form id="task-form" class="form">
+              <label class="field"><span>任务名称</span><input id="task-name" type="text" value="季度数据批处理"></label>
+              <div class="field-row">
+                <label class="field"><span>模型</span><select id="task-model"></select></label>
+                <label class="field"><span>运行时长（秒）</span><input id="task-duration" type="number" min="1" step="1" value="30"></label>
+              </div>
+              <div class="field-row">
+                <label class="field"><span>上下文 tokens</span><input id="task-context" type="number" min="0" step="1000" value="6000"></label>
+                <label class="field"><span>预计消耗 tokens</span><input id="task-tokens" type="number" min="0" step="1000" value="12000"></label>
+              </div>
+              <div class="field"><span>工具</span><div class="tool-picker" id="task-tools"></div></div>
+              <button class="btn dark wide" id="task-submit" type="submit">锁定快照并启动</button>
+            </form>
+          </article>
+          <article class="panel task-list-panel">
+            <div class="panel-head"><h3>任务运行状态</h3><span class="live-dot">2 秒刷新</span></div>
+            <div class="task-list" id="task-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="history">
+        <div class="section-head compact">
+          <div>
+            <span class="eyebrow">VERSION LEDGER</span>
+            <h2>权益版本历史</h2>
+            <p>每个事件保留完整快照；回退会创建新版本，同时保留被恢复的旧快照。</p>
+          </div>
+        </div>
+        <article class="panel timeline-panel"><div class="timeline" id="history-timeline"></div></article>
+      </section>
+
+      <section class="section" id="audit">
+        <div class="section-head compact">
+          <div>
+            <span class="eyebrow">PERMISSION AUDIT</span>
+            <h2>权限变更记录</h2>
+            <p>权益变更与超额拒绝均带前后快照、原因码和可追溯 Trace ID。</p>
+          </div>
+          <div class="audit-filter">
+            <input id="audit-search" type="search" placeholder="筛选原因、动作或 Trace ID">
+          </div>
+        </div>
+        <article class="panel audit-panel">
+          <div class="audit-table-wrap">
+            <table class="audit-table">
+              <thead><tr><th>时间 / 动作</th><th>权益变化</th><th>原因与证据</th><th>Trace</th></tr></thead>
+              <tbody id="audit-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <span>Quota Console · Go 1.24 + JSON + Vanilla JS</span>
+        <span>所有模型与账单数据均为本地 Mock</span>
+      </footer>
+    </main>
+  </div>
+  <dialog class="dialog" id="change-dialog">
+    <form id="change-form" class="dialog-form">
+      <div class="dialog-head">
+        <span class="eyebrow" id="dialog-kicker">ENTITLEMENT CHANGE</span>
+        <button class="icon-btn" id="dialog-close" type="button" aria-label="关闭">×</button>
+      </div>
+      <h2 id="dialog-title">确认权益变更</h2>
+      <p class="dialog-copy" id="dialog-copy"></p>
+      <div class="impact-box" id="dialog-impact"></div>
+      <label class="field"><span>变更原因（写入权限记录）</span><textarea id="change-reason" rows="3">账号所有者通过能力控制台发起变更。</textarea></label>
+      <label class="field"><span>生效时间（留空为立即生效）</span><input id="change-at" type="datetime-local"></label>
+      <div class="dialog-note"><i></i><span>生效后仅影响新请求；已运行任务继续按启动快照完成。</span></div>
+      <div class="dialog-actions">
+        <button class="btn light" id="dialog-cancel" type="button">取消</button>
+        <button class="btn primary" id="dialog-confirm" type="submit">确认变更</button>
+      </div>
+      <input id="change-kind" type="hidden">
+      <input id="change-plan" type="hidden">
+      <input id="change-target" type="hidden">
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

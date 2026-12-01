@@ -1,0 +1,112 @@
+{
+  "version": "local-catalog-2026.12",
+  "currency": "CNY",
+  "billing_mock": {
+    "invoice_prefix": "MOCK-INV",
+    "tax_rate_bps": 600,
+    "note": "账单金额与用量均由本地 Mock 生成，仅用于演示。"
+  },
+  "models": [
+    {
+      "id": "mock-lite",
+      "name": "Mock Lite",
+      "vendor": "Local Labs",
+      "context_limit": 16000,
+      "description": "轻量本地模型，适合短文本分类与摘要。",
+      "mock": true
+    },
+    {
+      "id": "mock-pro",
+      "name": "Mock Pro",
+      "vendor": "Local Labs",
+      "context_limit": 64000,
+      "description": "通用本地模型，支持工具调用与中等上下文。",
+      "mock": true
+    },
+    {
+      "id": "mock-reasoner",
+      "name": "Mock Reasoner",
+      "vendor": "Local Labs",
+      "context_limit": 256000,
+      "description": "长上下文推理模型，适合代码与复杂文档。",
+      "mock": true
+    }
+  ],
+  "tools": [
+    {
+      "id": "web_search",
+      "name": "联网检索",
+      "description": "检索公开网页并返回引用。"
+    },
+    {
+      "id": "code_runner",
+      "name": "代码执行",
+      "description": "在隔离沙箱运行短代码。"
+    },
+    {
+      "id": "file_reader",
+      "name": "文件解析",
+      "description": "读取工作区文件与表格。"
+    },
+    {
+      "id": "image_vision",
+      "name": "图像理解",
+      "description": "分析上传的图片内容。"
+    },
+    {
+      "id": "batch_api",
+      "name": "批量 API",
+      "description": "提交离线批量推理任务。"
+    }
+  ],
+  "plans": [
+    {
+      "id": "starter",
+      "name": "Starter",
+      "tagline": "个人轻量使用",
+      "tier": 1,
+      "price_cents": 3900,
+      "period_days": 30,
+      "models": ["mock-lite"],
+      "context_limit": 16000,
+      "tools": ["web_search"],
+      "concurrency": 2,
+      "included_tokens": 40000,
+      "overage_allowed": false,
+      "overage_price_cents_per_1k": 120,
+      "accent": "#0f766e"
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "tagline": "团队日常生产",
+      "tier": 2,
+      "price_cents": 19900,
+      "period_days": 30,
+      "models": ["mock-lite", "mock-pro"],
+      "context_limit": 64000,
+      "tools": ["web_search", "code_runner", "file_reader"],
+      "concurrency": 5,
+      "included_tokens": 200000,
+      "overage_allowed": false,
+      "overage_price_cents_per_1k": 90,
+      "accent": "#2563eb"
+    },
+    {
+      "id": "scale",
+      "name": "Scale",
+      "tagline": "高并发与长上下文",
+      "tier": 3,
+      "price_cents": 69900,
+      "period_days": 30,
+      "models": ["mock-lite", "mock-pro", "mock-reasoner"],
+      "context_limit": 256000,
+      "tools": ["web_search", "code_runner", "file_reader", "image_vision", "batch_api"],
+      "concurrency": 16,
+      "included_tokens": 1200000,
+      "overage_allowed": false,
+      "overage_price_cents_per_1k": 70,
+      "accent": "#7c3aed"
+    }
+  ]
+}
