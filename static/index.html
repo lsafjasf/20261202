@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>多租户模型网关</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; color: #222; }
+  h1 { font-size: 1.3rem; }
+  section { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; }
+  input, select, button { padding: .4rem .6rem; margin: .2rem 0; font-size: .9rem; }
+  button { cursor: pointer; }
+  table { border-collapse: collapse; width: 100%; margin-top: .5rem; font-size: .85rem; }
+  th, td { border: 1px solid #e2e2e2; padding: .35rem .5rem; text-align: left; }
+  th { background: #f6f6f6; }
+  .ok { color: #137333; } .err { color: #b3261e; }
+  .mono { font-family: ui-monospace, monospace; font-size: .8rem; }
+  pre { background: #f8f8f8; padding: .6rem; border-radius: 6px; overflow: auto; max-height: 260px; }
+</style>
+</head>
+<body>
+<h1>多租户模型网关控制台</h1>
+
+<section>
+  <h2>租户视图（仅可见本租户数据）</h2>
+  <input id="apiKey" placeholder="X-API-Key" size="46">
+  <button onclick="loadTenant()">加载我的配置与日志</button>
+  <div id="tenantInfo"></div>
+  <h3>发起调用</h3>
+  <select id="chatModel"></select>
+  <select id="chatRegion"></select>
+  <input id="chatPrompt" placeholder="prompt" size="40">
+  <button onclick="sendChat()">调用</button>
+  <pre id="chatOut"></pre>
+  <h3>我的调用日志</h3>
+  <div id="tenantLogs"></div>
+</section>
+
+<section>
+  <h2>运维视图（密钥仅显示脱敏指纹）</h2>
+  <input id="opsToken" placeholder="X-Ops-Token" value="ops-dev-token" size="30">
+  <button onclick="loadOps()">刷新</button>
+  <button onclick="rotateAll()">批量轮换全部租户</button>
+  <h3>区域状态（模拟故障注入）</h3>
+  <div id="regions"></div>
+  <h3>租户列表</h3>
+  <div id="opsTenants"></div>
+  <h3>轮换/回滚结果</h3>
+  <pre id="opsOut"></pre>
+  <h3>审计日志</h3>
+  <div id="audit"></div>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function api(path, opts = {}, ops = false) {
+  opts.headers = Object.assign({}, opts.headers);
+  if (ops) opts.headers['X-Ops-Token'] = $('opsToken').value;
+  else opts.headers['X-API-Key'] = $('apiKey').value;
+  if (opts.body) opts.headers['Content-Type'] = 'application/json';
+  const r = await fetch(path, opts);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+
+function keyRows(keys) {
+  return keys.map(k => `<tr><td>v${k.version}</td><td class="mono">${esc(k.fingerprint)}</td>
+    <td>${esc(k.status)}</td><td>${k.inFlight}</td></tr>`).join('');
+}
+
+async function loadTenant() {
+  try {
+    const cfg = await api('/tenant/config');
+    $('tenantInfo').innerHTML = `<p><b>${esc(cfg.name)}</b> (${esc(cfg.id)}) ·
+      区域: ${cfg.regions.map(esc).join(', ')} · 模型白名单: ${cfg.models.map(esc).join(', ')}</p>
+      <table><tr><th>版本</th><th>指纹</th><th>状态</th><th>在途请求</th></tr>${keyRows(cfg.keys)}</table>`;
+    $('chatModel').innerHTML = cfg.models.map(m => `<option>${esc(m)}</option>`).join('');
+    $('chatRegion').innerHTML = cfg.regions.map(r => `<option>${esc(r)}</option>`).join('');
+    const logs = await api('/tenant/logs');
+    $('tenantLogs').innerHTML = '<table><tr><th>时间</th><th>区域</th><th>模型</th><th>密钥版本</th><th>状态</th></tr>' +
+      logs.map(l => `<tr><td>${esc(l.startedAt)}</td><td>${esc(l.region)}</td><td>${esc(l.model)}</td>
+        <td>v${l.keyVersion}</td><td class="${l.status === 'ok' ? 'ok' : 'err'}">${esc(l.status)}</td></tr>`).join('') +
+      '</table>';
+  } catch (e) { $('tenantInfo').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+
+async function sendChat() {
+  try {
+    const j = await api('/v1/chat', { method: 'POST', body: JSON.stringify({
+      model: $('chatModel').value, region: $('chatRegion').value, prompt: $('chatPrompt').value }) });
+    $('chatOut').textContent = JSON.stringify(j, null, 2);
+    loadTenant();
+  } catch (e) { $('chatOut').textContent = '错误: ' + e.message; }
+}
+
+async function loadOps() {
+  try {
+    const regions = await api('/ops/regions', {}, true);
+    $('regions').innerHTML = ['cn-east', 'cn-north', 'eu-west'].map(r =>
+      `<button onclick="toggleRegion('${r}')">${r}: ${regions[r] ? '故障' : '正常'}</button>`).join(' ');
+    const tenants = await api('/ops/tenants', {}, true);
+    $('opsTenants').innerHTML = tenants.map(t => `
+      <h4>${esc(t.name)} <span class="mono">(${esc(t.id)})</span></h4>
+      <p>区域: ${t.regions.map(esc).join(', ')} · 白名单: ${t.models.map(esc).join(', ')}
+      <button onclick="rotateOne('${esc(t.id)}')">轮换</button>
+      <button onclick="rollbackOne('${esc(t.id)}')">回滚</button>
+      <button onclick="viewLogs('${esc(t.id)}')">日志</button></p>
+      <table><tr><th>版本</th><th>指纹</th><th>状态</th><th>在途请求</th></tr>${keyRows(t.keys)}</table>`
+    ).join('');
+    const audit = await api('/ops/audit', {}, true);
+    $('audit').innerHTML = '<table><tr><th>时间</th><th>操作者</th><th>租户</th><th>动作</th><th>详情</th></tr>' +
+      audit.map(a => `<tr><td>${esc(a.at)}</td><td>${esc(a.actor)}</td><td>${esc(a.tenantId)}</td>
+        <td>${esc(a.action)}</td><td>${esc(a.detail)}</td></tr>`).join('') + '</table>';
+  } catch (e) { $('opsOut').textContent = '错误: ' + e.message; }
+}
+
+async function rotateOne(id) {
+  try { $('opsOut').textContent = JSON.stringify(await api(`/ops/tenants/${id}/rotate`, { method: 'POST' }, true), null, 2); }
+  catch (e) { $('opsOut').textContent = '轮换失败（已自动回滚该租户）: ' + e.message; }
+  loadOps();
+}
+
+async function rollbackOne(id) {
+  try { $('opsOut').textContent = JSON.stringify(await api(`/ops/tenants/${id}/rollback`, { method: 'POST' }, true), null, 2); }
+  catch (e) { $('opsOut').textContent = '回滚失败: ' + e.message; }
+  loadOps();
+}
+
+async function rotateAll() {
+  $('opsOut').textContent = JSON.stringify(await api('/ops/rotate', { method: 'POST', body: '{}' }, true), null, 2);
+  loadOps();
+}
+
+async function toggleRegion(name) {
+  await api(`/ops/regions/${name}/toggle`, { method: 'POST' }, true);
+  loadOps();
+}
+
+async function viewLogs(id) {
+  const logs = await api(`/ops/tenants/${id}/logs`, {}, true);
+  $('opsOut').textContent = JSON.stringify(logs, null, 2);
+}
+</script>
+</body>
+</html>
