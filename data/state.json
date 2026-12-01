@@ -1,0 +1,167 @@
+{
+  "interviews": [
+    {
+      "id": "iv-001",
+      "candidate": "张晓",
+      "position": "高级后端工程师",
+      "feedbacks": [
+        {
+          "id": "fb-seed-1",
+          "interviewId": "iv-001",
+          "interviewer": "李雷",
+          "role": "interviewer",
+          "rubricVersion": "v2.1",
+          "scores": {
+            "沟通协作": 4,
+            "系统设计": 5,
+            "编码能力": 4,
+            "问题排查": 2
+          },
+          "comment": "系统设计思路清晰，缓存与分库分表方案讲得很透。编码规范，测试意识好。问题排查环节对线上故障定位思路混乱。",
+          "submittedAt": "2026-11-30T02:41:24.988081453+08:00"
+        },
+        {
+          "id": "fb-seed-2",
+          "interviewId": "iv-001",
+          "interviewer": "韩梅",
+          "role": "interviewer",
+          "rubricVersion": "v2.1",
+          "scores": {
+            "沟通协作": 2,
+            "系统设计": 4,
+            "编码能力": 5,
+            "问题排查": 2
+          },
+          "comment": "编码能力突出，现场重构很快。但沟通中多次打断面试官，协作意愿存疑。问题排查缺乏系统性方法。",
+          "submittedAt": "2026-12-01T02:41:24.988081453+08:00"
+        },
+        {
+          "id": "fb-seed-3",
+          "interviewId": "iv-001",
+          "interviewer": "王芳",
+          "role": "interviewer",
+          "rubricVersion": "v1.0",
+          "scores": {
+            "系统设计": 2
+          },
+          "comment": "按旧版标准评估：架构设计未达到资深要求，只评了系统设计一项。",
+          "submittedAt": "2026-12-01T20:41:24.988081453+08:00"
+        }
+      ],
+      "aggregate": {
+        "strengths": [
+          {
+            "dimension": "编码能力",
+            "status": "strength",
+            "reason": "所有面试官评分一致偏高，认定为共同优势",
+            "entries": [
+              {
+                "feedbackId": "fb-seed-1",
+                "interviewer": "李雷",
+                "rubricVersion": "v2.1",
+                "score": 4,
+                "excerpt": "系统设计思路清晰，缓存与分库分表方案讲得很透"
+              },
+              {
+                "feedbackId": "fb-seed-2",
+                "interviewer": "韩梅",
+                "rubricVersion": "v2.1",
+                "score": 5,
+                "excerpt": "编码能力突出，现场重构很快"
+              }
+            ],
+            "rubricMixed": false
+          }
+        ],
+        "disagreements": [
+          {
+            "dimension": "沟通协作",
+            "status": "disagreement",
+            "reason": "评分分差 2 分（2~4），存在分歧，保留各方原文不取平均",
+            "entries": [
+              {
+                "feedbackId": "fb-seed-1",
+                "interviewer": "李雷",
+                "rubricVersion": "v2.1",
+                "score": 4,
+                "excerpt": "系统设计思路清晰，缓存与分库分表方案讲得很透"
+              },
+              {
+                "feedbackId": "fb-seed-2",
+                "interviewer": "韩梅",
+                "rubricVersion": "v2.1",
+                "score": 2,
+                "excerpt": "编码能力突出，现场重构很快"
+              }
+            ],
+            "rubricMixed": false
+          }
+        ],
+        "gaps": [
+          {
+            "dimension": "问题排查",
+            "status": "gap",
+            "reason": "所有面试官评分一致偏低，认定为能力缺口",
+            "entries": [
+              {
+                "feedbackId": "fb-seed-1",
+                "interviewer": "李雷",
+                "rubricVersion": "v2.1",
+                "score": 2,
+                "excerpt": "系统设计思路清晰，缓存与分库分表方案讲得很透"
+              },
+              {
+                "feedbackId": "fb-seed-2",
+                "interviewer": "韩梅",
+                "rubricVersion": "v2.1",
+                "score": 2,
+                "excerpt": "编码能力突出，现场重构很快"
+              }
+            ],
+            "rubricMixed": false
+          }
+        ],
+        "unmergeable": [
+          {
+            "dimension": "系统设计",
+            "status": "unmergeable",
+            "reason": "面试官使用的评分标准版本不一致，标记为不可直接合并，请主管核对后处理",
+            "entries": [
+              {
+                "feedbackId": "fb-seed-1",
+                "interviewer": "李雷",
+                "rubricVersion": "v2.1",
+                "score": 5,
+                "excerpt": "系统设计思路清晰，缓存与分库分表方案讲得很透"
+              },
+              {
+                "feedbackId": "fb-seed-2",
+                "interviewer": "韩梅",
+                "rubricVersion": "v2.1",
+                "score": 4,
+                "excerpt": "编码能力突出，现场重构很快"
+              },
+              {
+                "feedbackId": "fb-seed-3",
+                "interviewer": "王芳",
+                "rubricVersion": "v1.0",
+                "score": 2,
+                "excerpt": "按旧版标准评估：架构设计未达到资深要求，只评了系统设计一项"
+              }
+            ],
+            "rubricMixed": true
+          }
+        ],
+        "generatedAt": "2026-12-02T02:41:24.988126384+08:00"
+      },
+      "summary": {
+        "interviewId": "iv-001",
+        "conclusion": "候选人 张晓（高级后端工程师）共收到 3 份有效评价。\n共同优势：编码能力。\n能力缺口：问题排查。\n存在分歧（未取平均，请回看原文）：沟通协作。\n评分标准版本不一致，不可直接合并：系统设计。\n请结合原始评价给出最终结论。",
+        "reviewed": false,
+        "updatedBy": "system",
+        "updatedAt": "2026-12-02T02:41:24.988081453+08:00",
+        "version": 1
+      }
+    }
+  ]
+}

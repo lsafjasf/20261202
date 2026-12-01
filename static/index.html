@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>面试反馈汇总</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>面试反馈汇总</h1>
+  <p class="sub">多面试官评价 · 分歧保留 · 版本可回看</p>
+</header>
+<div class="layout">
+  <aside>
+    <h2>面试列表</h2>
+    <ul id="interview-list" class="interview-list"></ul>
+  </aside>
+  <main id="main">
+    <p class="placeholder">请选择左侧的面试。</p>
+  </main>
+</div>
+
+<template id="tpl-main">
+  <section class="card">
+    <div class="card-head">
+      <h2 data-f="title"></h2>
+      <button data-a="rebuild">重新汇总</button>
+    </div>
+    <div class="agg-grid">
+      <div class="agg-col strength"><h3>共同优势</h3><div data-f="strengths"></div></div>
+      <div class="agg-col disagreement"><h3>分歧（未取平均）</h3><div data-f="disagreements"></div></div>
+      <div class="agg-col gap"><h3>能力缺口</h3><div data-f="gaps"></div></div>
+      <div class="agg-col unmergeable"><h3>不可直接合并</h3><div data-f="unmergeable"></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>汇总结论</h2>
+    <textarea data-f="conclusion" rows="6"></textarea>
+    <div class="row">
+      <label>更新人 <input data-f="updatedBy" value="recruiter"></label>
+      <label>备注 <input data-f="note" placeholder="本次修改说明（可选）"></label>
+      <label class="chk"><input type="checkbox" data-f="reviewed"> 已审阅</label>
+      <button data-a="save-summary" class="primary">保存汇总</button>
+    </div>
+    <details>
+      <summary>历史版本（<span data-f="verCount"></span>）</summary>
+      <ul data-f="versions" class="versions"></ul>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>原始评价</h2>
+    <ul data-f="feedbacks" class="feedbacks"></ul>
+  </section>
+
+  <section class="card">
+    <h2 data-f="formTitle">提交面试评价</h2>
+    <input type="hidden" data-f="supersedes">
+    <div class="row">
+      <label>姓名 <input data-f="fInterviewer"></label>
+      <label>角色
+        <select data-f="fRole">
+          <option value="interviewer">面试官</option>
+          <option value="supervisor">主管</option>
+        </select>
+      </label>
+      <label>评分标准版本
+        <select data-f="fRubric">
+          <option value="v2.1">v2.1（现行）</option>
+          <option value="v1.0">v1.0（旧版）</option>
+        </select>
+      </label>
+    </div>
+    <div class="row scores" data-f="fScores"></div>
+    <textarea data-f="fComment" rows="3" placeholder="文字评价"></textarea>
+    <div class="row">
+      <button data-a="submit-feedback" class="primary">提交评价</button>
+      <button data-a="cancel-edit" class="hidden">取消修改</button>
+    </div>
+  </section>
+</template>
+
+<script src="/app.js"></script>
+</body>
+</html>
