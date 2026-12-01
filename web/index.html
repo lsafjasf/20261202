@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>任务模板提炼工具</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>任务模板提炼工具</h1>
+  <nav class="tabs">
+    <button class="tab active" data-tab="extract">提炼模板</button>
+    <button class="tab" data-tab="templates">模板库</button>
+  </nav>
+</header>
+
+<main>
+  <section id="tab-extract" class="tab-panel active">
+    <div class="card">
+      <h2>1. 选择已完成任务</h2>
+      <select id="taskSelect"><option value="">加载中…</option></select>
+      <div id="taskMeta" class="muted"></div>
+    </div>
+
+    <div class="card hidden" id="draftCard">
+      <h2>2. 模板草稿（可删改）</h2>
+      <label>模板名称 <input id="tplName" type="text"></label>
+      <label>适用范围 <input id="tplScope" type="text"></label>
+      <label>说明 <textarea id="tplDesc" rows="2"></textarea></label>
+
+      <h3>可复用步骤与检查点</h3>
+      <table class="grid" id="stepsTable">
+        <thead><tr><th>步骤</th><th>检查点</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+
+      <h3>输入字段</h3>
+      <table class="grid" id="fieldsTable">
+        <thead><tr><th>字段 Key</th><th>名称</th><th>必填</th><th>敏感</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+
+      <h3>仅与来源任务相关（不可复用）</h3>
+      <ul id="nonReusableList" class="non-reusable"></ul>
+
+      <h3>来源任务与字段映射</h3>
+      <div id="sourceBox"></div>
+
+      <div class="actions">
+        <button id="checkSimilarBtn" class="secondary">检查相似模板</button>
+        <button id="saveDraftBtn" class="primary">保存模板</button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="similarCard">
+      <h2>相似模板冲突</h2>
+      <div id="similarList"></div>
+    </div>
+  </section>
+
+  <section id="tab-templates" class="tab-panel">
+    <div class="card">
+      <h2>模板库</h2>
+      <table class="grid" id="templatesTable">
+        <thead><tr><th>名称</th><th>适用范围</th><th>状态</th><th>来源任务</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-body">
+    <h2 id="modalTitle"></h2>
+    <div id="modalContent"></div>
+    <div class="actions right">
+      <button id="modalClose" class="secondary">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
