@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>课堂织记 · 课程笔记整理</title>
+  <meta name="description" content="把课堂记录整理成可编辑、可复习、可追溯来源的概念笔记。">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="page-glow page-glow-a" aria-hidden="true"></div>
+  <div class="page-glow page-glow-b" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="课堂织记首页">
+      <span class="brand-mark" aria-hidden="true">织</span>
+      <span class="brand-copy">
+        <strong>课堂织记</strong>
+        <small>把散乱的记录，织成可复习的知识</small>
+      </span>
+    </a>
+    <div class="topbar-meta">
+      <button id="courseNameBtn" class="course-name" type="button" title="修改课程名称">我的课程</button>
+      <span id="saveStatus" class="save-status" role="status">正在载入…</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="column left-column" aria-label="课堂记录导入">
+      <section class="panel import-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">01 · 输入</p>
+            <h1>粘贴课堂记录</h1>
+          </div>
+          <span class="model-badge" title="所有内容均在本机运行">本地 mock</span>
+        </div>
+        <p class="panel-intro">识别概念、示例、待复习问题与清单，并自动对齐旧概念。</p>
+
+        <form id="importForm" class="stack-form">
+          <label class="field">
+            <span>记录标题 <em>可选</em></span>
+            <input id="importTitle" name="title" type="text" maxlength="120" placeholder="例如：第 3 周 · 监督学习">
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>课堂日期</span>
+              <input id="sessionDate" name="sessionDate" type="date">
+            </label>
+            <label class="field">
+              <span>章节提示</span>
+              <input id="chapterHint" name="chapterHint" type="text" maxlength="80" placeholder="第 3 章">
+            </label>
+          </div>
+          <label class="field">
+            <span>课堂原文</span>
+            <textarea id="classText" name="text" rows="12" required placeholder="支持“概念：”“示例：”“待复习问题：”“复习清单：”以及 Markdown 标题。直接粘贴整段课堂记录也可以。"></textarea>
+          </label>
+          <div class="form-actions">
+            <button class="button primary" id="importBtn" type="submit">
+              <span class="button-icon" aria-hidden="true">↗</span>
+              生成整理结果
+            </button>
+            <button class="button ghost" id="sampleBtn" type="button">填入示例</button>
+          </div>
+        </form>
+
+        <details class="import-tips">
+          <summary>如何让 mock 识别得更准？</summary>
+          <p>每个概念以“概念：名称”开头，章节用“第一章 …”或“## 章节”。示例、问题、清单分别用对应前缀；普通段落会并入摘要。</p>
+        </details>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="section-heading compact">
+          <h2>导入记录</h2>
+          <span id="importCount" class="count-pill">0</span>
+        </div>
+        <div id="importHistory" class="import-history"></div>
+      </section>
+    </aside>
+
+    <section class="column result-column" aria-label="整理结果">
+      <div class="result-toolbar">
+        <div>
+          <p class="eyebrow">02 · 整理</p>
+          <h2>概念工作台</h2>
+        </div>
+        <div class="toolbar-actions">
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="conceptSearch" type="search" placeholder="搜索概念或章节" aria-label="搜索概念或章节">
+          </label>
+          <select id="conceptFilter" class="select" aria-label="筛选概念">
+            <option value="all">全部概念</option>
+            <option value="highlighted">只看重点</option>
+            <option value="conflicts">待处理冲突</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="statsStrip" class="stats-strip" aria-label="笔记统计"></div>
+
+      <div id="emptyState" class="empty-state" hidden>
+        <div class="empty-orbit" aria-hidden="true">
+          <span>概</span><span>例</span><span>问</span><span>复</span>
+        </div>
+        <h2>从一段课堂记录开始</h2>
+        <p>粘贴原文后，这里会出现可编辑摘要、概念示例、待复习问题、复习清单和完整来源。</p>
+        <button id="emptySampleBtn" class="button soft" type="button">用示例体验流程</button>
+      </div>
+
+      <div id="conceptList" class="concept-list" aria-live="polite"></div>
+    </section>
+
+    <aside class="column right-column" aria-label="复习与资料">
+      <section class="panel review-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 · 复习</p>
+            <h2>复习清单</h2>
+          </div>
+          <button id="copyChecklistBtn" class="icon-button" type="button" title="复制复习清单">复制</button>
+        </div>
+        <div class="progress-block">
+          <div class="progress-copy">
+            <span id="reviewProgressLabel">还没有复习项</span>
+            <strong id="reviewProgressValue">0%</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true"><span id="reviewProgressBar"></span></div>
+        </div>
+        <div class="segmented" id="reviewFilters" role="group" aria-label="筛选复习清单">
+          <button class="active" data-review-filter="all" type="button">全部</button>
+          <button data-review-filter="open" type="button">未完成</button>
+          <button data-review-filter="done" type="button">已完成</button>
+        </div>
+        <div id="reviewList" class="review-list"></div>
+      </section>
+
+      <section class="panel material-panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">资料库</p>
+            <h2>课程资料</h2>
+          </div>
+          <span id="materialCount" class="count-pill">0</span>
+        </div>
+        <div id="materialList" class="material-list"></div>
+        <details id="addMaterialDetails" class="add-material">
+          <summary>＋ 添加课程资料</summary>
+          <form id="materialForm" class="mini-form">
+            <label class="field">
+              <span>标题</span>
+              <input name="title" type="text" maxlength="160" required placeholder="例如：教材第 4 章">
+            </label>
+            <div class="field-row">
+              <label class="field">
+                <span>类型</span>
+                <select name="kind">
+                  <option>教材</option>
+                  <option>课件</option>
+                  <option>论文</option>
+                  <option>网页</option>
+                  <option>课程资料</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>章节</span>
+                <input name="chapter" type="text" maxlength="80" placeholder="第 4 章">
+              </label>
+            </div>
+            <label class="field">
+              <span>链接 <em>可选</em></span>
+              <input name="url" type="url" maxlength="500" placeholder="https://…">
+            </label>
+            <label class="field">
+              <span>引用信息 <em>可选</em></span>
+              <input name="citation" type="text" maxlength="300" placeholder="作者 / 页码 / 出版信息">
+            </label>
+            <button class="button soft full" type="submit">加入资料库</button>
+          </form>
+        </details>
+      </section>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
