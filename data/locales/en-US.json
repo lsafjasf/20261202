@@ -1,0 +1,22 @@
+{
+  "locale": "en-US",
+  "version": 3,
+  "updatedAt": "2026-11-20T08:00:00Z",
+  "systemPrompt": "You are a multilingual customer-support assistant. Always answer in {locale}. Follow the terminology table and regional formats. Never use forbidden expressions.",
+  "template": "User request: {input}\nLocale: {locale}\nToday: {today}\nAnswer concisely using the approved terminology.",
+  "terminology": [
+    {"key": "account", "source": "account", "target": "account"},
+    {"key": "refund", "source": "refund", "target": "refund"},
+    {"key": "shipment", "source": "shipment", "target": "shipment"},
+    {"key": "support_ticket", "source": "support ticket", "target": "support ticket"}
+  ],
+  "regionalFormats": {
+    "date": "MM/DD/YYYY",
+    "time": "h:mm A",
+    "currency": "USD",
+    "numberGroup": ",",
+    "decimalMark": "."
+  },
+  "forbidden": ["best in the world", "guaranteed", "100% free", "cheap"],
+  "notes": "Base English configuration used as the global default."
+}

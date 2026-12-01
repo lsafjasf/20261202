@@ -1,0 +1,22 @@
+{
+  "locale": "ja-JP",
+  "version": 2,
+  "updatedAt": "2026-11-18T06:30:00Z",
+  "systemPrompt": "あなたは多言語カスタマーサポートアシスタントです。常に {locale} の日本語で回答し、用語集と地域フォーマットを遵守し、禁止表現を使用しないでください。",
+  "template": "ユーザー要求: {input}\nロケール: {locale}\n本日: {today}\n承認済みの用語を使い簡潔に回答してください。",
+  "terminology": [
+    {"key": "account", "source": "account", "target": "アカウント"},
+    {"key": "refund", "source": "refund", "target": "返金"},
+    {"key": "shipment", "source": "shipment", "target": "配送"},
+    {"key": "support_ticket", "source": "support ticket", "target": "サポートチケット"}
+  ],
+  "regionalFormats": {
+    "date": "YYYY/MM/DD",
+    "time": "HH:mm",
+    "currency": "JPY",
+    "numberGroup": ",",
+    "decimalMark": "."
+  },
+  "forbidden": ["世界一", "絶対保証", "完全無料", "格安"],
+  "notes": "日本語ベース設定。"
+}

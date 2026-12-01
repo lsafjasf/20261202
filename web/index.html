@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>多语言 Prompt 配置管理</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>多语言 Prompt 配置管理</h1>
+    <div id="status-bar" class="status-bar"></div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="preview">预览对比</button>
+    <button class="tab" data-tab="edit">配置编辑</button>
+    <button class="tab" data-tab="changes">变更记录</button>
+  </nav>
+
+  <main>
+    <section id="tab-preview" class="tab-panel active">
+      <div class="panel">
+        <label for="preview-input">同一输入（所有语言共用）</label>
+        <textarea id="preview-input" rows="3">I want to request a refund for my account shipment</textarea>
+        <div class="row">
+          <div id="locale-pickers" class="locale-pickers"></div>
+        </div>
+        <div class="row">
+          <button id="btn-preview" class="primary">生成各语言预览</button>
+          <button id="btn-select-all">全选</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>差异对比（最终 Prompt 文本）</h2>
+        <div class="row">
+          <select id="diff-a"></select>
+          <span class="arrow">⇄</span>
+          <select id="diff-b"></select>
+        </div>
+        <div id="diff-output" class="diff-output">请先生成预览。</div>
+      </div>
+
+      <div id="preview-results"></div>
+    </section>
+
+    <section id="tab-edit" class="tab-panel">
+      <div class="panel">
+        <label for="edit-locale">选择语言版本</label>
+        <select id="edit-locale"></select>
+        <p id="edit-meta" class="meta"></p>
+      </div>
+      <div class="panel">
+        <label>System Prompt</label>
+        <textarea id="edit-system" rows="3"></textarea>
+        <label>User Template</label>
+        <textarea id="edit-template" rows="3"></textarea>
+
+        <label>术语表</label>
+        <table id="edit-terms" class="terms-table">
+          <thead><tr><th>Key</th><th>Source</th><th>Target</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button id="btn-add-term">+ 添加术语</button>
+
+        <label>区域格式</label>
+        <div class="grid-form" id="edit-formats"></div>
+
+        <label>禁止表达（每行一个）</label>
+        <textarea id="edit-forbidden" rows="3"></textarea>
+
+        <label>备注</label>
+        <textarea id="edit-notes" rows="2"></textarea>
+
+        <div class="row">
+          <button id="btn-save" class="primary">保存并标记受影响语言</button>
+        </div>
+        <p id="edit-result" class="meta"></p>
+      </div>
+    </section>
+
+    <section id="tab-changes" class="tab-panel">
+      <div class="panel">
+        <button id="btn-refresh-changes">刷新变更记录</button>
+      </div>
+      <div id="changes-list"></div>
+    </section>
+  </main>
+
+  <script src="diff.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

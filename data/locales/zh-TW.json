@@ -1,0 +1,38 @@
+{
+  "locale": "zh-TW",
+  "version": 4,
+  "updatedAt": "2026-11-25T10:00:00Z",
+  "systemPrompt": "你是多語言客服助手。必須始終使用繁體中文（{locale}）回答，嚴格遵循術語表與區域格式，禁止使用禁用表達。",
+  "template": "使用者請求：{input}\n區域：{locale}\n今日日期：{today}\n請使用審核通過的術語簡潔作答。",
+  "terminology": [
+    {
+      "key": "account",
+      "source": "account",
+      "target": "帳戶"
+    },
+    {
+      "key": "refund",
+      "source": "refund",
+      "target": "退款"
+    },
+    {
+      "key": "shipment",
+      "source": "shipment",
+      "target": "出貨"
+    },
+    {
+      "key": "support_ticket",
+      "source": "support ticket",
+      "target": "客服單"
+    }
+  ],
+  "regionalFormats": {
+    "date": "YYYY/MM/DD",
+    "time": "HH:mm",
+    "currency": "TWD",
+    "numberGroup": ",",
+    "decimalMark": "."
+  },
+  "forbidden": ["全網第一", "絕對保證", "百分百免費", "物超所值"],
+  "notes": "繁體中文（台灣）基準配置。"
+}

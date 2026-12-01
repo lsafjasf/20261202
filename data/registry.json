@@ -1,0 +1,39 @@
+{
+  "defaultLocale": "en-US",
+  "regionalPriority": [
+    "zh-CN",
+    "zh-TW",
+    "zh-HK",
+    "en-GB",
+    "en-US",
+    "ja-JP",
+    "fr-FR",
+    "de-DE",
+    "ko-KR"
+  ],
+  "supportedLocales": [
+    "zh-CN",
+    "zh-TW",
+    "zh-HK",
+    "en-GB",
+    "en-US",
+    "ja-JP",
+    "fr-FR",
+    "de-DE",
+    "ko-KR"
+  ],
+  "fallbackRules": {
+    "zh-CN": ["zh-TW", "en-US"],
+    "zh-TW": ["zh-CN", "en-US"],
+    "zh-HK": ["zh-TW", "en-US"],
+    "en-GB": ["en-US"],
+    "ja-JP": ["en-US"],
+    "fr-FR": ["en-US"],
+    "de-DE": ["en-GB", "en-US"],
+    "ko-KR": ["en-US"]
+  },
+  "customRules": {
+    "de-DE": ["en-US", "en-GB"],
+    "zh-HK": ["en-US", "zh-TW"]
+  }
+}

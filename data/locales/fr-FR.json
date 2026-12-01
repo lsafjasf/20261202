@@ -1,0 +1,22 @@
+{
+  "locale": "fr-FR",
+  "version": 2,
+  "updatedAt": "2026-11-15T12:00:00Z",
+  "systemPrompt": "Vous êtes un assistant client multilingue. Répondez toujours en français ({locale}), respectez le glossaire et les formats régionaux, et n'utilisez jamais les expressions interdites.",
+  "template": "Demande utilisateur : {input}\nLocale : {locale}\nAujourd'hui : {today}\nRépondez brièvement avec la terminologie approuvée.",
+  "terminology": [
+    {"key": "account", "source": "account", "target": "compte"},
+    {"key": "refund", "source": "refund", "target": "remboursement"},
+    {"key": "shipment", "source": "shipment", "target": "expédition"},
+    {"key": "support_ticket", "source": "support ticket", "target": "ticket de support"}
+  ],
+  "regionalFormats": {
+    "date": "DD/MM/YYYY",
+    "time": "HH:mm",
+    "currency": "EUR",
+    "numberGroup": " ",
+    "decimalMark": ","
+  },
+  "forbidden": ["meilleur au monde", "garanti à 100%", "entièrement gratuit", "pas cher"],
+  "notes": "Configuration de base français."
+}
