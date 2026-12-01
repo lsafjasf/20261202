@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>标题候选比较台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>标题候选比较台</h1>
+    <div id="ruleBadges" class="rule-badges"></div>
+  </header>
+
+  <main class="layout">
+    <section id="listView" class="card hidden">
+      <h2>任务列表</h2>
+      <div id="projectList"></div>
+    </section>
+
+    <section id="createView" class="card">
+      <h2>新建标题生成任务</h2>
+      <label for="summaryInput">文章摘要</label>
+      <textarea id="summaryInput" rows="6"
+        placeholder="粘贴至少 10 个字符的文章摘要，系统将生成五条候选标题…"></textarea>
+      <div class="row">
+        <button id="createBtn" class="primary">生成五条候选标题</button>
+      </div>
+      <div id="createError" class="error hidden"></div>
+    </section>
+
+    <section id="detailView" class="hidden">
+      <div class="card">
+        <button id="backBtn" class="ghost">← 返回任务列表</button>
+        <h2>任务详情</h2>
+        <p class="summary" id="summaryBox"></p>
+        <div id="factBox"></div>
+        <div class="row admin">
+          <button id="bumpFactBtn" class="warn">模拟事实摘要规则升级（重新抽取）</button>
+          <button id="bumpScoreBtn" class="warn">模拟评分规则升级（重新评分）</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>候选标题与评分快照</h3>
+        <p class="hint">勾选两条候选进行并列比较；改写会保留事实约束并追加可回切的新版本。</p>
+        <div id="candidateList"></div>
+      </div>
+
+      <div class="card">
+        <h3>并列比较</h3>
+        <div id="comparePanel"></div>
+      </div>
+
+      <div class="card">
+        <h3>最终标题</h3>
+        <div id="finalPanel"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
