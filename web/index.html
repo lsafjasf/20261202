@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>候选人岗位匹配工作台</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>候选人岗位匹配工作台</h1>
+    <p class="subtitle">选择简历与岗位说明，系统给出匹配技能、缺口、案例依据与待确认问题；人工结论独立保存，不被重算覆盖。</p>
+  </header>
+
+  <main class="layout">
+    <aside class="panel selector-panel">
+      <h2>1. 选择简历与岗位</h2>
+      <label for="candidate-select">候选人简历</label>
+      <select id="candidate-select"></select>
+
+      <label for="job-select">岗位说明</label>
+      <select id="job-select"></select>
+
+      <button id="analyze-btn" class="primary">生成匹配分析</button>
+
+      <section id="candidate-meta" class="meta-box hidden"></section>
+      <section id="job-meta" class="meta-box hidden"></section>
+
+      <section id="overview-section" class="hidden">
+        <h3>该候选人的多岗位评分</h3>
+        <div id="overview-list"></div>
+      </section>
+
+      <section id="job-version-panel" class="hidden">
+        <h3>岗位版本变更</h3>
+        <p class="hint">调整后保存为新版本，相关候选人会自动追加旧/新评分快照。</p>
+        <div id="version-editor"></div>
+        <button id="save-version-btn">保存为新版本</button>
+      </section>
+    </aside>
+
+    <section class="panel result-panel">
+      <div id="empty-state" class="empty">
+        请选择候选人与岗位后点击“生成匹配分析”。
+      </div>
+
+      <div id="result-root" class="hidden">
+        <div class="result-head">
+          <h2 id="result-title"></h2>
+          <div id="manual-banner" class="banner hidden"></div>
+          <div id="conflict-banner" class="banner conflict hidden"></div>
+        </div>
+
+        <div id="score-summary"></div>
+
+        <section>
+          <h3>技能匹配与案例依据</h3>
+          <div id="assessments"></div>
+        </section>
+
+        <div class="two-col">
+          <section>
+            <h3>匹配技能</h3>
+            <ul id="matched-list" class="tag-list"></ul>
+          </section>
+          <section>
+            <h3>技能缺口</h3>
+            <ul id="gap-list" class="tag-list gaps"></ul>
+          </section>
+        </div>
+
+        <section>
+          <h3>待确认问题</h3>
+          <ul id="question-list" class="questions"></ul>
+        </section>
+
+        <section>
+          <h3>2. 调整权重并标记不匹配</h3>
+          <div id="weight-editor"></div>
+          <div class="action-row">
+            <button id="recalc-btn" class="primary">按权重重新计算</button>
+            <button id="save-marks-btn">保存不匹配标记</button>
+          </div>
+        </section>
+
+        <section>
+          <h3>3. 保存人工结论</h3>
+          <div class="action-row wrap">
+            <label>操作人 <input id="reviewer" type="text" placeholder="招聘人员姓名" /></label>
+            <select id="manual-decision">
+              <option value="fit">结论：匹配</option>
+              <option value="not_fit">结论：不匹配（人工否定）</option>
+            </select>
+          </div>
+          <textarea id="manual-note" rows="2" placeholder="结论备注（可选）"></textarea>
+          <button id="save-manual-btn">保存人工结论</button>
+        </section>
+
+        <section>
+          <h3>旧/新评分并列对比</h3>
+          <p class="hint">岗位版本或权重变化时只追加快照；人工否定结论不会被重新计算覆盖。</p>
+          <div id="comparisons"></div>
+        </section>
+
+        <section>
+          <h3>评分快照时间线</h3>
+          <div id="snapshots"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/api.js"></script>
+  <script src="/state.js"></script>
+  <script src="/render.js"></script>
+  <script src="/render2.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
