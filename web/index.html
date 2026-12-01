@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>用户反馈转需求卡</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>用户反馈转需求卡</h1>
+    <nav class="tabs">
+      <button class="tab active" data-tab="feedback">反馈工作台</button>
+      <button class="tab" data-tab="pool">需求池</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 反馈工作台 -->
+    <section id="tab-feedback" class="tab-panel active">
+      <div class="layout">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>反馈列表</h2>
+            <button id="btn-new-feedback" class="btn secondary">提交新反馈</button>
+          </div>
+          <div id="feedback-list" class="list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h2 id="detail-title">反馈详情</h2>
+          </div>
+          <div id="feedback-detail" class="empty">从左侧选择一条反馈</div>
+
+          <div id="draft-area" class="draft hidden">
+            <h3>需求卡草稿（待产品经理确认）</h3>
+            <form id="draft-form">
+              <label>问题描述
+                <span class="badge pending" data-field="problem_description">待确认</span>
+                <textarea name="problem_description" rows="3"></textarea>
+              </label>
+              <label>受影响用户
+                <span class="badge pending" data-field="affected_users">待确认</span>
+                <textarea name="affected_users" rows="2"></textarea>
+              </label>
+              <label>证据（每行一条）
+                <span class="badge pending" data-field="evidence">待确认</span>
+                <textarea name="evidence" rows="4"></textarea>
+              </label>
+              <label>期望结果
+                <span class="badge pending" data-field="expected_outcome">待确认</span>
+                <textarea name="expected_outcome" rows="2"></textarea>
+              </label>
+              <div class="form-row">
+                <label>优先级
+                  <span class="badge pending" data-field="priority">待确认</span>
+                  <select name="priority">
+                    <option>P0</option><option>P1</option><option>P2</option><option>P3</option>
+                  </select>
+                </label>
+                <label>负责人
+                  <span class="badge pending" data-field="owner">待确认</span>
+                  <input name="owner" type="text" placeholder="待分配" />
+                </label>
+              </div>
+              <div class="form-row">
+                <label class="check"><input type="checkbox" name="inPool" checked /> 确认后加入需求池</label>
+              </div>
+              <label>变更/确认说明（优先级或负责人变化时随历史保留）
+                <input name="reason" type="text" placeholder="例如：支付链路阻塞，提升为 P0" />
+              </label>
+              <div class="actions">
+                <button type="submit" class="btn primary">确认并保存需求卡</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 需求池 -->
+    <section id="tab-pool" class="tab-panel">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>需求池</h2>
+          <label class="check"><input type="checkbox" id="pool-filter" checked /> 仅看已入池</label>
+        </div>
+        <div id="card-list" class="card-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 提交反馈弹窗 -->
+  <dialog id="feedback-dialog">
+    <form id="feedback-form" method="dialog">
+      <h3>提交用户反馈</h3>
+      <label>反馈内容<textarea name="content" rows="3" required></textarea></label>
+      <div class="form-row">
+        <label>渠道
+          <select name="channel">
+            <option>app_store</option>
+            <option>in_app_feedback</option>
+            <option>customer_ticket</option>
+            <option>wechat</option>
+            <option>weibo</option>
+          </select>
+        </label>
+        <label>用户 ID<input name="user_id" type="text" /></label>
+      </div>
+      <label>证据摘录<input name="excerpt" type="text" /></label>
+      <div class="actions">
+        <button type="button" class="btn secondary" id="dialog-cancel">取消</button>
+        <button type="submit" class="btn primary">提交</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 历史版本弹窗 -->
+  <dialog id="history-dialog">
+    <h3>需求卡历史版本</h3>
+    <div id="history-list"></div>
+    <div class="actions"><button type="button" class="btn secondary" id="history-close">关闭</button></div>
+  </dialog>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
