@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>绩效评价草稿生成器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>绩效评价草稿生成器</h1>
+    <span class="tag">本地 mock 模型</span>
+  </header>
+  <main>
+    <section id="panel-select">
+      <h2>1. 选择目标、成果与反馈</h2>
+      <div class="row">
+        <label>员工姓名 <input id="employee-name" value="张三"></label>
+        <label>考核周期 <input id="period" value="2026 年度"></label>
+      </div>
+      <div id="goal-list"></div>
+      <button id="btn-generate" class="primary">生成评价草稿</button>
+      <h2>已有草稿</h2>
+      <ul id="draft-list"></ul>
+    </section>
+
+    <section id="panel-draft" class="hidden">
+      <h2>2. 评价草稿 <span id="draft-meta"></span></h2>
+      <div class="toolbar">
+        <label>查看历史版本
+          <select id="version-select"></select>
+        </label>
+        <button id="btn-save" class="primary">保存为新版本</button>
+        <button id="btn-merge">跨版本合并证据</button>
+      </div>
+      <div id="statement-list"></div>
+      <h3>补充实例</h3>
+      <div id="example-list"></div>
+      <div class="row">
+        <input id="new-example" placeholder="输入新的实例说明…" size="50">
+        <button id="btn-add-example">添加实例</button>
+      </div>
+      <div class="row">
+        <input id="save-note" placeholder="版本备注（可选）" size="50">
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
