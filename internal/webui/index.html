@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>接力台 · 任务委派建议面板</title>
+  <meta name="description" content="基于职责与近期负载的任务委派建议、冲突校验和可撤销审计记录。">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/#tasks" aria-label="接力台首页">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>接力台</strong><small>RELAY DESK</small></span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a class="nav-link is-active" href="#tasks" data-view="tasks">任务委派</a>
+        <a class="nav-link" href="#records" data-view="records">委派记录 <span class="nav-count" id="recordNavCount">0</span></a>
+      </nav>
+      <div class="topbar-actions">
+        <button class="ghost-button" id="scenarioButton" type="button">
+          <span class="pulse-dot" aria-hidden="true"></span>冲突演练
+        </button>
+        <label class="manager-switch" for="managerSelect">
+          <span class="manager-avatar" id="managerAvatar">林</span>
+          <span class="manager-copy"><small>当前操作者</small><select id="managerSelect" aria-label="切换当前管理者"></select></span>
+          <span class="chevron" aria-hidden="true">⌄</span>
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <section id="tasksView" class="view">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">WORKLOAD ROUTING / 任务委派建议</p>
+            <h1>把对的活，<br class="hero-break"><span>交给有余力的人。</span></h1>
+            <p class="hero-subtitle">依据职责匹配、技能覆盖与近 14 天任务数，给出可解释的接手建议。每一条委派都经过版本校验，也都可以追溯与撤销。</p>
+          </div>
+          <div class="hero-meta">
+            <span class="live-pill"><span class="live-dot"></span>数据已同步</span>
+            <strong id="todayLabel">2026年12月2日</strong>
+            <small id="syncLabel">本地 Mock 模型 · 刚刚更新</small>
+          </div>
+        </div>
+
+        <div class="metric-grid" id="metricGrid" aria-label="任务概览"></div>
+
+        <div class="workspace-grid">
+          <section class="panel queue-panel" aria-labelledby="queueTitle">
+            <div class="panel-heading">
+              <div>
+                <p class="section-kicker">OVERLOAD QUEUE</p>
+                <h2 id="queueTitle">超载任务列表</h2>
+              </div>
+              <span class="count-chip" id="queueCount">0 待委派</span>
+            </div>
+            <div class="filter-row" id="priorityFilters" role="group" aria-label="按优先级筛选"></div>
+            <div class="task-list" id="taskList" aria-live="polite"></div>
+            <div class="queue-footer">
+              <span class="mock-badge">LOCAL MOCK</span>
+              <span>按优先级与截止时间排序</span>
+            </div>
+          </section>
+
+          <section class="panel suggestion-panel" id="suggestionPanel" aria-labelledby="suggestionTitle" aria-live="polite">
+            <div class="panel-loading" id="suggestionLoading">
+              <span class="spinner"></span>正在评估职责与负载…
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="recordsView" class="view" hidden>
+        <div class="records-hero">
+          <div>
+            <p class="eyebrow">DELEGATION LEDGER / 委派记录</p>
+            <h1>每一次转交，<br class="hero-break"><span>都有迹可循。</span></h1>
+            <p class="hero-subtitle">操作者、任务版本、原接手人与撤销动作完整留痕。冲突会被拦截，但不会抹去任何人的操作记录。</p>
+          </div>
+          <div class="ledger-summary" id="ledgerSummary"></div>
+        </div>
+        <div class="records-layout">
+          <section class="panel records-panel">
+            <div class="records-toolbar">
+              <div>
+                <p class="section-kicker">AUDIT TRAIL</p>
+                <h2>全部委派记录</h2>
+              </div>
+              <div class="segmented" id="recordFilters" role="group" aria-label="筛选委派记录">
+                <button class="segment is-active" data-filter="all" type="button">全部</button>
+                <button class="segment" data-filter="active" type="button">可撤销</button>
+                <button class="segment" data-filter="undone" type="button">已撤销</button>
+              </div>
+            </div>
+            <div class="records-table-wrap">
+              <table class="records-table">
+                <thead>
+                  <tr><th>操作</th><th>任务</th><th>接手人</th><th>操作者</th><th>时间 / 版本</th><th>状态</th><th></th></tr>
+                </thead>
+                <tbody id="recordsBody"></tbody>
+              </table>
+            </div>
+          </section>
+          <aside class="panel audit-side">
+            <div class="panel-heading">
+              <div>
+                <p class="section-kicker">SYSTEM PULSE</p>
+                <h2>操作流水</h2>
+              </div>
+              <span class="live-pill mini"><span class="live-dot"></span>实时</span>
+            </div>
+            <div class="event-timeline" id="eventTimeline"></div>
+            <div class="audit-note">
+              <strong>版本校验已开启</strong>
+              <p>同任务并发操作只允许一个成功；角色与负载变化会使旧建议失效并自动重算。</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer class="page-footer">
+      <span>RELAY DESK · 任务委派建议面板</span>
+      <span>Go 1.24 stdlib · JSON persistence · Native JS</span>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div>
+  </div>
+  <div class="toast-stack" id="toastStack" aria-live="assertive"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
