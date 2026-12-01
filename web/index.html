@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>决议脉络 · Decision Trace</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="决议脉络首页">
+        <span class="brand-mark" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <span class="brand-copy">
+          <strong>决议脉络</strong>
+          <small>DECISION TRACE</small>
+        </span>
+      </a>
+
+      <div class="topbar-center">
+        <span class="workspace-dot"></span>
+        <span id="meeting-title" class="workspace-name">增长体验工作区</span>
+        <span class="workspace-sep">/</span>
+        <span class="workspace-meta">执行追踪</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-quiet" type="button" data-action="open-mock">
+          <span class="mock-spark" aria-hidden="true">✦</span>
+          本地 Mock
+        </button>
+        <button class="btn btn-primary" type="button" data-action="open-decision">
+          <span aria-hidden="true">＋</span>
+          新建决定
+        </button>
+        <span class="avatar avatar-top" title="当前用户：林岚">林</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> POST-MEETING CONTROL</div>
+          <h1>会议结束，<em>决定开始。</em></h1>
+          <p>让决定、行动与后续任务保持同一条证据链。发生变动时，只重算真正受影响的那一部分。</p>
+        </div>
+        <div class="hero-side">
+          <div class="revision-stamp">
+            <span class="live-pip"></span>
+            <div>
+              <small>状态版本</small>
+              <strong id="revision-label">REV —</strong>
+            </div>
+            <span id="updated-label" class="updated-label">载入中</span>
+          </div>
+          <button class="hero-link" type="button" data-action="focus-audit">
+            查看增量轨迹 <span aria-hidden="true">↘</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="metrics" aria-label="执行概况">
+        <article class="metric">
+          <span class="metric-icon metric-icon-green" aria-hidden="true">◇</span>
+          <span class="metric-label">有效决定</span>
+          <strong id="metric-decisions">—</strong>
+          <small id="metric-decisions-note">含重新讨论</small>
+        </article>
+        <article class="metric">
+          <span class="metric-icon metric-icon-blue" aria-hidden="true">↗</span>
+          <span class="metric-label">推进中的行动</span>
+          <strong id="metric-actions">—</strong>
+          <small id="metric-actions-note">连接后续任务</small>
+        </article>
+        <article class="metric metric-alert">
+          <span class="metric-icon" aria-hidden="true">!</span>
+          <span class="metric-label">需要关注</span>
+          <strong id="metric-attention">—</strong>
+          <small id="metric-attention-note">逾期 / 临期 / 重议</small>
+        </article>
+        <article class="metric">
+          <span class="metric-icon metric-icon-amber" aria-hidden="true">◎</span>
+          <span class="metric-label">状态留痕</span>
+          <strong id="metric-events">—</strong>
+          <small>每次变化都有据可查</small>
+        </article>
+      </section>
+
+      <div class="workspace">
+        <aside class="rail">
+          <section class="panel progress-panel">
+            <div class="panel-head">
+              <span class="panel-kicker">TODAY</span>
+              <span id="today-label" class="panel-side">—</span>
+            </div>
+            <div class="progress-wrap">
+              <div id="progress-ring" class="progress-ring" style="--progress: 0">
+                <div class="progress-inner">
+                  <strong id="progress-value">0%</strong>
+                  <small>已落实</small>
+                </div>
+              </div>
+              <div class="progress-copy">
+                <h3>执行态势</h3>
+                <p id="progress-note">正在梳理依赖关系。</p>
+                <div class="legend">
+                  <span><i class="legend-dot done"></i><b id="done-count">0</b> 完成</span>
+                  <span><i class="legend-dot overdue"></i><b id="overdue-count">0</b> 逾期</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel recalc-panel" id="recalc-panel">
+            <div class="panel-head">
+              <span class="panel-kicker">INCREMENTAL ENGINE</span>
+              <button class="icon-btn" type="button" data-action="refresh" aria-label="刷新状态">↻</button>
+            </div>
+            <h3>最近一次重算</h3>
+            <div id="recalc-summary" class="recalc-summary">
+              <span class="recalc-pulse"></span>
+              <span>等待状态载入</span>
+            </div>
+            <div id="recalc-nodes" class="recalc-nodes"></div>
+            <button class="panel-text-link" type="button" data-action="show-calc">
+              查看重算记录 <span aria-hidden="true">→</span>
+            </button>
+          </section>
+
+          <section class="panel audit-panel">
+            <div class="panel-head">
+              <span class="panel-kicker">AUDIT LOG</span>
+              <span class="audit-count" id="audit-count">0</span>
+            </div>
+            <h3>状态留痕</h3>
+            <div id="audit-list" class="audit-list"></div>
+          </section>
+        </aside>
+
+        <main class="stream">
+          <div class="stream-head">
+            <div class="filter-tabs" role="tablist" aria-label="筛选决定">
+              <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">全部 <span id="tab-all">0</span></button>
+              <button class="filter-tab" data-filter="attention" role="tab" aria-selected="false">需关注 <span id="tab-attention">0</span></button>
+              <button class="filter-tab" data-filter="overdue" role="tab" aria-selected="false">逾期 <span id="tab-overdue">0</span></button>
+              <button class="filter-tab" data-filter="reopened" role="tab" aria-selected="false">已重开 <span id="tab-reopened">0</span></button>
+              <button class="filter-tab" data-filter="superseded" role="tab" aria-selected="false">已废止 <span id="tab-superseded">0</span></button>
+            </div>
+            <label class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <input id="search-input" type="search" placeholder="搜索决定、负责人或编号" autocomplete="off">
+            </label>
+          </div>
+
+          <div class="stream-note">
+            <span id="stream-count">载入工作区…</span>
+            <span class="stable-note"><i></i> 稳定标识已绑定</span>
+          </div>
+
+          <div id="decision-list" class="decision-list" aria-live="polite"></div>
+          <div id="empty-state" class="empty-state" hidden>
+            <span class="empty-glyph">⌁</span>
+            <h2>这里暂时没有决定</h2>
+            <p>换个筛选条件，或记录一条新的会议决定。</p>
+            <button class="btn btn-primary" type="button" data-action="open-decision">新建决定</button>
+          </div>
+        </main>
+      </div>
+
+      <footer class="footer">
+        <span>决议脉络 · 本地优先的执行追踪</span>
+        <span class="footer-status"><i></i> Go stdlib · JSON state · Mock model</span>
+      </footer>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
