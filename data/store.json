@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "messages": [
+    {
+      "id": "msg_email_migration",
+      "kind": "email",
+      "title": "Q4 数据迁移验收时间确认",
+      "sender": "林晓",
+      "sender_role": "客户成功",
+      "occurred_at": "2026-12-02T00:34:19+08:00",
+      "body": "陈默，客户希望我们在 12 月 5 日 前完成 Q4 数据迁移的验收，并同步当前风险清单。请在周四前回复一份可执行排期，如果字段映射还有阻塞项，也请一并标注。",
+      "unread": true,
+      "labels": [
+        "客户",
+        "验收"
+      ]
+    },
+    {
+      "id": "msg_chat_growth",
+      "kind": "chat",
+      "title": "新用户引导实验埋点方案",
+      "sender": "王柠",
+      "sender_role": "增长产品",
+      "participants": [
+        "陈默",
+        "王柠",
+        "唐可"
+      ],
+      "occurred_at": "2026-12-02T01:14:19+08:00",
+      "body": "@陈默 增长周会定了，12 月 8 日 前把新用户引导实验的埋点方案补齐，周四评审。事件字典里还缺首次引导完成和实验分流两个字段。",
+      "unread": true,
+      "labels": [
+        "增长周会"
+      ]
+    },
+    {
+      "id": "msg_email_website",
+      "kind": "email",
+      "title": "官网改版上线阻塞项",
+      "sender": "周屿",
+      "sender_role": "研发负责人",
+      "occurred_at": "2026-12-02T00:04:19+08:00",
+      "body": "支付回调文档还没更新，法务说隐私条款也必须在 12 月 6 日 前确认。请拉齐相关负责人，在今天下班前给出明确的上线结论，否则本周窗口需要顺延。",
+      "unread": true,
+      "labels": [
+        "上线",
+        "风险"
+      ]
+    },
+    {
+      "id": "msg_chat_copy",
+      "kind": "chat",
+      "title": "首页空状态文案",
+      "sender": "唐可",
+      "sender_role": "产品设计",
+      "participants": [
+        "陈默",
+        "唐可"
+      ],
+      "occurred_at": "2026-12-02T02:49:19+08:00",
+      "body": "首页空状态文案还差移动端版本，今天下班前回复我最终文案，明天设计走查要用。语气保持轻松，不要出现感叹号。",
+      "unread": false,
+      "labels": [
+        "设计走查"
+      ]
+    },
+    {
+      "id": "msg_email_visits",
+      "kind": "email",
+      "title": "12 月客户回访名单",
+      "sender": "韩梅",
+      "sender_role": "客户运营",
+      "occurred_at": "2026-12-01T23:44:19+08:00",
+      "body": "请在周五前补齐 12 月客户回访名单，重点关注续约风险客户和上月未解决问题。名单放到共享表格即可，备注一列写明建议回访时间。",
+      "unread": false,
+      "labels": [
+        "运营",
+        "续约"
+      ]
+    },
+    {
+      "id": "msg_chat_regression",
+      "kind": "chat",
+      "title": "API 兼容性回归",
+      "sender": "罗一",
+      "sender_role": "后端工程",
+      "participants": [
+        "陈默",
+        "罗一"
+      ],
+      "occurred_at": "2026-12-02T01:34:19+08:00",
+      "body": "新版本 SDK 已经合并，麻烦尽快跑一遍 API 兼容性回归，有阻塞项直接 @我。重点看旧版鉴权头和分页参数。",
+      "unread": false,
+      "labels": [
+        "研发"
+      ]
+    },
+    {
+      "id": "msg_email_lunch",
+      "kind": "email",
+      "title": "周五团队午餐投票",
+      "sender": "行政小助手",
+      "sender_role": "行政",
+      "occurred_at": "2026-12-01T23:34:19+08:00",
+      "body": "周五团队午餐投票已经开放，请大家在明天下班前选择想吃的餐厅。本次有两家新店参与，结果会在群里同步。",
+      "unread": false,
+      "labels": [
+        "团队"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "tsk_bc975cf7c7efad8b",
+      "title": "补齐 12 月客户回访名单",
+      "due_at": "2026-12-04",
+      "background": "韩梅（邮件）提出：请在周五前补齐 12 月客户回访名单，重点关注续约风险客户和上月未解决问题。名单放到共享表格即可，备注一列写明建议回访时间。\n\n建议下一步：确认负责人和交付范围，并依据原文中的时间要求推进。",
+      "priority": "high",
+      "status": "todo",
+      "sources": [
+        {
+          "message_id": "msg_email_visits",
+          "kind": "email",
+          "title": "12 月客户回访名单",
+          "sender": "韩梅",
+          "occurred_at": "2026-12-01T23:44:19+08:00",
+          "quote": "请在周五前补齐 12 月客户回访名单，重点关注续约风险客户和上月未解决问题。",
+          "url": "#message/msg_email_visits",
+          "deleted": false
+        }
+      ],
+      "evidence": [
+        {
+          "message_id": "msg_email_visits",
+          "quote": "请在周五前补齐 12 月客户回访名单，重点关注续约风险客户和上月未解决问题。",
+          "label": "行动依据"
+        }
+      ],
+      "model": "local-mock-v1",
+      "created_at": "2026-12-01T03:44:19+08:00",
+      "updated_at": "2026-12-02T01:44:19+08:00",
+      "revision": 1
+    },
+    {
+      "id": "tsk_3ebc339726bcb8ef",
+      "title": "确认周五团队午餐",
+      "due_at": "2026-12-02",
+      "background": "行政小助手（邮件）提出：周五团队午餐投票已经开放，请大家在明天下班前选择想吃的餐厅。本次有两家新店参与，结果会在群里同步。\n\n建议下一步：确认负责人和交付范围，并依据原文中的时间要求推进。",
+      "priority": "normal",
+      "status": "done",
+      "sources": [
+        {
+          "message_id": "msg_email_lunch",
+          "kind": "email",
+          "title": "周五团队午餐投票",
+          "sender": "行政小助手",
+          "occurred_at": "2026-12-01T23:34:19+08:00",
+          "quote": "周五团队午餐投票已经开放，请大家在明天下班前选择想吃的餐厅。",
+          "url": "#message/msg_email_lunch",
+          "deleted": false
+        }
+      ],
+      "evidence": [
+        {
+          "message_id": "msg_email_lunch",
+          "quote": "周五团队午餐投票已经开放，请大家在明天下班前选择想吃的餐厅。",
+          "label": "行动依据"
+        }
+      ],
+      "model": "local-mock-v1",
+      "created_at": "2026-12-01T03:44:19+08:00",
+      "updated_at": "2026-12-02T01:44:19+08:00",
+      "revision": 1
+    }
+  ]
+}
