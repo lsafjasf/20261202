@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12231c">
+  <title>FactDesk · 新闻稿事实核对</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312261d'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23b7d9c5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23b7d9c5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div>
+          <strong>FactDesk</strong>
+          <span>事实台</span>
+        </div>
+      </div>
+
+      <div class="workspace-label">编前工作台</div>
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-item active" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7M9 8h2"/></svg>
+          <span>新闻稿核对</span>
+          <span class="nav-dot"></span>
+        </button>
+        <button class="nav-item" type="button" data-toast="来源记录会随每条事实自动保留">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+          <span>来源记录</span>
+        </button>
+        <button class="nav-item" type="button" data-toast="当前版本使用本地规则模型，不发送任何稿件数据">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>核验规则</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <section class="model-card" aria-label="模型状态">
+        <div class="model-orbit" aria-hidden="true"><span></span></div>
+        <div>
+          <span class="model-kicker">LOCAL MODEL</span>
+          <strong>Mock 抽取器</strong>
+          <p>规则驱动 · 数据不出本机</p>
+        </div>
+        <span class="live-dot" title="运行中"></span>
+      </section>
+      <div class="sidebar-footer">
+        <span class="avatar">林</span>
+        <div>
+          <strong>林知夏</strong>
+          <span>值班编辑</span>
+        </div>
+        <button class="icon-button dark" type="button" data-toast="当前为本地演示工作区" aria-label="设置">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.6v.2h-4V21a1.7 1.7 0 00-1-1.6 1.7 1.7 0 00-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 00.3-1.9A1.7 1.7 0 003 14H2.8v-4H3a1.7 1.7 0 001.6-1 1.7 1.7 0 00-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 009 4.6a1.7 1.7 0 001-1.6v-.2h4V3a1.7 1.7 0 001 1.6 1.7 1.7 0 001.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.6 1h.2v4H21a1.7 1.7 0 00-1.6 1z"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu" id="mobile-menu" type="button" aria-label="打开导航">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <span class="crumb-muted">工作台</span>
+          <span class="crumb-slash">/</span>
+          <span class="crumb-current">新闻稿核对</span>
+        </div>
+        <div class="topbar-right">
+          <span class="date-chip" id="today-label"></span>
+          <span class="connection"><i></i> 本地 Mock 已连接</span>
+          <button class="primary-button compact" type="button" id="top-new-release">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            新建核对
+          </button>
+        </div>
+      </header>
+
+      <section class="intro">
+        <div>
+          <span class="eyebrow"><i></i> FACT CHECK / 发布前核验</span>
+          <h1>把每个事实，<em>放回原文里。</em></h1>
+          <p>提交新闻稿，自动圈出公司、产品、时间、数字与引用；每条判断都能回溯到原文与来源。</p>
+        </div>
+        <div class="intro-note">
+          <span>核验原则</span>
+          <strong>证据优先于印象</strong>
+          <p>来源冲突时，原确认自动失效并保留责任人。</p>
+        </div>
+      </section>
+
+      <div class="workspace" id="workspace">
+        <aside class="release-rail" aria-label="新闻稿列表">
+          <div class="rail-header">
+            <div>
+              <span class="section-kicker">RELEASES</span>
+              <h2>核对稿件 <span id="release-count">0</span></h2>
+            </div>
+            <button class="square-button" type="button" id="rail-new-release" aria-label="新建新闻稿">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+          <div class="release-list" id="release-list">
+            <div class="rail-empty">正在加载稿件…</div>
+          </div>
+          <div class="rail-footnote">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M12 8v5M12 16h.01"/></svg>
+            <p>核验记录写入本地 JSON，刷新页面不会丢失。</p>
+          </div>
+        </aside>
+
+        <section class="document-panel" aria-label="新闻稿原文">
+          <div class="document-toolbar">
+            <div class="doc-status" id="doc-status"><i></i> 等待稿件</div>
+            <div class="toolbar-actions">
+              <span class="legend-inline">
+                <i class="legend-dot company"></i>公司
+                <i class="legend-dot product"></i>产品
+                <i class="legend-dot time"></i>时间
+                <i class="legend-dot number"></i>数字
+                <i class="legend-dot quote"></i>引用
+              </span>
+              <button class="ghost-button small" type="button" id="copy-link" title="复制当前稿件链接">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 007.5.5l2-2a5 5 0 00-7-7l-1.1 1.1"/><path d="M14 11a5 5 0 00-7.5-.5l-2 2a5 5 0 007 7l1.1-1.1"/></svg>
+                链接
+              </button>
+            </div>
+          </div>
+          <article class="release-document" id="release-document">
+            <div class="document-empty">
+              <span class="empty-orb"><i></i></span>
+              <h3>还没有打开的稿件</h3>
+              <p>从左侧选择一篇，或提交一篇新的新闻稿开始核对。</p>
+              <button class="primary-button" type="button" data-open-new>提交第一篇新闻稿</button>
+            </div>
+          </article>
+          <footer class="document-footer" id="document-footer">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg> 原文位置按段落与字符序号标记</span>
+            <span class="model-tag"><i></i> local-mock-v1</span>
+          </footer>
+        </section>
+
+        <section class="facts-panel" aria-label="待核对事实">
+          <div class="facts-header">
+            <div class="facts-title-row">
+              <div>
+                <span class="section-kicker">FACT LEDGER</span>
+                <h2>待核对事实 <span id="fact-count">0</span></h2>
+              </div>
+              <div class="progress-ring" id="progress-ring" style="--progress:0">
+                <span>0<small>%</small></span>
+              </div>
+            </div>
+            <p class="facts-subtitle" id="facts-subtitle">选择稿件后，这里会列出全部待核对事实。</p>
+            <div class="stat-strip" id="stat-strip">
+              <button class="stat-card active" type="button" data-filter="all" data-stat="total">
+                <span>全部</span><strong>0</strong>
+              </button>
+              <button class="stat-card alert" type="button" data-filter="conflict" data-stat="conflict">
+                <span>冲突</span><strong>0</strong>
+              </button>
+              <button class="stat-card warning" type="button" data-filter="invalidated" data-stat="invalidated">
+                <span>已失效</span><strong>0</strong>
+              </button>
+            </div>
+            <div class="filter-row" id="filter-row">
+              <button class="filter-chip active" type="button" data-filter="all">全部</button>
+              <button class="filter-chip" type="button" data-filter="unverified">未核验</button>
+              <button class="filter-chip" type="button" data-filter="confirmed">已核验</button>
+              <button class="filter-chip" type="button" data-filter="conflict">有冲突</button>
+              <button class="filter-chip" type="button" data-filter="invalidated">已失效</button>
+              <button class="filter-chip" type="button" data-filter="high">高风险</button>
+            </div>
+          </div>
+          <div class="fact-list" id="fact-list">
+            <div class="facts-empty">
+              <span>∅</span>
+              <p>暂无事实</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="modal modal-wide" id="new-release-dialog">
+    <form method="dialog" id="new-release-form">
+      <div class="modal-head">
+        <div>
+          <span class="section-kicker">NEW RELEASE</span>
+          <h2>提交新闻稿</h2>
+        </div>
+        <button class="icon-button modal-close" type="button" data-close-dialog aria-label="关闭">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <p class="modal-lead">本地 Mock 模型会按公司、产品、时间、数字与引用抽取事实，并保留原文位置。</p>
+      <label class="field">
+        <span>稿件标题 <small>可选</small></span>
+        <input name="title" type="text" maxlength="120" placeholder="例如：星澜科技发布 X1 智能眼镜">
+      </label>
+      <label class="field">
+        <span>新闻稿正文 <b>必填</b></span>
+        <textarea name="body" id="release-body-input" rows="12" required placeholder="粘贴新闻稿正文…"></textarea>
+      </label>
+      <div class="form-foot">
+        <button class="text-button" type="button" id="fill-sample">填入示例新闻稿</button>
+        <div class="form-actions">
+          <button class="ghost-button" type="button" data-close-dialog>取消</button>
+          <button class="primary-button" type="submit" id="submit-release">
+            <span>开始核对</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="source-dialog">
+    <form method="dialog" id="source-form">
+      <div class="modal-head">
+        <div>
+          <span class="section-kicker" id="source-dialog-kicker">EVIDENCE</span>
+          <h2 id="source-dialog-title">补充来源</h2>
+        </div>
+        <button class="icon-button modal-close" type="button" data-close-dialog aria-label="关闭">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="fact-reference" id="source-fact-reference"></div>
+      <input type="hidden" name="sourceId">
+      <div class="form-grid two">
+        <label class="field">
+          <span>来源名称 <b>必填</b></span>
+          <input name="name" type="text" maxlength="80" required placeholder="例如：公司新闻室">
+        </label>
+        <label class="field">
+          <span>来源类型</span>
+          <select name="kind">
+            <option value="official">官方 / 一手来源</option>
+            <option value="media">媒体报道</option>
+            <option value="internal">内部资料</option>
+            <option value="other">其他</option>
+          </select>
+        </label>
+      </div>
+      <label class="field">
+        <span>来源链接 <small>可选</small></span>
+        <input name="url" type="url" maxlength="500" placeholder="https://">
+      </label>
+      <label class="field">
+        <span>来源主张 <b>必填</b></span>
+        <input name="claim" type="text" maxlength="240" required placeholder="来源中对应的事实值">
+        <small class="field-hint">不同来源主张不一致时会自动合并证据并标记冲突。</small>
+      </label>
+      <label class="field">
+        <span>佐证引用 <small>可选</small></span>
+        <textarea name="quote" rows="3" maxlength="1000" placeholder="粘贴来源原文。引用后续变化会触发重新分级。"></textarea>
+      </label>
+      <div class="form-foot">
+        <button class="text-button danger-text hidden" type="button" id="delete-source">移除来源</button>
+        <div class="form-actions">
+          <button class="ghost-button" type="button" data-close-dialog>取消</button>
+          <button class="primary-button" type="submit" id="save-source">保存来源</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal modal-small" id="confirm-dialog">
+    <form method="dialog" id="confirm-form">
+      <div class="modal-head">
+        <div>
+          <span class="section-kicker">SIGN OFF</span>
+          <h2>确认事实</h2>
+        </div>
+        <button class="icon-button modal-close" type="button" data-close-dialog aria-label="关闭">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="fact-reference" id="confirm-fact-reference"></div>
+      <label class="field">
+        <span>确认人</span>
+        <input name="editor" type="text" maxlength="40" value="林知夏" required>
+      </label>
+      <label class="field">
+        <span>备注 <small>可选</small></span>
+        <textarea name="note" rows="3" maxlength="300" placeholder="记录核对过程或判断依据…"></textarea>
+      </label>
+      <p class="signoff-note"><i></i> 确认人与确认时间会写入事实历史；来源变化后该确认将标记为已失效。</p>
+      <div class="form-foot">
+        <span></span>
+        <div class="form-actions">
+          <button class="ghost-button" type="button" data-close-dialog>取消</button>
+          <button class="primary-button" type="submit">确认无误</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <div class="loading-veil hidden" id="loading-veil">
+    <span class="loading-mark"><i></i></span>
+    <p id="loading-text">正在分析新闻稿…</p>
+  </div>
+</body>
+</html>

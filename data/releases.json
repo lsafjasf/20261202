@@ -1,0 +1,696 @@
+[
+  {
+    "id": "rel_5f1a6018e39a",
+    "title": "星澜科技发布 X1 智能眼镜，首年目标 40 万台",
+    "body": "星澜科技今日宣布，公司于2026年12月2日在上海发布星澜 X1 智能眼镜，并同步开放企业版预约。\n\n星澜 X1 智能眼镜整机重量38克，官方标称单次充电续航12小时。星澜科技称，首批产品将于2027年1月15日发货，起售价为2499元。\n\n星澜科技创始人周明表示：“我们希望让轻量AI眼镜真正进入日常工作，而不是停留在演示视频里。”公司预计，新品首年出货量将达到40万台，较上一代增长35%。\n\n市场研究机构远望咨询在报告中指出，2026年国内AI眼镜市场增速约为18%。星澜科技没有披露具体融资规模。",
+    "editor": "林知夏",
+    "createdAt": "2026-12-01T16:09:52Z",
+    "updatedAt": "2026-12-01T16:10:08Z",
+    "facts": [
+      {
+        "id": "fact_6f794a6a7310",
+        "category": "company",
+        "value": "星澜科技",
+        "span": {
+          "start": 0,
+          "end": 4,
+          "paragraph": 1,
+          "line": 1,
+          "column": 1
+        },
+        "context": "…星澜科技今日宣布，公司于2026年12月2日在上海发布星澜 X1…",
+        "confidence": 0.86,
+        "model": "local-mock-v1",
+        "status": "confirmed",
+        "level": "low",
+        "riskNote": "编辑已确认，当前证据一致",
+        "conflict": false,
+        "conflictCount": 1,
+        "sources": [
+          {
+            "id": "src_496b196f69fd",
+            "name": "星澜科技官网",
+            "url": "",
+            "kind": "official",
+            "claim": "星澜科技",
+            "quote": "关于星澜科技｜让智能硬件进入真实场景",
+            "version": 1,
+            "addedAt": "2026-12-01T16:10:02Z",
+            "updatedAt": "2026-12-01T16:10:02Z"
+          }
+        ],
+        "evidence": [
+          {
+            "key": "星澜科技",
+            "value": "星澜科技",
+            "sourceIds": [
+              "src_496b196f69fd"
+            ],
+            "sourceCount": 1,
+            "officialCount": 1,
+            "lastUpdated": "2026-12-01T16:10:02Z"
+          }
+        ],
+        "confirmation": {
+          "by": "林知夏",
+          "at": "2026-12-01T16:10:02Z",
+          "note": "与官网主体名称一致"
+        },
+        "history": [
+          {
+            "id": "evt_dd272c6f23d7",
+            "type": "extracted",
+            "message": "本地 Mock 模型标记为待核对公司",
+            "actor": "本地 Mock 模型",
+            "at": "2026-12-01T16:09:52Z"
+          },
+          {
+            "id": "evt_86329d281012",
+            "type": "release_note",
+            "message": "本稿共抽取 13 条待核对事实，原文位置已保留",
+            "actor": "系统",
+            "at": "2026-12-01T16:09:52Z"
+          },
+          {
+            "id": "evt_66562a0ac50e",
+            "type": "source_added",
+            "message": "林知夏 补充来源「星澜科技官网」，主张「星澜科技」",
+            "actor": "林知夏",
+            "at": "2026-12-01T16:10:02Z"
+          },
+          {
+            "id": "evt_fc1d0657a924",
+            "type": "confirmed",
+            "message": "林知夏 确认事实无误",
+            "actor": "林知夏",
+            "at": "2026-12-01T16:10:02Z"
+          }
+        ],
+        "updatedAt": "2026-12-01T16:10:02Z"
+      },
+      {
+        "id": "fact_610fa9e8cffd",
+        "category": "time",
+        "value": "今日",
+        "span": {
+          "start": 4,
+          "end": 6,
+          "paragraph": 1,
+          "line": 1,
+          "column": 5
+        },
+        "context": "…星澜科技今日宣布，公司于2026年12月2日在上海发布星澜 X1 智…",
+        "confidence": 0.94,
+        "model": "local-mock-v1",
+        "status": "unverified",
+        "level": "medium",
+        "riskNote": "尚未核验",
+        "conflict": false,
+        "conflictCount": 0,
+        "sources": [],
+        "evidence": [],
+        "history": [
+          {
+            "id": "evt_ea6037dbfa8e",
+            "type": "extracted",
+            "message": "本地 Mock 模型标记为待核对时间",
+            "actor": "本地 Mock 模型",
+            "at": "2026-12-01T16:09:52Z"
+          }
+        ],
+        "updatedAt": "2026-12-01T16:09:52Z"
+      },
+      {
+        "id": "fact_c39c9e05c1f9",
+        "category": "time",
+        "value": "2026年12月2日",
+        "span": {
+          "start": 12,
+          "end": 22,
+          "paragraph": 1,
+          "line": 1,
+          "column": 13
+        },
+        "context": "…星澜科技今日宣布，公司于2026年12月2日在上海发布星澜 X1 智能眼镜，并同步开放企业版预约…",
+        "confidence": 0.94,
+        "model": "local-mock-v1",
+        "status": "confirmed",
+        "level": "low",
+        "riskNote": "编辑已确认，当前证据一致",
+        "conflict": false,
+        "conflictCount": 1,
+        "sources": [
+          {
+            "id": "src_374f3b411bc0",
+            "name": "发布会邀请函",
+            "url": "",
+            "kind": "official",
+            "claim": "2026年12月2日",
+            "quote": "发布会时间：2026年12月2日 14:00",
+            "version": 1,
+            "addedAt": "2026-12-01T16:10:02Z",
+            "updatedAt": "2026-12-01T16:10:02Z"
+          }
+        ],
+        "evidence": [
+          {
+            "key": "2026年12月2日",
+            "value": "2026年12月2日",
+            "sourceIds": [
+              "src_374f3b411bc0"
+            ],
+            "sourceCount": 1,
+            "officialCount": 1,
+            "lastUpdated": "2026-12-01T16:10:02Z"
+          }
+        ],
+        "confirmation": {
+          "by": "林知夏",
+          "at": "2026-12-01T16:10:02Z",
+          "note": "已与邀请函核对"
+        },
+        "history": [
+          {
+            "id": "evt_851ddfea7615",
+            "type": "extracted",
+            "message": "本地 Mock 模型标记为待核对时间",
+            "actor": "本地 Mock 模型",
+            "at": "2026-12-01T16:09:52Z"
+          },
+          {
+            "id": "evt_41a909e91b37",
+            "type": "source_added",
+            "message": "林知夏 补充来源「发布会邀请函」，主张「2026年12月2日」",
+            "actor": "林知夏",
+            "at": "2026-12-01T16:10:02Z"
+          },
+          {
+            "id": "evt_842f53bac03a",
+            "type": "confirmed",
+            "message": "林知夏 确认事实无误",
+            "actor": "林知夏",
+            "at": "2026-12-01T16:10:02Z"
+          }
+        ],
+        "updatedAt": "2026-12-01T16:10:02Z"
+      },
+      {
+        "id": "fact_f88fa241302c",
+        "category": "product",
+        "value": "星澜 X1 智能眼镜",
+        "span": {
+          "start": 27,
+          "end": 37,
+          "paragraph": 1,
+          "line": 1,
+          "column": 28
+        },
+        "context": "…星澜科技今日宣布，公司于2026年12月2日在上海发布星澜 X1 智能眼镜，并同步开放企业版预约。\n\n星澜 X1 智能眼镜整机重量…",
+        "confidence": 0.82,
+        "model": "local-mock-v1",
+        "status": "unverified",
+        "level": "medium",
+        "riskNote": "尚未核验",
+        "conflict": false,
+        "conflictCount": 0,
+        "sources": [],
+        "evidence": [],
+        "history": [
+          {
+            "id": "evt_d7109a7d2396",
+            "type": "extracted",
+            "message": "本地 Mock 模型标记为待核对产品",
+            "actor": "本地 Mock 模型",
+            "at": "2026-12-01T16:09:52Z"
+          }
+        ],
+        "updatedAt": "2026-12-01T16:09:52Z"
+      },
+      {
+        "id": "fact_c941ea8de1bf",
+        "category": "number",
+        "value": "38克",
+        "span": {
+          "start": 65,
+          "end": 68,
+          "paragraph": 2,
+          "line": 3,
+          "column": 15
+        },
+        "context": "…并同步开放企业版预约。\n\n星澜 X1 智能眼镜整机重量38克，官方标称单次充电续航12小时。星澜科技称，首批产品将于…",
+        "confidence": 0.9,
+        "model": "local-mock-v1",
+        "status": "unverified",
+        "level": "high",
+        "riskNote": "尚未核验，且属于高风险事实类型",
+        "conflict": false,
+        "conflictCount": 0,
+        "sources": [],
+        "evidence": [],
+        "history": [
+          {
+            "id": "evt_b7a63f239c25",
+            "type": "extracted",
+            "message": "本地 Mock 模型标记为待核对数字",
+            "actor": "本地 Mock 模型",
+            "at": "2026-12-01T16:09:52Z"
+          }
+        ],
+        "updatedAt": "2026-12-01T16:09:52Z"
+      },
+      {
+        "id": "fact_89ac8c361fa4",
+        "category": "number",
+        "value": "12小时",
+        "span": {
+          "start": 79,
+          "end": 83,
+          "paragraph": 2,
+          "line": 3,
+          "column": 29
+        },
+        "context": "…星澜 X1 智能眼镜整机重量38克，官方标称单次充电续航12小时。星澜科技称，首批产品将于2027年1月15日发货，起售…",
+        "confidence": 0.9,
+        "model": "local-mock-v1",
+        "status": "unverified",
+        "level": "high",
+        "riskNote": "尚未核验，且属于高风险事实类型",
+        "conflict": false,
+        "conflictCount": 0,
+        "sources": [],
+        "evidence": [],
+        "history": [
+          {
+            "id": "evt_74f4681793e4",
+            "type": "extracted",
+            "message": "本地 Mock 模型标记为待核对数字",
+            "actor": "本地 Mock 模型",
+            "at": "2026-12-01T16:09:52Z"
+          }
+        ],
+        "updatedAt": "2026-12-01T16:09:52Z"
+      },
+      {
+        "id": "fact_abd88e4707db",
+        "category": "time",
+        "value": "2027年1月15日",
+        "span": {
+          "start": 96,
+          "end": 106,
+          "paragraph": 2,
+          "line": 3,
+          "column": 46
+        },
+        "context": "…官方标称单次充电续航12小时。星澜科技称，首批产品将于2027年1月15日发货，起售价为2499元。\n\n星澜科技创始人周明表示：“…",
+        "confidence": 0.94,
+        "model": "local-mock-v1",
+        "status": "unverified",
+        "level": "medium",
+        "riskNote": "尚未核验",
+        "conflict": false,
+        "conflictCount": 0,
+        "sources": [],
+        "evidence": [],
+        "history": [
+          {
+            "id": "evt_2b3a4df6c73f",
+            "type": "extracted",
+            "message": "本地 Mock 模型标记为待核对时间",
+            "actor": "本地 Mock 模型",
+            "at": "2026-12-01T16:09:52Z"
+          }
+        ],
+        "updatedAt": "2026-12-01T16:09:52Z"
+      },
+      {
+        "id": "fact_9ad56b8b870f",
+        "category": "number",
+        "value": "2499元",
+        "span": {
+          "start": 113,
+          "end": 118,
+          "paragraph": 2,
+          "line": 3,
+          "column": 63
+        },
+        "context": "…澜科技称，首批产品将于2027年1月15日发货，起售价为2499元。\n\n星澜科技创始人周明表示：“我们希望让轻量AI眼镜真…",
+        "confidence": 0.9,
+        "model": "local-mock-v1",
+        "status": "unverified",
+        "level": "high",
+        "riskNote": "2 组证据相互冲突，需优先处理",
+        "conflict": true,
+        "conflictCount": 2,
+        "sources": [
+          {
+            "id": "src_d2053c70bd0d",
+            "name": "星澜科技新闻室",
+            "url": "",
+            "kind": "official",
+            "claim": "2499元",
+            "quote": "星澜 X1 智能眼镜建议零售价为 2499 元。",
+            "version": 1,
+            "addedAt": "2026-12-01T16:10:02Z",
+            "updatedAt": "2026-12-01T16:10:02Z"
+          },
+          {
+            "id": "src_781650c63c67",
+            "name": "渠道观察",
+            "url": "",
+            "kind": "media",
+            "claim": "2299元",
+            "quote": "多家渠道页面显示首发到手价为 2299 元。",
+            "version": 1,
+            "addedAt": "2026-12-01T16:10:02Z",
+            "updatedAt": "2026-12-01T16:10:02Z"
+          }
+        ],
+        "evidence": [
+          {
+            "key": "2499元",
+            "value": "2499元",
+            "sourceIds": [
+              "src_d2053c70bd0d"
+            ],
+            "sourceCount": 1,
+            "officialCount": 1,
+            "lastUpdated": "2026-12-01T16:10:02Z"
+          },
+          {
+            "key": "2299元",
+            "value": "2299元",
+            "sourceIds": [
+              "src_781650c63c67"
+            ],
+            "sourceCount": 1,
+            "officialCount": 0,
+            "lastUpdated": "2026-12-01T16:10:02Z"
+          }
+        ],
+        "history": [
+          {
+            "id": "evt_1efb01e3d18c",
+            "type": "extracted",
+            "message": "本地 Mock 模型标记为待核对数字",
+            "actor": "本地 Mock 模型",
+            "at": "2026-12-01T16:09:52Z"
+          },
+          {
+            "id": "evt_01ea8d033e85",
+            "type": "source_added",
+            "message": "林知夏 补充来源「星澜科技新闻室」，主张「2499元」",
+            "actor": "林知夏",
+            "at": "2026-12-01T16:10:02Z"
+          },
+          {
+            "id": "evt_708aea4d4c9e",
+            "type": "source_added",
+            "message": "林知夏 补充来源「渠道观察」，主张「2299元」",
+            "actor": "林知夏",
+            "at": "2026-12-01T16:10:02Z"
+          },
+          {
+            "id": "evt_f9d43288baed",
+            "type": "conflict",
+            "message": "重新计算后仍有 2 组冲突证据，风险等级为高",
+            "actor": "林知夏",
+            "at": "2026-12-01T16:10:02Z"
+          }
+        ],
+        "updatedAt": "2026-12-01T16:10:02Z"
+      },
+      {
+        "id": "fact_4dbfd64461d9",
+        "category": "quote",
+        "value": "我们希望让轻量AI眼镜真正进入日常工作，而不是停留在演示视频里。",
+        "span": {
+          "start": 134,
+          "end": 166,
+          "paragraph": 3,
+          "line": 5,
+          "column": 14
+        },
+        "context": "…发货，起售价为2499元。\n\n星澜科技创始人周明表示：“我们希望让轻量AI眼镜真正进入日常工作，而不是停留在演示视频里。”公司预计，新品首年出货量将达到40万台，较上一代增长3…",
+        "confidence": 0.92,
+        "model": "local-mock-v1",
+        "status": "invalidated",
+        "level": "high",
+        "riskNote": "2 组证据相互冲突，需优先处理",
+        "conflict": true,
+        "conflictCount": 2,
+        "sources": [
+          {
+            "id": "src_78fa8501a804",
+            "name": "发布会速记",
+            "url": "",
+            "kind": "official",
+            "claim": "我们希望让轻量AI眼镜真正进入日常工作，而不是停留在演示视频里。",
+            "quote": "周明：我们希望让轻量AI眼镜真正进入日常工作。",
+            "version": 1,
+            "addedAt": "2026-12-01T16:10:02Z",
+            "updatedAt": "2026-12-01T16:10:02Z"
+          },
+          {
+            "id": "src_d2611f7e5356",
+            "name": "科技前线",
+            "url": "",
+            "kind": "media",
+            "claim": "该目标为未来三年的长期方向",
+            "quote": "更新稿：周明称该目标为“未来三年”的长期方向。",
+            "version": 3,
+            "addedAt": "2026-12-01T16:10:02Z",
+            "updatedAt": "2026-12-01T16:10:08Z",
+            "revisions": [
+              {
+                "claim": "我们希望让轻量AI眼镜真正进入日常工作，而不是停留在演示视频里。",
+                "quote": "周明在群访中作出上述表述。",
+                "updatedAt": "2026-12-01T16:10:02Z"
+              },
+              {
+                "claim": "我们希望让轻量AI眼镜真正进入日常工作，而不是停留在演示视频里。",
+                "quote": "更新稿：周明称该目标为“未来三年”的长期方向。",
+                "updatedAt": "2026-12-01T16:10:02Z"
+              }
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "key": "我们希望让轻量ai眼镜真正进入日常工作而不是停留在演示视频里",
+            "value": "我们希望让轻量AI眼镜真正进入日常工作，而不是停留在演示视频里。",
+            "sourceIds": [
+              "src_78fa8501a804"
+            ],
+            "sourceCount": 1,
+            "officialCount": 1,
+            "lastUpdated": "2026-12-01T16:10:02Z"
+          },
+          {
+            "key": "该目标为未来三年的长期方向",
+            "value": "该目标为未来三年的长期方向",
+            "sourceIds": [
+              "src_d2611f7e5356"
+            ],
+            "sourceCount": 1,
+            "officialCount": 0,
+            "lastUpdated": "2026-12-01T16:10:08Z"
+          }
+        ],
+        "confirmation": {
+          "by": "周主编",
+          "at": "2026-12-01T16:10:02Z",
+          "note": "逐字比对发布会录音"
+        },
+        "invalidatedAt": "2026-12-01T16:10:02Z",
+        "invalidatedReason": "来源引用被更新",
+        "history": [
+          {
+            "id": "evt_61d82bdb8230",
+            "type": "extracted",
+            "message": "本地 Mock 模型标记为待核对引用",
+            "actor": "本地 Mock 模型",
+            "at": "2026-12-01T16:09:52Z"
+          },
+          {
+            "id": "evt_0a392eda45f9",
+            "type": "source_added",
+            "message": "林知夏 补充来源「发布会速记」，主张「我们希望让轻量AI眼镜真正进入日常工作，而不是停留在演示视频里。」",
+            "actor": "林知夏",
+            "at": "2026-12-01T16:10:02Z"
+          },
+          {
+            "id": "evt_ca57046aba60",
+            "type": "source_added",
+            "message": "林知夏 补充来源「科技前线」，主张「我们希望让轻量AI眼镜真正进入日常工作，而不是停留在演示视频里。」",
+            "actor": "林知夏",
+            "at": "2026-12-01T16:10:02Z"
+          },
+          {
+            "id": "evt_29828d808772",
+            "type": "confirmed",
+            "message": "周主编 确认事实无误",
+            "actor": "周主编",
+            "at": "2026-12-01T16:10:02Z"
+          },
+          {
+            "id": "evt_0cda15e24953",
+            "type": "source_updated",
+            "message": "林知夏 更新来源「科技前线」至 v2，主张「我们希望让轻量AI眼镜真正进入日常工作，而不是停留在演示视频里。」",
+            "actor": "林知夏",
+            "at": "2026-12-01T16:10:02Z"
+          },
+          {
+            "id": "evt_c8169d0ce9a6",
+            "type": "invalidated",
+            "message": "证据发生变化，周主编 于 2026-12-02 00:10 的确认已失效",
+            "actor": "林知夏",
+            "at": "2026-12-01T16:10:02Z"
+          },
+          {
+            "id": "evt_6f42627626b7",
+            "type": "source_updated",
+            "message": "林知夏 更新来源「科技前线」至 v3，主张「该目标为未来三年的长期方向」",
+            "actor": "林知夏",
+            "at": "2026-12-01T16:10:08Z"
+          },
+          {
+            "id": "evt_2ec4781c1cd9",
+            "type": "conflict",
+            "message": "重新计算后仍有 2 组冲突证据，风险等级为高",
+            "actor": "林知夏",
+            "at": "2026-12-01T16:10:08Z"
+          }
+        ],
+        "updatedAt": "2026-12-01T16:10:08Z"
+      },
+      {
+        "id": "fact_ad993443b6ba",
+        "category": "number",
+        "value": "40万台",
+        "span": {
+          "start": 182,
+          "end": 186,
+          "paragraph": 3,
+          "line": 5,
+          "column": 62
+        },
+        "context": "…而不是停留在演示视频里。”公司预计，新品首年出货量将达到40万台，较上一代增长35%。\n\n市场研究机构远望咨询在报告中指…",
+        "confidence": 0.9,
+        "model": "local-mock-v1",
+        "status": "unverified",
+        "level": "high",
+        "riskNote": "尚未核验，且属于高风险事实类型",
+        "conflict": false,
+        "conflictCount": 0,
+        "sources": [],
+        "evidence": [],
+        "history": [
+          {
+            "id": "evt_3ef647a738f1",
+            "type": "extracted",
+            "message": "本地 Mock 模型标记为待核对数字",
+            "actor": "本地 Mock 模型",
+            "at": "2026-12-01T16:09:52Z"
+          }
+        ],
+        "updatedAt": "2026-12-01T16:09:52Z"
+      },
+      {
+        "id": "fact_8f6961b656a4",
+        "category": "number",
+        "value": "35%",
+        "span": {
+          "start": 193,
+          "end": 196,
+          "paragraph": 3,
+          "line": 5,
+          "column": 73
+        },
+        "context": "…”公司预计，新品首年出货量将达到40万台，较上一代增长35%。\n\n市场研究机构远望咨询在报告中指出，2026年国内A…",
+        "confidence": 0.9,
+        "model": "local-mock-v1",
+        "status": "unverified",
+        "level": "high",
+        "riskNote": "尚未核验，且属于高风险事实类型",
+        "conflict": false,
+        "conflictCount": 0,
+        "sources": [],
+        "evidence": [],
+        "history": [
+          {
+            "id": "evt_de335ed49253",
+            "type": "extracted",
+            "message": "本地 Mock 模型标记为待核对数字",
+            "actor": "本地 Mock 模型",
+            "at": "2026-12-01T16:09:52Z"
+          }
+        ],
+        "updatedAt": "2026-12-01T16:09:52Z"
+      },
+      {
+        "id": "fact_5e3bb5e04387",
+        "category": "time",
+        "value": "2026年",
+        "span": {
+          "start": 216,
+          "end": 221,
+          "paragraph": 4,
+          "line": 7,
+          "column": 18
+        },
+        "context": "…上一代增长35%。\n\n市场研究机构远望咨询在报告中指出，2026年国内AI眼镜市场增速约为18%。星澜科技没有披露具体融资…",
+        "confidence": 0.94,
+        "model": "local-mock-v1",
+        "status": "unverified",
+        "level": "medium",
+        "riskNote": "尚未核验",
+        "conflict": false,
+        "conflictCount": 0,
+        "sources": [],
+        "evidence": [],
+        "history": [
+          {
+            "id": "evt_d31ab18dcc96",
+            "type": "extracted",
+            "message": "本地 Mock 模型标记为待核对时间",
+            "actor": "本地 Mock 模型",
+            "at": "2026-12-01T16:09:52Z"
+          }
+        ],
+        "updatedAt": "2026-12-01T16:09:52Z"
+      },
+      {
+        "id": "fact_259f123ded8d",
+        "category": "number",
+        "value": "18%",
+        "span": {
+          "start": 233,
+          "end": 236,
+          "paragraph": 4,
+          "line": 7,
+          "column": 35
+        },
+        "context": "…远望咨询在报告中指出，2026年国内AI眼镜市场增速约为18%。星澜科技没有披露具体融资规模…",
+        "confidence": 0.9,
+        "model": "local-mock-v1",
+        "status": "unverified",
+        "level": "high",
+        "riskNote": "尚未核验，且属于高风险事实类型",
+        "conflict": false,
+        "conflictCount": 0,
+        "sources": [],
+        "evidence": [],
+        "history": [
+          {
+            "id": "evt_88d2688dc790",
+            "type": "extracted",
+            "message": "本地 Mock 模型标记为待核对数字",
+            "actor": "本地 Mock 模型",
+            "at": "2026-12-01T16:09:52Z"
+          }
+        ],
+        "updatedAt": "2026-12-01T16:09:52Z"
+      }
+    ]
+  }
+]
