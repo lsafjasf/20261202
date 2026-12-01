@@ -1,0 +1,876 @@
+{
+  "sessions": [
+    {
+      "id": "FS-0001",
+      "weekId": "2026-W47",
+      "date": "2026-11-16",
+      "taskId": "t_focus_review",
+      "taskName": "个人专注复盘页",
+      "taskVersion": "v1",
+      "plannedMin": 90,
+      "actualMin": 65,
+      "interruptions": [
+        {
+          "rawReason": "手机通知",
+          "reasonKey": "phone_notify",
+          "label": "手机消息通知",
+          "count": 2
+        },
+        {
+          "rawReason": "同事打断",
+          "reasonKey": "colleague_interrupt",
+          "label": "同事/他人打断",
+          "count": 1
+        }
+      ],
+      "analysis": {
+        "ruleVersion": "v1",
+        "plannedMin": 90,
+        "actualMin": 65,
+        "deviationMin": -25,
+        "deviationPct": -27.8,
+        "adherencePct": 72.2,
+        "interruptionCount": 3,
+        "score": 26,
+        "timeNote": "计划专注 90 分钟，实际完成 65 分钟，比计划少 25 分钟，达成率 72%；计划时长与真实专注容量存在明显偏差。",
+        "commonReasons": [
+          {
+            "reasonKey": "phone_notify",
+            "label": "手机消息通知",
+            "count": 2,
+            "sessions": 1,
+            "rawReasons": [
+              "手机通知"
+            ]
+          },
+          {
+            "reasonKey": "colleague_interrupt",
+            "label": "同事/他人打断",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "同事打断"
+            ]
+          }
+        ],
+        "suggestions": [
+          "下次把计划时长从 90 分钟下调到约 75 分钟（或拆成两个 45 分钟块），先保证“能完成”再逐步加量。",
+          "针对「手机消息通知」（本次 2 次）：专注开始前把手机调到勿扰并放到视线外（抽屉或另一个房间），只在固定休息时段统一回复消息。",
+          "针对「同事/他人打断」（本次 1 次）：和同事约定“深度工作时段”（如上午 10:00-12:00）不临时沟通，非紧急问题集中到下午统一处理。"
+        ],
+        "draftConclusion": "本次计划专注 90 分钟，实际 65 分钟（偏差 -25 分钟，达成率 72%），共记录 3 次中断，主要干扰为手机消息通知 2 次、同事/他人打断 1 次。下一次调整：下次把计划时长从 90 分钟下调到约 75 分钟（或拆成两个 45 分钟块），先保证“能完成”再逐步加量。"
+      },
+      "ruleVersion": "v1",
+      "createdAt": "2026-11-16T21:10:00+08:00",
+      "updatedAt": "2026-11-16T21:10:00+08:00"
+    },
+    {
+      "id": "FS-0002",
+      "weekId": "2026-W47",
+      "date": "2026-11-17",
+      "taskId": "t_focus_review",
+      "taskName": "个人专注复盘页",
+      "taskVersion": "v1",
+      "plannedMin": 120,
+      "actualMin": 80,
+      "interruptions": [
+        {
+          "rawReason": "微信消息",
+          "reasonKey": "phone_notify",
+          "label": "手机消息通知",
+          "count": 2
+        },
+        {
+          "rawReason": "走神",
+          "reasonKey": "mind_wander",
+          "label": "思绪走神",
+          "count": 1
+        }
+      ],
+      "analysis": {
+        "ruleVersion": "v1",
+        "plannedMin": 120,
+        "actualMin": 80,
+        "deviationMin": -40,
+        "deviationPct": -33.3,
+        "adherencePct": 66.7,
+        "interruptionCount": 3,
+        "score": 0,
+        "timeNote": "计划专注 120 分钟，实际完成 80 分钟，比计划少 40 分钟，达成率 67%；计划时长与真实专注容量存在明显偏差。",
+        "commonReasons": [
+          {
+            "reasonKey": "phone_notify",
+            "label": "手机消息通知",
+            "count": 2,
+            "sessions": 1,
+            "rawReasons": [
+              "微信消息"
+            ]
+          },
+          {
+            "reasonKey": "mind_wander",
+            "label": "思绪走神",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "走神"
+            ]
+          }
+        ],
+        "suggestions": [
+          "下次把计划时长从 120 分钟下调到约 90 分钟（或拆成两个 45 分钟块），先保证“能完成”再逐步加量。",
+          "针对「手机消息通知」（本次 2 次）：专注开始前把手机调到勿扰并放到视线外（抽屉或另一个房间），只在固定休息时段统一回复消息。",
+          "针对「思绪走神」（本次 1 次）：用 25 分钟番茄块起步，走神时在纸上记下杂念、稍后再处理；开始前写下本块唯一目标。"
+        ],
+        "draftConclusion": "本次计划专注 120 分钟，实际 80 分钟（偏差 -40 分钟，达成率 67%），共记录 3 次中断，主要干扰为手机消息通知 2 次、思绪走神 1 次。下一次调整：下次把计划时长从 120 分钟下调到约 90 分钟（或拆成两个 45 分钟块），先保证“能完成”再逐步加量。"
+      },
+      "ruleVersion": "v1",
+      "createdAt": "2026-11-17T22:05:00+08:00",
+      "updatedAt": "2026-11-17T22:05:00+08:00"
+    },
+    {
+      "id": "FS-0003",
+      "weekId": "2026-W47",
+      "date": "2026-11-19",
+      "taskId": "t_go_reading",
+      "taskName": "Go 标准库精读",
+      "taskVersion": "v1",
+      "plannedMin": 60,
+      "actualMin": 45,
+      "interruptions": [
+        {
+          "rawReason": "手机震动",
+          "reasonKey": "phone_notify",
+          "label": "手机消息通知",
+          "count": 1
+        },
+        {
+          "rawReason": "旁边吵",
+          "reasonKey": "noise",
+          "label": "环境噪音",
+          "count": 1
+        }
+      ],
+      "analysis": {
+        "ruleVersion": "v1",
+        "plannedMin": 60,
+        "actualMin": 45,
+        "deviationMin": -15,
+        "deviationPct": -25,
+        "adherencePct": 75,
+        "interruptionCount": 2,
+        "score": 54,
+        "timeNote": "计划专注 60 分钟，实际完成 45 分钟，比计划少 15 分钟，达成率 75%；计划时长与真实专注容量存在明显偏差。",
+        "commonReasons": [
+          {
+            "reasonKey": "noise",
+            "label": "环境噪音",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "旁边吵"
+            ]
+          },
+          {
+            "reasonKey": "phone_notify",
+            "label": "手机消息通知",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "手机震动"
+            ]
+          }
+        ],
+        "suggestions": [
+          "下次把计划时长从 60 分钟下调到约 45 分钟（或拆成两个 45 分钟块），先保证“能完成”再逐步加量。",
+          "针对「环境噪音」（本次 1 次）：佩戴降噪耳机或播放白噪音/纯音乐，必要时换安静工位；对不可控噪音提前规划更长的恢复时间。",
+          "针对「手机消息通知」（本次 1 次）：专注开始前把手机调到勿扰并放到视线外（抽屉或另一个房间），只在固定休息时段统一回复消息。"
+        ],
+        "draftConclusion": "本次计划专注 60 分钟，实际 45 分钟（偏差 -15 分钟，达成率 75%），共记录 2 次中断，主要干扰为环境噪音 1 次、手机消息通知 1 次。下一次调整：下次把计划时长从 60 分钟下调到约 45 分钟（或拆成两个 45 分钟块），先保证“能完成”再逐步加量。"
+      },
+      "ruleVersion": "v1",
+      "createdAt": "2026-11-19T20:40:00+08:00",
+      "updatedAt": "2026-11-19T20:40:00+08:00"
+    },
+    {
+      "id": "FS-0004",
+      "weekId": "2026-W47",
+      "date": "2026-11-21",
+      "taskId": "t_focus_review",
+      "taskName": "个人专注复盘页",
+      "taskVersion": "v1",
+      "plannedMin": 90,
+      "actualMin": 30,
+      "interruptions": [
+        {
+          "rawReason": "临时会议",
+          "reasonKey": "meeting",
+          "label": "临时会议",
+          "count": 1
+        },
+        {
+          "rawReason": "手机通知",
+          "reasonKey": "phone_notify",
+          "label": "手机消息通知",
+          "count": 3
+        },
+        {
+          "rawReason": "同事找我",
+          "reasonKey": "colleague_interrupt",
+          "label": "同事/他人打断",
+          "count": 1
+        }
+      ],
+      "analysis": {
+        "ruleVersion": "v1",
+        "plannedMin": 90,
+        "actualMin": 30,
+        "deviationMin": -60,
+        "deviationPct": -66.7,
+        "adherencePct": 33.3,
+        "interruptionCount": 5,
+        "score": 0,
+        "timeNote": "计划专注 90 分钟，实际完成 30 分钟，比计划少 60 分钟，达成率 33%；计划时长与真实专注容量存在明显偏差。",
+        "commonReasons": [
+          {
+            "reasonKey": "phone_notify",
+            "label": "手机消息通知",
+            "count": 3,
+            "sessions": 1,
+            "rawReasons": [
+              "手机通知"
+            ]
+          },
+          {
+            "reasonKey": "colleague_interrupt",
+            "label": "同事/他人打断",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "同事找我"
+            ]
+          },
+          {
+            "reasonKey": "meeting",
+            "label": "临时会议",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "临时会议"
+            ]
+          }
+        ],
+        "suggestions": [
+          "下次把计划时长从 90 分钟下调到约 30 分钟（或拆成两个 45 分钟块），先保证“能完成”再逐步加量。",
+          "针对「手机消息通知」（本次 3 次）：专注开始前把手机调到勿扰并放到视线外（抽屉或另一个房间），只在固定休息时段统一回复消息。",
+          "针对「同事/他人打断」（本次 1 次）：和同事约定“深度工作时段”（如上午 10:00-12:00）不临时沟通，非紧急问题集中到下午统一处理。",
+          "针对「临时会议」（本次 1 次）：把会议尽量集中到下午并在日历上预留专注块；被临时拉会时先确认是否必须本人参加。"
+        ],
+        "draftConclusion": "本次计划专注 90 分钟，实际 30 分钟（偏差 -60 分钟，达成率 33%），共记录 5 次中断，主要干扰为手机消息通知 3 次、同事/他人打断 1 次、临时会议 1 次。下一次调整：下次把计划时长从 90 分钟下调到约 30 分钟（或拆成两个 45 分钟块），先保证“能完成”再逐步加量。"
+      },
+      "ruleVersion": "v1",
+      "createdAt": "2026-11-21T18:20:00+08:00",
+      "updatedAt": "2026-11-21T18:20:00+08:00"
+    },
+    {
+      "id": "FS-0005",
+      "weekId": "2026-W48",
+      "date": "2026-11-23",
+      "taskId": "t_focus_review",
+      "taskName": "个人专注复盘页",
+      "taskVersion": "v2",
+      "plannedMin": 90,
+      "actualMin": 85,
+      "interruptions": [
+        {
+          "rawReason": "手机通知",
+          "reasonKey": "phone_notify",
+          "label": "手机消息通知",
+          "count": 1
+        }
+      ],
+      "analysis": {
+        "ruleVersion": "v2",
+        "plannedMin": 90,
+        "actualMin": 85,
+        "deviationMin": -5,
+        "deviationPct": -5.6,
+        "adherencePct": 94.4,
+        "interruptionCount": 1,
+        "score": 95,
+        "timeNote": "计划专注 90 分钟，实际完成 85 分钟，少 5 分钟（在 5 分钟容忍区间内），达成率 94%，整体贴近计划。",
+        "commonReasons": [
+          {
+            "reasonKey": "phone_notify",
+            "label": "手机消息通知",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "手机通知"
+            ]
+          }
+        ],
+        "suggestions": [
+          "针对「手机消息通知」（本次 1 次）：专注开始前把手机调到勿扰并放到视线外（抽屉或另一个房间），只在固定休息时段统一回复消息。"
+        ],
+        "draftConclusion": "本次计划专注 90 分钟，实际 85 分钟（偏差 -5 分钟，达成率 94%），共记录 1 次中断，主要干扰为手机消息通知 1 次。下一次调整：「手机消息通知」（本次 1 次）：专注开始前把手机调到勿扰并放到视线外（抽屉或另一个房间），只在固定休息时段统一回复消息。"
+      },
+      "ruleVersion": "v2",
+      "createdAt": "2026-11-23T21:00:00+08:00",
+      "updatedAt": "2026-11-23T21:00:00+08:00"
+    },
+    {
+      "id": "FS-0006",
+      "weekId": "2026-W48",
+      "date": "2026-11-24",
+      "taskId": "t_focus_review",
+      "taskName": "个人专注复盘页",
+      "taskVersion": "v2",
+      "plannedMin": 120,
+      "actualMin": 110,
+      "interruptions": [
+        {
+          "rawReason": "微信消息",
+          "reasonKey": "phone_notify",
+          "label": "手机消息通知",
+          "count": 1
+        },
+        {
+          "rawReason": "走神",
+          "reasonKey": "mind_wander",
+          "label": "思绪走神",
+          "count": 1
+        }
+      ],
+      "analysis": {
+        "ruleVersion": "v2",
+        "plannedMin": 120,
+        "actualMin": 110,
+        "deviationMin": -10,
+        "deviationPct": -8.3,
+        "adherencePct": 91.7,
+        "interruptionCount": 2,
+        "score": 85,
+        "timeNote": "计划专注 120 分钟，实际完成 110 分钟，比计划少 10 分钟，达成率 92%；计划时长与真实专注容量存在明显偏差。",
+        "commonReasons": [
+          {
+            "reasonKey": "mind_wander",
+            "label": "思绪走神",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "走神"
+            ]
+          },
+          {
+            "reasonKey": "phone_notify",
+            "label": "手机消息通知",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "微信消息"
+            ]
+          }
+        ],
+        "suggestions": [
+          "下次把计划时长从 120 分钟下调到约 120 分钟（或拆成两个 45 分钟块），先保证“能完成”再逐步加量。",
+          "针对「思绪走神」（本次 1 次）：用 25 分钟番茄块起步，走神时在纸上记下杂念、稍后再处理；开始前写下本块唯一目标。",
+          "针对「手机消息通知」（本次 1 次）：专注开始前把手机调到勿扰并放到视线外（抽屉或另一个房间），只在固定休息时段统一回复消息。"
+        ],
+        "draftConclusion": "本次计划专注 120 分钟，实际 110 分钟（偏差 -10 分钟，达成率 92%），共记录 2 次中断，主要干扰为思绪走神 1 次、手机消息通知 1 次。下一次调整：下次把计划时长从 120 分钟下调到约 120 分钟（或拆成两个 45 分钟块），先保证“能完成”再逐步加量。"
+      },
+      "ruleVersion": "v2",
+      "createdAt": "2026-11-24T22:15:00+08:00",
+      "updatedAt": "2026-11-24T22:15:00+08:00"
+    },
+    {
+      "id": "FS-0007",
+      "weekId": "2026-W48",
+      "date": "2026-11-25",
+      "taskId": "t_quarterly_report",
+      "taskName": "季度汇报材料",
+      "taskVersion": "v1",
+      "plannedMin": 60,
+      "actualMin": 50,
+      "interruptions": [
+        {
+          "rawReason": "同事打断",
+          "reasonKey": "colleague_interrupt",
+          "label": "同事/他人打断",
+          "count": 1
+        },
+        {
+          "rawReason": "临时会议",
+          "reasonKey": "meeting",
+          "label": "临时会议",
+          "count": 1
+        }
+      ],
+      "analysis": {
+        "ruleVersion": "v2",
+        "plannedMin": 60,
+        "actualMin": 50,
+        "deviationMin": -10,
+        "deviationPct": -16.7,
+        "adherencePct": 83.3,
+        "interruptionCount": 2,
+        "score": 85,
+        "timeNote": "计划专注 60 分钟，实际完成 50 分钟，比计划少 10 分钟，达成率 83%；计划时长与真实专注容量存在明显偏差。",
+        "commonReasons": [
+          {
+            "reasonKey": "colleague_interrupt",
+            "label": "同事/他人打断",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "同事打断"
+            ]
+          },
+          {
+            "reasonKey": "meeting",
+            "label": "临时会议",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "临时会议"
+            ]
+          }
+        ],
+        "suggestions": [
+          "下次把计划时长从 60 分钟下调到约 60 分钟（或拆成两个 45 分钟块），先保证“能完成”再逐步加量。",
+          "针对「同事/他人打断」（本次 1 次）：和同事约定“深度工作时段”（如上午 10:00-12:00）不临时沟通，非紧急问题集中到下午统一处理。",
+          "针对「临时会议」（本次 1 次）：把会议尽量集中到下午并在日历上预留专注块；被临时拉会时先确认是否必须本人参加。"
+        ],
+        "draftConclusion": "本次计划专注 60 分钟，实际 50 分钟（偏差 -10 分钟，达成率 83%），共记录 2 次中断，主要干扰为同事/他人打断 1 次、临时会议 1 次。下一次调整：下次把计划时长从 60 分钟下调到约 60 分钟（或拆成两个 45 分钟块），先保证“能完成”再逐步加量。"
+      },
+      "ruleVersion": "v2",
+      "createdAt": "2026-11-25T19:50:00+08:00",
+      "updatedAt": "2026-11-25T19:50:00+08:00"
+    },
+    {
+      "id": "FS-0008",
+      "weekId": "2026-W48",
+      "date": "2026-11-27",
+      "taskId": "t_go_reading",
+      "taskName": "Go 标准库精读",
+      "taskVersion": "v1",
+      "plannedMin": 60,
+      "actualMin": 60,
+      "interruptions": [
+        {
+          "rawReason": "噪音",
+          "reasonKey": "noise",
+          "label": "环境噪音",
+          "count": 1
+        }
+      ],
+      "analysis": {
+        "ruleVersion": "v2",
+        "plannedMin": 60,
+        "actualMin": 60,
+        "deviationMin": 0,
+        "deviationPct": 0,
+        "adherencePct": 100,
+        "interruptionCount": 1,
+        "score": 95,
+        "timeNote": "计划与实际均为 60 分钟，达成率 100%，时间把控准确。",
+        "commonReasons": [
+          {
+            "reasonKey": "noise",
+            "label": "环境噪音",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "噪音"
+            ]
+          }
+        ],
+        "suggestions": [
+          "针对「环境噪音」（本次 1 次）：佩戴降噪耳机或播放白噪音/纯音乐，必要时换安静工位；对不可控噪音提前规划更长的恢复时间。"
+        ],
+        "draftConclusion": "本次计划专注 60 分钟，实际 60 分钟（偏差 +0 分钟，达成率 100%），共记录 1 次中断，主要干扰为环境噪音 1 次。下一次调整：「环境噪音」（本次 1 次）：佩戴降噪耳机或播放白噪音/纯音乐，必要时换安静工位；对不可控噪音提前规划更长的恢复时间。"
+      },
+      "ruleVersion": "v2",
+      "createdAt": "2026-11-27T21:30:00+08:00",
+      "updatedAt": "2026-11-27T21:30:00+08:00"
+    },
+    {
+      "id": "FS-0009",
+      "weekId": "2026-W49",
+      "date": "2026-11-30",
+      "taskId": "t_focus_review",
+      "taskName": "个人专注复盘页",
+      "taskVersion": "v3",
+      "plannedMin": 90,
+      "actualMin": 95,
+      "interruptions": [
+        {
+          "rawReason": "手机推送",
+          "reasonKey": "phone_notify",
+          "label": "手机消息通知",
+          "count": 1
+        }
+      ],
+      "analysis": {
+        "ruleVersion": "v2",
+        "plannedMin": 90,
+        "actualMin": 95,
+        "deviationMin": 5,
+        "deviationPct": 5.6,
+        "adherencePct": 105.6,
+        "interruptionCount": 1,
+        "score": 95,
+        "timeNote": "计划专注 90 分钟，实际完成 95 分钟，多 5 分钟（在 5 分钟容忍区间内），达成率 106%，节奏稳定。",
+        "commonReasons": [
+          {
+            "reasonKey": "phone_notify",
+            "label": "手机消息通知",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "手机推送"
+            ]
+          }
+        ],
+        "suggestions": [
+          "针对「手机消息通知」（本次 1 次）：专注开始前把手机调到勿扰并放到视线外（抽屉或另一个房间），只在固定休息时段统一回复消息。"
+        ],
+        "draftConclusion": "本次计划专注 90 分钟，实际 95 分钟（偏差 +5 分钟，达成率 106%），共记录 1 次中断，主要干扰为手机消息通知 1 次。下一次调整：「手机消息通知」（本次 1 次）：专注开始前把手机调到勿扰并放到视线外（抽屉或另一个房间），只在固定休息时段统一回复消息。"
+      },
+      "ruleVersion": "v2",
+      "createdAt": "2026-11-30T21:20:00+08:00",
+      "updatedAt": "2026-11-30T21:20:00+08:00"
+    },
+    {
+      "id": "FS-0010",
+      "weekId": "2026-W49",
+      "date": "2026-12-01",
+      "taskId": "t_focus_review",
+      "taskName": "个人专注复盘页",
+      "taskVersion": "v3",
+      "plannedMin": 120,
+      "actualMin": 100,
+      "interruptions": [
+        {
+          "rawReason": "同事打断",
+          "reasonKey": "colleague_interrupt",
+          "label": "同事/他人打断",
+          "count": 1
+        },
+        {
+          "rawReason": "走神",
+          "reasonKey": "mind_wander",
+          "label": "思绪走神",
+          "count": 1
+        }
+      ],
+      "analysis": {
+        "ruleVersion": "v2",
+        "plannedMin": 120,
+        "actualMin": 100,
+        "deviationMin": -20,
+        "deviationPct": -16.7,
+        "adherencePct": 83.3,
+        "interruptionCount": 2,
+        "score": 75,
+        "timeNote": "计划专注 120 分钟，实际完成 100 分钟，比计划少 20 分钟，达成率 83%；计划时长与真实专注容量存在明显偏差。",
+        "commonReasons": [
+          {
+            "reasonKey": "colleague_interrupt",
+            "label": "同事/他人打断",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "同事打断"
+            ]
+          },
+          {
+            "reasonKey": "mind_wander",
+            "label": "思绪走神",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "走神"
+            ]
+          }
+        ],
+        "suggestions": [
+          "下次把计划时长从 120 分钟下调到约 105 分钟（或拆成两个 45 分钟块），先保证“能完成”再逐步加量。",
+          "针对「同事/他人打断」（本次 1 次）：和同事约定“深度工作时段”（如上午 10:00-12:00）不临时沟通，非紧急问题集中到下午统一处理。",
+          "针对「思绪走神」（本次 1 次）：用 25 分钟番茄块起步，走神时在纸上记下杂念、稍后再处理；开始前写下本块唯一目标。"
+        ],
+        "draftConclusion": "本次计划专注 120 分钟，实际 100 分钟（偏差 -20 分钟，达成率 83%），共记录 2 次中断，主要干扰为同事/他人打断 1 次、思绪走神 1 次。下一次调整：下次把计划时长从 120 分钟下调到约 105 分钟（或拆成两个 45 分钟块），先保证“能完成”再逐步加量。"
+      },
+      "ruleVersion": "v2",
+      "createdAt": "2026-12-01T22:00:00+08:00",
+      "updatedAt": "2026-12-01T22:00:00+08:00"
+    },
+    {
+      "id": "FS-0011",
+      "weekId": "2026-W49",
+      "date": "2026-12-02",
+      "taskId": "t_quarterly_report",
+      "taskName": "季度汇报材料",
+      "taskVersion": "v2",
+      "plannedMin": 60,
+      "actualMin": 55,
+      "interruptions": [
+        {
+          "rawReason": "手机通知",
+          "reasonKey": "phone_notify",
+          "label": "手机消息通知",
+          "count": 1
+        },
+        {
+          "rawReason": "旁边吵",
+          "reasonKey": "noise",
+          "label": "环境噪音",
+          "count": 1
+        }
+      ],
+      "analysis": {
+        "ruleVersion": "v2",
+        "plannedMin": 60,
+        "actualMin": 55,
+        "deviationMin": -5,
+        "deviationPct": -8.3,
+        "adherencePct": 91.7,
+        "interruptionCount": 2,
+        "score": 90,
+        "timeNote": "计划专注 60 分钟，实际完成 55 分钟，少 5 分钟（在 5 分钟容忍区间内），达成率 92%，整体贴近计划。",
+        "commonReasons": [
+          {
+            "reasonKey": "noise",
+            "label": "环境噪音",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "旁边吵"
+            ]
+          },
+          {
+            "reasonKey": "phone_notify",
+            "label": "手机消息通知",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "手机通知"
+            ]
+          }
+        ],
+        "suggestions": [
+          "针对「环境噪音」（本次 1 次）：佩戴降噪耳机或播放白噪音/纯音乐，必要时换安静工位；对不可控噪音提前规划更长的恢复时间。",
+          "针对「手机消息通知」（本次 1 次）：专注开始前把手机调到勿扰并放到视线外（抽屉或另一个房间），只在固定休息时段统一回复消息。"
+        ],
+        "draftConclusion": "本次计划专注 60 分钟，实际 55 分钟（偏差 -5 分钟，达成率 92%），共记录 2 次中断，主要干扰为环境噪音 1 次、手机消息通知 1 次。下一次调整：「环境噪音」（本次 1 次）：佩戴降噪耳机或播放白噪音/纯音乐，必要时换安静工位；对不可控噪音提前规划更长的恢复时间。"
+      },
+      "ruleVersion": "v2",
+      "createdAt": "2026-12-02T20:30:00+08:00",
+      "updatedAt": "2026-12-02T20:30:00+08:00"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "WR-2026-W47",
+      "weekId": "2026-W47",
+      "title": "2026-W47 专注周复盘（规则 v1）",
+      "conclusion": "本周 4 条专注记录共计划 360 分钟、实际 220 分钟，整体达成率约 61%。手机类通知以「手机通知 / 微信消息 / 手机震动」等不同写法合计 8 次，是第一大干扰；临时会议与同事打断合计 3 次，120 分钟长块几乎都被切碎。判断：计划时长偏乐观，干扰源没有预先治理，长块设计不适合当前环境。",
+      "draftConclusion": "本周共完成 4 个专注记录，计划 360 分钟、实际 220 分钟，整体达成率 61%（时间偏差 -140 分钟）；累计中断 13 次、平均每个记录 3.3 次，最常见干扰是「手机消息通知」（8 次，归并自 3 种原始写法）。 下周优先治理排名第一的干扰，并保留可量化的调整动作以便跨周比较。",
+      "adjustments": [
+        "开始专注前把手机放到抽屉并开启勿扰模式，休息时段再统一查看",
+        "与同事约定上午 10:00-12:00 为深度时段，非紧急沟通集中到下午",
+        "把单次计划时长从 120 分钟降到 60-90 分钟，按 45 分钟切块",
+        "被临时拉会时先确认是否必须本人参加，会议尽量集中到下午"
+      ],
+      "sessionIds": [
+        "FS-0001",
+        "FS-0002",
+        "FS-0003",
+        "FS-0004"
+      ],
+      "taskVersions": [
+        {
+          "taskId": "t_go_reading",
+          "taskName": "Go 标准库精读",
+          "taskVersion": "v1"
+        },
+        {
+          "taskId": "t_focus_review",
+          "taskName": "个人专注复盘页",
+          "taskVersion": "v1"
+        }
+      ],
+      "metrics": {
+        "weekId": "2026-W47",
+        "startDate": "2026-11-16",
+        "endDate": "2026-11-22",
+        "sessionCount": 4,
+        "plannedMin": 360,
+        "actualMin": 220,
+        "deviationMin": -140,
+        "adherencePct": 61.1,
+        "interruptionCount": 13,
+        "avgInterruptionsPerSession": 3.3,
+        "reasonStats": [
+          {
+            "reasonKey": "phone_notify",
+            "label": "手机消息通知",
+            "count": 8,
+            "sessions": 4,
+            "rawReasons": [
+              "微信消息",
+              "手机通知",
+              "手机震动"
+            ]
+          },
+          {
+            "reasonKey": "colleague_interrupt",
+            "label": "同事/他人打断",
+            "count": 2,
+            "sessions": 2,
+            "rawReasons": [
+              "同事打断",
+              "同事找我"
+            ]
+          },
+          {
+            "reasonKey": "meeting",
+            "label": "临时会议",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "临时会议"
+            ]
+          },
+          {
+            "reasonKey": "mind_wander",
+            "label": "思绪走神",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "走神"
+            ]
+          },
+          {
+            "reasonKey": "noise",
+            "label": "环境噪音",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "旁边吵"
+            ]
+          }
+        ],
+        "score": 0,
+        "ruleVersion": "v1"
+      },
+      "score": 0,
+      "ruleVersion": "v1",
+      "createdAt": "2026-11-22T20:10:00+08:00",
+      "updatedAt": "2026-11-22T20:25:00+08:00"
+    },
+    {
+      "id": "WR-2026-W48",
+      "weekId": "2026-W48",
+      "title": "2026-W48 专注周复盘（规则 v2）",
+      "conclusion": "本周 4 条记录计划 330 分钟、实际 305 分钟，达成率约 92%。手机收纳与勿扰生效后，手机类干扰从上周 8 次降到 2 次；但下午仍有同事打断和临时会议，开放工位噪音出现 1 次。个人专注复盘页进入 v2（后端与存储联调），任务版本对齐后能看到 v1→v2 的明显改善。下周继续固化手机流程，并针对噪音和同事打断设置环境隔离。",
+      "draftConclusion": "本周共完成 4 个专注记录，计划 330 分钟、实际 305 分钟，整体达成率 92%（时间偏差 -25 分钟）；累计中断 6 次、平均每个记录 1.5 次，最常见干扰是「手机消息通知」（2 次，归并自 2 种原始写法）。对比上周达成率 61%，本周提升 31 个百分点，调整措施开始见效。 下周优先治理排名第一的干扰，并保留可量化的调整动作以便跨周比较。",
+      "adjustments": [
+        "继续手机放抽屉加勿扰，固定午休后、下班前两个回复窗口",
+        "深度工作时段戴降噪耳机，应对开放工位噪音和旁边交谈",
+        "与同事约定 14:00-16:00 为免打扰时段，急事打电话",
+        "汇报材料拆成 45 分钟小块，先写大纲再改细节，避免任务切换"
+      ],
+      "sessionIds": [
+        "FS-0005",
+        "FS-0006",
+        "FS-0007",
+        "FS-0008"
+      ],
+      "taskVersions": [
+        {
+          "taskId": "t_go_reading",
+          "taskName": "Go 标准库精读",
+          "taskVersion": "v1"
+        },
+        {
+          "taskId": "t_focus_review",
+          "taskName": "个人专注复盘页",
+          "taskVersion": "v2"
+        },
+        {
+          "taskId": "t_quarterly_report",
+          "taskName": "季度汇报材料",
+          "taskVersion": "v1"
+        }
+      ],
+      "metrics": {
+        "weekId": "2026-W48",
+        "startDate": "2026-11-23",
+        "endDate": "2026-11-29",
+        "sessionCount": 4,
+        "plannedMin": 330,
+        "actualMin": 305,
+        "deviationMin": -25,
+        "adherencePct": 92.4,
+        "interruptionCount": 6,
+        "avgInterruptionsPerSession": 1.5,
+        "reasonStats": [
+          {
+            "reasonKey": "phone_notify",
+            "label": "手机消息通知",
+            "count": 2,
+            "sessions": 2,
+            "rawReasons": [
+              "微信消息",
+              "手机通知"
+            ]
+          },
+          {
+            "reasonKey": "colleague_interrupt",
+            "label": "同事/他人打断",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "同事打断"
+            ]
+          },
+          {
+            "reasonKey": "meeting",
+            "label": "临时会议",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "临时会议"
+            ]
+          },
+          {
+            "reasonKey": "mind_wander",
+            "label": "思绪走神",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "走神"
+            ]
+          },
+          {
+            "reasonKey": "noise",
+            "label": "环境噪音",
+            "count": 1,
+            "sessions": 1,
+            "rawReasons": [
+              "噪音"
+            ]
+          }
+        ],
+        "score": 50,
+        "ruleVersion": "v2"
+      },
+      "score": 50,
+      "ruleVersion": "v2",
+      "createdAt": "2026-11-29T20:05:00+08:00",
+      "updatedAt": "2026-11-29T20:20:00+08:00"
+    }
+  ],
+  "seq": 11
+}

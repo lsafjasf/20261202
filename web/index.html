@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>专注复盘 · 个人 Focus Review</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </div>
+      <div>
+        <h1>专注复盘</h1>
+        <p class="brand-sub">记录专注 · 总结干扰 · 编辑周复盘 · 跨周合并对比</p>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span id="ruleBadge" class="rule-badge" title="当前评分规则"></span>
+      <button id="resetBtn" class="btn btn-ghost btn-sm" type="button">重置示例数据</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="主导航">
+    <button class="tab active" data-tab="record" role="tab" aria-selected="true">记录与复盘</button>
+    <button class="tab" data-tab="reviews" role="tab" aria-selected="false">周复盘列表</button>
+    <button class="tab" data-tab="cross" role="tab" aria-selected="false">跨周合并对比</button>
+    <button class="tab" data-tab="rules" role="tab" aria-selected="false">评分规则</button>
+  </nav>
+
+  <main class="container">
+    <section id="tab-record" class="tab-panel active">
+      <div class="layout-grid">
+        <div class="card form-card">
+          <h2>记录一次专注</h2>
+          <p class="card-hint">填写计划时长、实际时长与中断原因；本地 mock 模型立即汇总时间偏差、常见干扰与下次建议。</p>
+          <form id="sessionForm" novalidate>
+            <div class="form-row">
+              <label class="field">日期
+                <input type="date" id="fDate" required>
+              </label>
+              <label class="field">任务（按版本对齐）
+                <select id="fTaskSelect"></select>
+              </label>
+            </div>
+            <div class="form-row" id="newTaskRow" hidden>
+              <label class="field">新任务名称
+                <input type="text" id="fNewTaskName" maxlength="40" placeholder="例如：专注复盘页">
+              </label>
+              <label class="field field-narrow">任务版本
+                <input type="text" id="fNewTaskVersion" value="v1" maxlength="10">
+              </label>
+            </div>
+            <div class="form-row">
+              <label class="field">计划专注（分钟）
+                <input type="number" id="fPlanned" min="1" max="600" value="90" required>
+                <div class="chips" data-target="fPlanned">
+                  <button type="button" class="chip" data-value="25">25</button>
+                  <button type="button" class="chip" data-value="45">45</button>
+                  <button type="button" class="chip" data-value="60">60</button>
+                  <button type="button" class="chip" data-value="90">90</button>
+                  <button type="button" class="chip" data-value="120">120</button>
+                </div>
+              </label>
+              <label class="field">实际专注（分钟）
+                <input type="number" id="fActual" min="1" max="600" value="75" required>
+                <div class="chips" data-target="fActual">
+                  <button type="button" class="chip" data-value="25">25</button>
+                  <button type="button" class="chip" data-value="45">45</button>
+                  <button type="button" class="chip" data-value="60">60</button>
+                  <button type="button" class="chip" data-value="75">75</button>
+                  <button type="button" class="chip" data-value="90">90</button>
+                </div>
+              </label>
+            </div>
+            <fieldset class="interrupt-field">
+              <legend>中断原因 <span class="muted">多条可重复；跨周时自动识别并归并重复写法</span></legend>
+              <div id="interruptRows" class="interrupt-rows"></div>
+              <div id="quickReasons" class="quick-reasons"></div>
+              <button type="button" id="addReasonBtn" class="btn btn-ghost btn-sm">+ 添加中断原因</button>
+            </fieldset>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submitBtn">生成分析并保存记录</button>
+            </div>
+            <p id="formError" class="form-error" role="alert" hidden></p>
+          </form>
+        </div>
+
+        <div class="right-col">
+          <div class="card">
+            <div class="card-head">
+              <h2>周次</h2>
+              <span class="muted" id="weekStripHint"></span>
+            </div>
+            <div id="weekChips" class="week-chips"></div>
+          </div>
+
+          <div id="analysisCard" class="card analysis-card" hidden>
+            <div class="card-head">
+              <h2>系统分析（本地 mock）</h2>
+              <span class="score-pill" id="aScore"></span>
+            </div>
+            <div id="analysisBody"></div>
+          </div>
+
+          <div class="card" id="reviewCard">
+            <div class="card-head">
+              <h2>周复盘结论 <span id="reviewWeekTag" class="week-tag"></span></h2>
+              <span id="reviewStatus" class="status-tag"></span>
+            </div>
+            <div id="weekMetrics" class="metric-grid"></div>
+            <label class="field">结论（可编辑）
+              <textarea id="rConclusion" rows="5" maxlength="2000" placeholder="提交记录后，这里会填入本周复盘草稿；你可以直接修改…"></textarea>
+            </label>
+            <label class="field">下一次调整建议（每行一条，可编辑）
+              <textarea id="rAdjustments" rows="4" placeholder="每行一条调整动作，例如：专注前把手机放到抽屉"></textarea>
+            </label>
+            <label class="field">复盘标题
+              <input type="text" id="rTitle" maxlength="80">
+            </label>
+            <div class="form-actions">
+              <button id="saveReviewBtn" class="btn btn-primary" type="button">保存为周复盘</button>
+              <span id="saveReviewMsg" class="save-msg" aria-live="polite"></span>
+            </div>
+            <p id="reviewRuleNote" class="rule-note" hidden></p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 id="sessionsTitle">本周原始记录</h2>
+              <span class="muted">原文与记录永久保留</span>
+            </div>
+            <div id="weekSessions" class="session-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-reviews" class="tab-panel" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>已保存的周复盘</h2>
+          <button class="btn btn-ghost btn-sm" id="refreshReviewsBtn" type="button">刷新</button>
+        </div>
+        <div id="reviewsList" class="reviews-list"></div>
+      </div>
+    </section>
+
+    <section id="tab-cross" class="tab-panel" hidden>
+      <div class="card cross-controls">
+        <div class="card-head"><h2>跨周合并复盘</h2></div>
+        <p class="card-hint">选择要合并的周：识别并归并重复中断原因、保留原始记录、按任务版本对齐、比较调整效果；评分规则变化后的旧结论会标记为不可直接比较。</p>
+        <div id="weekPickers" class="week-pickers"></div>
+        <div class="form-actions">
+          <button id="buildReportBtn" class="btn btn-primary" type="button">生成跨周合并报告</button>
+          <span id="reportMsg" class="save-msg" aria-live="polite"></span>
+        </div>
+      </div>
+      <div id="reportArea"></div>
+    </section>
+
+    <section id="tab-rules" class="tab-panel" hidden>
+      <div class="card">
+        <div class="card-head"><h2>评分规则版本</h2></div>
+        <p class="card-hint">评分由内置 mock 规则确定性计算。规则升级后，旧结论保留所属规则版本并标记“不可直接比较”；时长偏差、中断次数等原始指标仍可跨周对比。</p>
+        <div id="rulesList" class="rules-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Go 1.24 标准库 · JSON 文件存储 · 无框架 HTML/JS · 本地 mock 模型</span>
+    <span id="dataFileLabel"></span>
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+  <datalist id="reasonDatalist"></datalist>
+  <script src="app.js"></script>
+</body>
+</html>
