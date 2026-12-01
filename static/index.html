@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>邮件优先级收件箱</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📮 邮件优先级收件箱</h1>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="搜索主题 / 发件人 / 内容…">
+      <select id="filter">
+        <option value="">全部优先级</option>
+        <option value="high">高</option>
+        <option value="medium">中</option>
+        <option value="low">低</option>
+      </select>
+      <button id="simulate">模拟新邮件到达</button>
+      <span id="status" class="status"></span>
+    </div>
+  </header>
+  <main id="list" class="list"></main>
+
+  <template id="thread-tpl">
+    <article class="card">
+      <div class="card-head">
+        <span class="badge"></span>
+        <h2 class="subject"></h2>
+        <span class="override-flag" title="人工覆盖">✋ 已人工调整</span>
+      </div>
+      <div class="meta"></div>
+      <ul class="reasons"></ul>
+      <div class="override-info"></div>
+      <div class="actions">
+        <select class="prio-select">
+          <option value="high">高</option>
+          <option value="medium">中</option>
+          <option value="low">低</option>
+        </select>
+        <input class="reason-input" placeholder="覆盖理由（可选）">
+        <button class="apply">应用覆盖</button>
+        <button class="clear">恢复自动</button>
+        <button class="toggle-detail">详情</button>
+      </div>
+      <div class="detail" hidden>
+        <div class="messages"></div>
+        <h3>优先级变更历史</h3>
+        <ul class="history"></ul>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
