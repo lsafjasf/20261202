@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>预算差异说明 · Budget Variance</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">差</div>
+      <div class="brand-text">
+        <h1>预算差异说明</h1>
+        <p class="subtitle">比较预算与实际 · 沿科目层级重算 · 本地 Mock 模型生成可能原因与待核实事项</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <label class="actor-box">财务人员
+        <input id="actorInput" type="text" maxlength="20" placeholder="输入姓名">
+      </label>
+      <button id="resetBtn" class="btn btn-ghost" type="button">重置演示数据</button>
+    </div>
+  </header>
+
+  <section class="basis-bar" aria-label="数据依据与版本操作">
+    <div class="basis-item">
+      <span class="basis-label">预算版本</span>
+      <select id="budgetSelect" title="选择预算版本后切换并重算差异"></select>
+      <button id="applyBudgetBtn" class="btn btn-primary" type="button">切换版本并重算</button>
+    </div>
+    <div class="basis-item">
+      <span class="basis-label">实际值</span>
+      <span id="actualBadge" class="basis-badge">—</span>
+      <button id="refreshActualBtn" class="btn" type="button" title="模拟 ERP 回刷实际值">ERP 回刷</button>
+      <button id="rollbackActualBtn" class="btn" type="button" title="回滚到上一个实际快照">回滚</button>
+    </div>
+    <div class="basis-item basis-spacer">
+      <button id="recomputeBtn" class="btn" type="button">重新计算差异</button>
+    </div>
+  </section>
+
+  <section class="cards" id="summaryCards" aria-label="差异汇总"></section>
+
+  <section class="panel filters" aria-label="筛选记录">
+    <div class="filter-row">
+      <input id="searchInput" class="search" type="search" placeholder="搜索科目编码 / 名称 / 层级路径 / 人工说明…">
+      <select id="scopeFilter" title="记录范围">
+        <option value="flagged">仅大额偏差科目</option>
+        <option value="all">全部科目层级</option>
+      </select>
+      <select id="statusFilter" title="处理状态">
+        <option value="">全部状态</option>
+        <option value="open">待处理</option>
+        <option value="completed">已完成</option>
+      </select>
+      <select id="severityFilter" title="偏差等级">
+        <option value="">全部等级</option>
+        <option value="high">重大偏差</option>
+        <option value="medium">较大偏差</option>
+        <option value="none">未达阈值</option>
+      </select>
+      <label class="check"><input type="checkbox" id="staleFilter"> 只看依据过期</label>
+      <select id="sortSelect" title="排序">
+        <option value="impact-desc">影响金额从大到小</option>
+        <option value="rate-desc">差异率绝对值从大到小</option>
+        <option value="code-asc">科目编码顺序</option>
+      </select>
+      <span class="result-count" id="resultCount"></span>
+    </div>
+  </section>
+
+  <main class="panel table-panel">
+    <div class="table-wrap">
+      <table class="variance-table">
+        <thead>
+          <tr>
+            <th class="col-account">科目（层级）</th>
+            <th class="num">预算</th>
+            <th class="num">实际</th>
+            <th class="num">差异额</th>
+            <th class="num">差异率</th>
+            <th class="num">影响金额</th>
+            <th>偏差等级</th>
+            <th>处理状态</th>
+            <th>说明 / 依据</th>
+          </tr>
+        </thead>
+        <tbody id="recordsBody"></tbody>
+      </table>
+    </div>
+    <div id="emptyState" class="empty" hidden>没有符合当前筛选条件的差异记录</div>
+  </main>
+
+  <section class="panel audit-panel">
+    <h2>操作日志 <span class="hint">状态由 JSON 文件 <code>data/state.json</code> 承载 · 模型为本地 mock</span></h2>
+    <ul id="auditList" class="audit-list"></ul>
+  </section>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

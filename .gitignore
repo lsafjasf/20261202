@@ -1,0 +1,5 @@
+/budget-variance
+/bv-server
+*.tmp
+*.out
+.DS_Store

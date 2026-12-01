@@ -1,0 +1,1032 @@
+{
+  "schemaVersion": 1,
+  "currency": "CNY",
+  "accounts": [
+    {
+      "code": "6001",
+      "name": "主营业务收入",
+      "kind": "revenue",
+      "order": 10
+    },
+    {
+      "code": "600101",
+      "name": "产品销售收入",
+      "parent": "6001",
+      "kind": "revenue",
+      "order": 11
+    },
+    {
+      "code": "60010101",
+      "name": "华东区产品销售",
+      "parent": "600101",
+      "kind": "revenue",
+      "order": 12
+    },
+    {
+      "code": "60010102",
+      "name": "华南区产品销售",
+      "parent": "600101",
+      "kind": "revenue",
+      "order": 13
+    },
+    {
+      "code": "600102",
+      "name": "服务收入",
+      "parent": "6001",
+      "kind": "revenue",
+      "order": 14
+    },
+    {
+      "code": "6401",
+      "name": "主营业务成本",
+      "kind": "expense",
+      "order": 20
+    },
+    {
+      "code": "640101",
+      "name": "直接材料",
+      "parent": "6401",
+      "kind": "expense",
+      "order": 21
+    },
+    {
+      "code": "640102",
+      "name": "直接人工",
+      "parent": "6401",
+      "kind": "expense",
+      "order": 22
+    },
+    {
+      "code": "6601",
+      "name": "销售费用",
+      "kind": "expense",
+      "order": 30
+    },
+    {
+      "code": "660101",
+      "name": "差旅费",
+      "parent": "6601",
+      "kind": "expense",
+      "order": 31
+    },
+    {
+      "code": "66010101",
+      "name": "国内差旅费",
+      "parent": "660101",
+      "kind": "expense",
+      "order": 32
+    },
+    {
+      "code": "66010102",
+      "name": "国际差旅费",
+      "parent": "660101",
+      "kind": "expense",
+      "order": 33
+    },
+    {
+      "code": "660102",
+      "name": "广告宣传费",
+      "parent": "6601",
+      "kind": "expense",
+      "order": 34
+    },
+    {
+      "code": "660103",
+      "name": "业务招待费",
+      "parent": "6601",
+      "kind": "expense",
+      "order": 35
+    },
+    {
+      "code": "6602",
+      "name": "管理费用",
+      "kind": "expense",
+      "order": 40
+    },
+    {
+      "code": "660201",
+      "name": "职工薪酬",
+      "parent": "6602",
+      "kind": "expense",
+      "order": 41
+    },
+    {
+      "code": "660202",
+      "name": "办公费",
+      "parent": "6602",
+      "kind": "expense",
+      "order": 42
+    },
+    {
+      "code": "660203",
+      "name": "咨询服务费",
+      "parent": "6602",
+      "kind": "expense",
+      "order": 43
+    },
+    {
+      "code": "6603",
+      "name": "财务费用",
+      "kind": "expense",
+      "order": 50
+    },
+    {
+      "code": "660301",
+      "name": "利息支出",
+      "parent": "6603",
+      "kind": "expense",
+      "order": 51
+    }
+  ],
+  "threshold": {
+    "flagRatePct": 10,
+    "flagAmount": 100000,
+    "highRatePct": 25,
+    "highAmount": 300000
+  },
+  "budgetVersions": [
+    {
+      "id": "BV-2026Q4-V1",
+      "name": "2026 年度预算（初版）",
+      "period": "2026-01 ~ 2026-11 累计",
+      "note": "年初下达的年度预算，1-11 月累计口径。",
+      "createdAt": "2025-12-20T10:00:00+08:00",
+      "amounts": {
+        "60010101": 3000000,
+        "60010102": 2200000,
+        "600102": 800000,
+        "640101": 1800000,
+        "640102": 1200000,
+        "66010101": 300000,
+        "66010102": 120000,
+        "660102": 900000,
+        "660103": 150000,
+        "660201": 2400000,
+        "660202": 200000,
+        "660203": 350000,
+        "660301": 260000
+      }
+    },
+    {
+      "id": "BV-2026Q4-V2",
+      "name": "2026 年度预算（10 月调整版）",
+      "period": "2026-01 ~ 2026-11 累计",
+      "note": "10 月经营分析会后调整：追加广告与国际差旅预算，下调华东收入与咨询费预算。",
+      "createdAt": "2026-10-12T14:30:00+08:00",
+      "amounts": {
+        "60010101": 2850000,
+        "60010102": 2300000,
+        "600102": 800000,
+        "640101": 1800000,
+        "640102": 1200000,
+        "66010101": 300000,
+        "66010102": 150000,
+        "660102": 1050000,
+        "660103": 150000,
+        "660201": 2400000,
+        "660202": 200000,
+        "660203": 420000,
+        "660301": 260000
+      }
+    }
+  ],
+  "activeBudgetVersionId": "BV-2026Q4-V1",
+  "actualSnapshots": [
+    {
+      "id": "AS-202611-CLOSE",
+      "name": "2026 年 11 月结账实际",
+      "source": "总账结账",
+      "note": "11 月期末结账后的累计实际数。",
+      "createdAt": "2026-12-01T02:00:00+08:00",
+      "amounts": {
+        "60010101": 2640000,
+        "60010102": 2376000,
+        "600102": 720000,
+        "640101": 2070000,
+        "640102": 1140000,
+        "66010101": 396000,
+        "66010102": 96000,
+        "660102": 1170000,
+        "660103": 168000,
+        "660201": 2460000,
+        "660202": 190000,
+        "660203": 448500,
+        "660301": 247000
+      }
+    }
+  ],
+  "activeActualSnapshotId": "AS-202611-CLOSE",
+  "actualStack": [
+    "AS-202611-CLOSE"
+  ],
+  "refreshBatches": [
+    {
+      "id": "RB-20261201-A",
+      "name": "ERP 回刷批次 A（费用补录）",
+      "note": "ERP 12-01 夜间回刷：补录 11 月广告应计与差旅报销，冲回多计材料采购。",
+      "patches": {
+        "60010101": 2610000,
+        "640101": 2010000,
+        "66010101": 420000,
+        "660102": 1245000
+      }
+    },
+    {
+      "id": "RB-20261202-B",
+      "name": "ERP 回刷批次 B（期末调整）",
+      "note": "ERP 12-02 回刷：期末咨询费、招待费调整与服务收入更正。",
+      "patches": {
+        "600102": 700000,
+        "660103": 174000,
+        "660203": 462000
+      }
+    }
+  ],
+  "refreshSeq": 0,
+  "records": {
+    "6001": {
+      "code": "6001",
+      "name": "主营业务收入",
+      "path": "主营业务收入",
+      "kind": "revenue",
+      "level": 1,
+      "isLeaf": false,
+      "budget": 6000000,
+      "actual": 5736000,
+      "variance": -264000,
+      "varianceRate": -0.044,
+      "impact": 264000,
+      "unfavorable": true,
+      "flagged": true,
+      "severity": "medium",
+      "budgetVersionId": "BV-2026Q4-V1",
+      "actualSnapshotId": "AS-202611-CLOSE",
+      "basisKey": "BV-2026Q4-V1|AS-202611-CLOSE|6000000.00|5736000.00",
+      "analysis": {
+        "provider": "local-mock",
+        "model": "budget-variance-mock-v1",
+        "generatedAt": "2026-12-02T04:52:01.583668743+08:00",
+        "causes": [
+          "【mock 模型】主营业务收入 低于预算 ¥6,000,000，实际 ¥5,736,000，差异 ¥-264,000（4.4%），影响金额约 26.4 万。",
+          "1. 市场需求走弱或竞品分流，订单不及预算",
+          "2. 主力产品缺货 / 交付延期影响确认",
+          "3. 收入确认截止性问题，部分订单跨期至 12 月",
+          "4. 渠道退货或冲减超过预期"
+        ],
+        "checks": [
+          "核对「主营业务收入」1-11 月明细账与预算口径，确认差异 26.4 万 是否含跨期计提 / 暂估。",
+          "确认预算版本与实际快照的统计口径（是否含税、是否含内部往来）一致。",
+          "向科目责任人取得差异说明与支撑单据（合同、发票、报销单、出库单）。",
+          "核对 11 月订单、发货与收入确认凭证，执行截止性测试。",
+          "按区域 / 产品线拆分销量与单价，定位缺口来源。",
+          "检查期后退货与冲减情况。"
+        ],
+        "confidence": 0.62
+      },
+      "note": "",
+      "noteStale": false,
+      "status": "open",
+      "createdAt": "2026-12-02T04:52:01.583648288+08:00",
+      "updatedAt": "2026-12-02T04:52:01.583648288+08:00"
+    },
+    "600101": {
+      "code": "600101",
+      "name": "产品销售收入",
+      "path": "主营业务收入 / 产品销售收入",
+      "kind": "revenue",
+      "level": 2,
+      "isLeaf": false,
+      "budget": 5200000,
+      "actual": 5016000,
+      "variance": -184000,
+      "varianceRate": -0.03538461538461538,
+      "impact": 184000,
+      "unfavorable": true,
+      "flagged": true,
+      "severity": "medium",
+      "budgetVersionId": "BV-2026Q4-V1",
+      "actualSnapshotId": "AS-202611-CLOSE",
+      "basisKey": "BV-2026Q4-V1|AS-202611-CLOSE|5200000.00|5016000.00",
+      "analysis": {
+        "provider": "local-mock",
+        "model": "budget-variance-mock-v1",
+        "generatedAt": "2026-12-02T04:52:01.583671979+08:00",
+        "causes": [
+          "【mock 模型】产品销售收入 低于预算 ¥5,200,000，实际 ¥5,016,000，差异 ¥-184,000（3.5%），影响金额约 18.4 万。",
+          "1. 市场需求走弱或竞品分流，订单不及预算",
+          "2. 主力产品缺货 / 交付延期影响确认",
+          "3. 收入确认截止性问题，部分订单跨期至 12 月",
+          "4. 渠道退货或冲减超过预期"
+        ],
+        "checks": [
+          "核对「产品销售收入」1-11 月明细账与预算口径，确认差异 18.4 万 是否含跨期计提 / 暂估。",
+          "确认预算版本与实际快照的统计口径（是否含税、是否含内部往来）一致。",
+          "向科目责任人取得差异说明与支撑单据（合同、发票、报销单、出库单）。",
+          "核对 11 月订单、发货与收入确认凭证，执行截止性测试。",
+          "按区域 / 产品线拆分销量与单价，定位缺口来源。",
+          "检查期后退货与冲减情况。"
+        ],
+        "confidence": 0.62
+      },
+      "note": "",
+      "noteStale": false,
+      "status": "open",
+      "createdAt": "2026-12-02T04:52:01.583648288+08:00",
+      "updatedAt": "2026-12-02T04:52:01.583648288+08:00"
+    },
+    "60010101": {
+      "code": "60010101",
+      "name": "华东区产品销售",
+      "path": "主营业务收入 / 产品销售收入 / 华东区产品销售",
+      "kind": "revenue",
+      "level": 3,
+      "isLeaf": true,
+      "budget": 3000000,
+      "actual": 2640000,
+      "variance": -360000,
+      "varianceRate": -0.12,
+      "impact": 360000,
+      "unfavorable": true,
+      "flagged": true,
+      "severity": "high",
+      "budgetVersionId": "BV-2026Q4-V1",
+      "actualSnapshotId": "AS-202611-CLOSE",
+      "basisKey": "BV-2026Q4-V1|AS-202611-CLOSE|3000000.00|2640000.00",
+      "analysis": {
+        "provider": "local-mock",
+        "model": "budget-variance-mock-v1",
+        "generatedAt": "2026-12-02T04:52:01.583674987+08:00",
+        "causes": [
+          "【mock 模型】华东区产品销售 低于预算 ¥3,000,000，实际 ¥2,640,000，差异 ¥-360,000（12.0%），影响金额约 36.0 万。",
+          "1. 市场需求走弱或竞品分流，订单不及预算",
+          "2. 主力产品缺货 / 交付延期影响确认",
+          "3. 收入确认截止性问题，部分订单跨期至 12 月",
+          "4. 渠道退货或冲减超过预期"
+        ],
+        "checks": [
+          "核对「华东区产品销售」1-11 月明细账与预算口径，确认差异 36.0 万 是否含跨期计提 / 暂估。",
+          "确认预算版本与实际快照的统计口径（是否含税、是否含内部往来）一致。",
+          "向科目责任人取得差异说明与支撑单据（合同、发票、报销单、出库单）。",
+          "核对 11 月订单、发货与收入确认凭证，执行截止性测试。",
+          "按区域 / 产品线拆分销量与单价，定位缺口来源。",
+          "检查期后退货与冲减情况。"
+        ],
+        "confidence": 0.78
+      },
+      "note": "",
+      "noteStale": false,
+      "status": "open",
+      "createdAt": "2026-12-02T04:52:01.583648288+08:00",
+      "updatedAt": "2026-12-02T04:52:01.583648288+08:00"
+    },
+    "60010102": {
+      "code": "60010102",
+      "name": "华南区产品销售",
+      "path": "主营业务收入 / 产品销售收入 / 华南区产品销售",
+      "kind": "revenue",
+      "level": 3,
+      "isLeaf": true,
+      "budget": 2200000,
+      "actual": 2376000,
+      "variance": 176000,
+      "varianceRate": 0.08,
+      "impact": 176000,
+      "unfavorable": false,
+      "flagged": true,
+      "severity": "medium",
+      "budgetVersionId": "BV-2026Q4-V1",
+      "actualSnapshotId": "AS-202611-CLOSE",
+      "basisKey": "BV-2026Q4-V1|AS-202611-CLOSE|2200000.00|2376000.00",
+      "analysis": {
+        "provider": "local-mock",
+        "model": "budget-variance-mock-v1",
+        "generatedAt": "2026-12-02T04:52:01.583678117+08:00",
+        "causes": [
+          "【mock 模型】华南区产品销售 高于预算 ¥2,200,000，实际 ¥2,376,000，差异 +¥176,000（8.0%），影响金额约 17.6 万。",
+          "1. 核心产品销量或客单价超预期",
+          "2. 大促带动成交，渠道铺货增加",
+          "3. 部分收入确认节奏提前"
+        ],
+        "checks": [
+          "核对「华南区产品销售」1-11 月明细账与预算口径，确认差异 17.6 万 是否含跨期计提 / 暂估。",
+          "确认预算版本与实际快照的统计口径（是否含税、是否含内部往来）一致。",
+          "向科目责任人取得差异说明与支撑单据（合同、发票、报销单、出库单）。",
+          "核对 11 月订单、发货与收入确认凭证，执行截止性测试。",
+          "按区域 / 产品线拆分销量与单价，定位缺口来源。",
+          "检查期后退货与冲减情况。"
+        ],
+        "confidence": 0.62
+      },
+      "note": "",
+      "noteStale": false,
+      "status": "open",
+      "createdAt": "2026-12-02T04:52:01.583648288+08:00",
+      "updatedAt": "2026-12-02T04:52:01.583648288+08:00"
+    },
+    "600102": {
+      "code": "600102",
+      "name": "服务收入",
+      "path": "主营业务收入 / 服务收入",
+      "kind": "revenue",
+      "level": 2,
+      "isLeaf": true,
+      "budget": 800000,
+      "actual": 720000,
+      "variance": -80000,
+      "varianceRate": -0.1,
+      "impact": 80000,
+      "unfavorable": true,
+      "flagged": true,
+      "severity": "medium",
+      "budgetVersionId": "BV-2026Q4-V1",
+      "actualSnapshotId": "AS-202611-CLOSE",
+      "basisKey": "BV-2026Q4-V1|AS-202611-CLOSE|800000.00|720000.00",
+      "analysis": {
+        "provider": "local-mock",
+        "model": "budget-variance-mock-v1",
+        "generatedAt": "2026-12-02T04:52:01.583681053+08:00",
+        "causes": [
+          "【mock 模型】服务收入 低于预算 ¥800,000，实际 ¥720,000，差异 ¥-80,000（10.0%），影响金额约 8.0 万。",
+          "1. 市场需求走弱或竞品分流，订单不及预算",
+          "2. 主力产品缺货 / 交付延期影响确认",
+          "3. 收入确认截止性问题，部分订单跨期至 12 月",
+          "4. 渠道退货或冲减超过预期"
+        ],
+        "checks": [
+          "核对「服务收入」1-11 月明细账与预算口径，确认差异 8.0 万 是否含跨期计提 / 暂估。",
+          "确认预算版本与实际快照的统计口径（是否含税、是否含内部往来）一致。",
+          "向科目责任人取得差异说明与支撑单据（合同、发票、报销单、出库单）。",
+          "核对 11 月订单、发货与收入确认凭证，执行截止性测试。",
+          "按区域 / 产品线拆分销量与单价，定位缺口来源。",
+          "检查期后退货与冲减情况。"
+        ],
+        "confidence": 0.54
+      },
+      "note": "",
+      "noteStale": false,
+      "status": "open",
+      "createdAt": "2026-12-02T04:52:01.583648288+08:00",
+      "updatedAt": "2026-12-02T04:52:01.583648288+08:00"
+    },
+    "6401": {
+      "code": "6401",
+      "name": "主营业务成本",
+      "path": "主营业务成本",
+      "kind": "expense",
+      "level": 1,
+      "isLeaf": false,
+      "budget": 3000000,
+      "actual": 3210000,
+      "variance": 210000,
+      "varianceRate": 0.07,
+      "impact": 210000,
+      "unfavorable": true,
+      "flagged": true,
+      "severity": "medium",
+      "budgetVersionId": "BV-2026Q4-V1",
+      "actualSnapshotId": "AS-202611-CLOSE",
+      "basisKey": "BV-2026Q4-V1|AS-202611-CLOSE|3000000.00|3210000.00",
+      "analysis": {
+        "provider": "local-mock",
+        "model": "budget-variance-mock-v1",
+        "generatedAt": "2026-12-02T04:52:01.583683489+08:00",
+        "causes": [
+          "【mock 模型】主营业务成本 高于预算 ¥3,000,000，实际 ¥3,210,000，差异 +¥210,000（7.0%），影响金额约 21.0 万。",
+          "1. 业务量或单价高于预算假设",
+          "2. 存在预算外的一次性支出",
+          "3. 跨期费用集中入账"
+        ],
+        "checks": [
+          "核对「主营业务成本」1-11 月明细账与预算口径，确认差异 21.0 万 是否含跨期计提 / 暂估。",
+          "确认预算版本与实际快照的统计口径（是否含税、是否含内部往来）一致。",
+          "向科目责任人取得差异说明与支撑单据（合同、发票、报销单、出库单）。",
+          "取得科目责任人的书面说明并归档。",
+          "评估差异是否需要在下次预算版本中调整。"
+        ],
+        "confidence": 0.62
+      },
+      "note": "",
+      "noteStale": false,
+      "status": "open",
+      "createdAt": "2026-12-02T04:52:01.583648288+08:00",
+      "updatedAt": "2026-12-02T04:52:01.583648288+08:00"
+    },
+    "640101": {
+      "code": "640101",
+      "name": "直接材料",
+      "path": "主营业务成本 / 直接材料",
+      "kind": "expense",
+      "level": 2,
+      "isLeaf": true,
+      "budget": 1800000,
+      "actual": 2070000,
+      "variance": 270000,
+      "varianceRate": 0.15,
+      "impact": 270000,
+      "unfavorable": true,
+      "flagged": true,
+      "severity": "medium",
+      "budgetVersionId": "BV-2026Q4-V1",
+      "actualSnapshotId": "AS-202611-CLOSE",
+      "basisKey": "BV-2026Q4-V1|AS-202611-CLOSE|1800000.00|2070000.00",
+      "analysis": {
+        "provider": "local-mock",
+        "model": "budget-variance-mock-v1",
+        "generatedAt": "2026-12-02T04:52:01.583685898+08:00",
+        "causes": [
+          "【mock 模型】直接材料 高于预算 ¥1,800,000，实际 ¥2,070,000，差异 +¥270,000（15.0%），影响金额约 27.0 万。",
+          "1. 原材料价格上涨或采购批量增加",
+          "2. 生产投料超耗 / 废品率上升",
+          "3. 期末暂估入库金额较大，回刷后仍有补记"
+        ],
+        "checks": [
+          "核对「直接材料」1-11 月明细账与预算口径，确认差异 27.0 万 是否含跨期计提 / 暂估。",
+          "确认预算版本与实际快照的统计口径（是否含税、是否含内部往来）一致。",
+          "向科目责任人取得差异说明与支撑单据（合同、发票、报销单、出库单）。",
+          "核对采购入库单、发票与暂估明细，验证价格与用量差异。",
+          "检查期末盘点与成本结转，确认是否存在超耗或废品。"
+        ],
+        "confidence": 0.62
+      },
+      "note": "",
+      "noteStale": false,
+      "status": "open",
+      "createdAt": "2026-12-02T04:52:01.583648288+08:00",
+      "updatedAt": "2026-12-02T04:52:01.583648288+08:00"
+    },
+    "640102": {
+      "code": "640102",
+      "name": "直接人工",
+      "path": "主营业务成本 / 直接人工",
+      "kind": "expense",
+      "level": 2,
+      "isLeaf": true,
+      "budget": 1200000,
+      "actual": 1140000,
+      "variance": -60000,
+      "varianceRate": -0.05,
+      "impact": 60000,
+      "unfavorable": false,
+      "flagged": false,
+      "severity": "none",
+      "budgetVersionId": "BV-2026Q4-V1",
+      "actualSnapshotId": "AS-202611-CLOSE",
+      "basisKey": "BV-2026Q4-V1|AS-202611-CLOSE|1200000.00|1140000.00",
+      "note": "",
+      "noteStale": false,
+      "status": "open",
+      "createdAt": "2026-12-02T04:52:01.583648288+08:00",
+      "updatedAt": "2026-12-02T04:52:01.583648288+08:00"
+    },
+    "6601": {
+      "code": "6601",
+      "name": "销售费用",
+      "path": "销售费用",
+      "kind": "expense",
+      "level": 1,
+      "isLeaf": false,
+      "budget": 1470000,
+      "actual": 1830000,
+      "variance": 360000,
+      "varianceRate": 0.24489795918367346,
+      "impact": 360000,
+      "unfavorable": true,
+      "flagged": true,
+      "severity": "high",
+      "budgetVersionId": "BV-2026Q4-V1",
+      "actualSnapshotId": "AS-202611-CLOSE",
+      "basisKey": "BV-2026Q4-V1|AS-202611-CLOSE|1470000.00|1830000.00",
+      "analysis": {
+        "provider": "local-mock",
+        "model": "budget-variance-mock-v1",
+        "generatedAt": "2026-12-02T04:52:01.583688201+08:00",
+        "causes": [
+          "【mock 模型】销售费用 高于预算 ¥1,470,000，实际 ¥1,830,000，差异 +¥360,000（24.5%），影响金额约 36.0 万。",
+          "1. 核心产品销量或客单价超预期",
+          "2. 大促带动成交，渠道铺货增加",
+          "3. 部分收入确认节奏提前"
+        ],
+        "checks": [
+          "核对「销售费用」1-11 月明细账与预算口径，确认差异 36.0 万 是否含跨期计提 / 暂估。",
+          "确认预算版本与实际快照的统计口径（是否含税、是否含内部往来）一致。",
+          "向科目责任人取得差异说明与支撑单据（合同、发票、报销单、出库单）。",
+          "核对 11 月订单、发货与收入确认凭证，执行截止性测试。",
+          "按区域 / 产品线拆分销量与单价，定位缺口来源。",
+          "检查期后退货与冲减情况。"
+        ],
+        "confidence": 0.78
+      },
+      "note": "",
+      "noteStale": false,
+      "status": "open",
+      "createdAt": "2026-12-02T04:52:01.583648288+08:00",
+      "updatedAt": "2026-12-02T04:52:01.583648288+08:00"
+    },
+    "660101": {
+      "code": "660101",
+      "name": "差旅费",
+      "path": "销售费用 / 差旅费",
+      "kind": "expense",
+      "level": 2,
+      "isLeaf": false,
+      "budget": 420000,
+      "actual": 492000,
+      "variance": 72000,
+      "varianceRate": 0.17142857142857143,
+      "impact": 72000,
+      "unfavorable": true,
+      "flagged": true,
+      "severity": "medium",
+      "budgetVersionId": "BV-2026Q4-V1",
+      "actualSnapshotId": "AS-202611-CLOSE",
+      "basisKey": "BV-2026Q4-V1|AS-202611-CLOSE|420000.00|492000.00",
+      "analysis": {
+        "provider": "local-mock",
+        "model": "budget-variance-mock-v1",
+        "generatedAt": "2026-12-02T04:52:01.583690988+08:00",
+        "causes": [
+          "【mock 模型】差旅费 高于预算 ¥420,000，实际 ¥492,000，差异 +¥72,000（17.1%），影响金额约 7.2 万。",
+          "1. 出差频次或天数超计划，重点项目 / 客户现场支持增加",
+          "2. 机票、酒店价格上涨或预订偏晚导致单价上升",
+          "3. 存在集中报销的跨期差旅，11 月集中入账"
+        ],
+        "checks": [
+          "核对「差旅费」1-11 月明细账与预算口径，确认差异 7.2 万 是否含跨期计提 / 暂估。",
+          "确认预算版本与实际快照的统计口径（是否含税、是否含内部往来）一致。",
+          "向科目责任人取得差异说明与支撑单据（合同、发票、报销单、出库单）。",
+          "抽查超标准差旅报销单与审批记录，核对出差事由与项目归属。",
+          "核对 11 月机票酒店订单与报销金额，检查是否有未报销借款。"
+        ],
+        "confidence": 0.54
+      },
+      "note": "",
+      "noteStale": false,
+      "status": "open",
+      "createdAt": "2026-12-02T04:52:01.583648288+08:00",
+      "updatedAt": "2026-12-02T04:52:01.583648288+08:00"
+    },
+    "66010101": {
+      "code": "66010101",
+      "name": "国内差旅费",
+      "path": "销售费用 / 差旅费 / 国内差旅费",
+      "kind": "expense",
+      "level": 3,
+      "isLeaf": true,
+      "budget": 300000,
+      "actual": 396000,
+      "variance": 96000,
+      "varianceRate": 0.32,
+      "impact": 96000,
+      "unfavorable": true,
+      "flagged": true,
+      "severity": "high",
+      "budgetVersionId": "BV-2026Q4-V1",
+      "actualSnapshotId": "AS-202611-CLOSE",
+      "basisKey": "BV-2026Q4-V1|AS-202611-CLOSE|300000.00|396000.00",
+      "analysis": {
+        "provider": "local-mock",
+        "model": "budget-variance-mock-v1",
+        "generatedAt": "2026-12-02T04:52:01.583693038+08:00",
+        "causes": [
+          "【mock 模型】国内差旅费 高于预算 ¥300,000，实际 ¥396,000，差异 +¥96,000（32.0%），影响金额约 9.6 万。",
+          "1. 出差频次或天数超计划，重点项目 / 客户现场支持增加",
+          "2. 机票、酒店价格上涨或预订偏晚导致单价上升",
+          "3. 存在集中报销的跨期差旅，11 月集中入账"
+        ],
+        "checks": [
+          "核对「国内差旅费」1-11 月明细账与预算口径，确认差异 9.6 万 是否含跨期计提 / 暂估。",
+          "确认预算版本与实际快照的统计口径（是否含税、是否含内部往来）一致。",
+          "向科目责任人取得差异说明与支撑单据（合同、发票、报销单、出库单）。",
+          "抽查超标准差旅报销单与审批记录，核对出差事由与项目归属。",
+          "核对 11 月机票酒店订单与报销金额，检查是否有未报销借款。"
+        ],
+        "confidence": 0.7
+      },
+      "note": "",
+      "noteStale": false,
+      "status": "open",
+      "createdAt": "2026-12-02T04:52:01.583648288+08:00",
+      "updatedAt": "2026-12-02T04:52:01.583648288+08:00"
+    },
+    "66010102": {
+      "code": "66010102",
+      "name": "国际差旅费",
+      "path": "销售费用 / 差旅费 / 国际差旅费",
+      "kind": "expense",
+      "level": 3,
+      "isLeaf": true,
+      "budget": 120000,
+      "actual": 96000,
+      "variance": -24000,
+      "varianceRate": -0.2,
+      "impact": 24000,
+      "unfavorable": false,
+      "flagged": true,
+      "severity": "medium",
+      "budgetVersionId": "BV-2026Q4-V1",
+      "actualSnapshotId": "AS-202611-CLOSE",
+      "basisKey": "BV-2026Q4-V1|AS-202611-CLOSE|120000.00|96000.00",
+      "analysis": {
+        "provider": "local-mock",
+        "model": "budget-variance-mock-v1",
+        "generatedAt": "2026-12-02T04:52:01.583695507+08:00",
+        "causes": [
+          "【mock 模型】国际差旅费 低于预算 ¥120,000，实际 ¥96,000，差异 ¥-24,000（20.0%），影响金额约 2.4 万。",
+          "1. 部分出差计划取消或推迟至 12 月",
+          "2. 差旅审批与标准收紧，住宿 / 交通均价下降",
+          "3. 差旅报销单尚未提交，实际入账不完整"
+        ],
+        "checks": [
+          "核对「国际差旅费」1-11 月明细账与预算口径，确认差异 2.4 万 是否含跨期计提 / 暂估。",
+          "确认预算版本与实际快照的统计口径（是否含税、是否含内部往来）一致。",
+          "向科目责任人取得差异说明与支撑单据（合同、发票、报销单、出库单）。",
+          "抽查超标准差旅报销单与审批记录，核对出差事由与项目归属。",
+          "核对 11 月机票酒店订单与报销金额，检查是否有未报销借款。"
+        ],
+        "confidence": 0.54
+      },
+      "note": "",
+      "noteStale": false,
+      "status": "open",
+      "createdAt": "2026-12-02T04:52:01.583648288+08:00",
+      "updatedAt": "2026-12-02T04:52:01.583648288+08:00"
+    },
+    "660102": {
+      "code": "660102",
+      "name": "广告宣传费",
+      "path": "销售费用 / 广告宣传费",
+      "kind": "expense",
+      "level": 2,
+      "isLeaf": true,
+      "budget": 900000,
+      "actual": 1170000,
+      "variance": 270000,
+      "varianceRate": 0.3,
+      "impact": 270000,
+      "unfavorable": true,
+      "flagged": true,
+      "severity": "high",
+      "budgetVersionId": "BV-2026Q4-V1",
+      "actualSnapshotId": "AS-202611-CLOSE",
+      "basisKey": "BV-2026Q4-V1|AS-202611-CLOSE|900000.00|1170000.00",
+      "analysis": {
+        "provider": "local-mock",
+        "model": "budget-variance-mock-v1",
+        "generatedAt": "2026-12-02T04:52:01.583697822+08:00",
+        "causes": [
+          "【mock 模型】广告宣传费 高于预算 ¥900,000，实际 ¥1,170,000，差异 +¥270,000（30.0%），影响金额约 27.0 万。",
+          "1. 双 11 / 年末投放加码，媒体采买与信息流费用超预算",
+          "2. 追加了预算外的品牌 campaign 或达人合作",
+          "3. 广告应计费用在回刷后补录入账"
+        ],
+        "checks": [
+          "核对「广告宣传费」1-11 月明细账与预算口径，确认差异 27.0 万 是否含跨期计提 / 暂估。",
+          "确认预算版本与实际快照的统计口径（是否含税、是否含内部往来）一致。",
+          "向科目责任人取得差异说明与支撑单据（合同、发票、报销单、出库单）。",
+          "拉取广告平台消耗报表与合同 / 发票对账，区分已消耗未结算部分。",
+          "确认追加投放是否有预算调整审批，核对 campaign 效果数据。"
+        ],
+        "confidence": 0.78
+      },
+      "note": "",
+      "noteStale": false,
+      "status": "open",
+      "createdAt": "2026-12-02T04:52:01.583648288+08:00",
+      "updatedAt": "2026-12-02T04:52:01.583648288+08:00"
+    },
+    "660103": {
+      "code": "660103",
+      "name": "业务招待费",
+      "path": "销售费用 / 业务招待费",
+      "kind": "expense",
+      "level": 2,
+      "isLeaf": true,
+      "budget": 150000,
+      "actual": 168000,
+      "variance": 18000,
+      "varianceRate": 0.12,
+      "impact": 18000,
+      "unfavorable": true,
+      "flagged": true,
+      "severity": "medium",
+      "budgetVersionId": "BV-2026Q4-V1",
+      "actualSnapshotId": "AS-202611-CLOSE",
+      "basisKey": "BV-2026Q4-V1|AS-202611-CLOSE|150000.00|168000.00",
+      "analysis": {
+        "provider": "local-mock",
+        "model": "budget-variance-mock-v1",
+        "generatedAt": "2026-12-02T04:52:01.583700177+08:00",
+        "causes": [
+          "【mock 模型】业务招待费 高于预算 ¥150,000，实际 ¥168,000，差异 +¥18,000（12.0%），影响金额约 1.8 万。",
+          "1. 年末客户维护与商务接待次数增加",
+          "2. 单次接待标准偏高或含大型商务活动",
+          "3. 招待费报销集中在 11 月入账"
+        ],
+        "checks": [
+          "核对「业务招待费」1-11 月明细账与预算口径，确认差异 1.8 万 是否含跨期计提 / 暂估。",
+          "确认预算版本与实际快照的统计口径（是否含税、是否含内部往来）一致。",
+          "向科目责任人取得差异说明与支撑单据（合同、发票、报销单、出库单）。",
+          "逐笔核对大额招待的审批、参与人员与业务事由。",
+          "检查是否存在将招待费混入差旅 / 会议费的科目列报问题。"
+        ],
+        "confidence": 0.54
+      },
+      "note": "",
+      "noteStale": false,
+      "status": "open",
+      "createdAt": "2026-12-02T04:52:01.583648288+08:00",
+      "updatedAt": "2026-12-02T04:52:01.583648288+08:00"
+    },
+    "6602": {
+      "code": "6602",
+      "name": "管理费用",
+      "path": "管理费用",
+      "kind": "expense",
+      "level": 1,
+      "isLeaf": false,
+      "budget": 2950000,
+      "actual": 3098500,
+      "variance": 148500,
+      "varianceRate": 0.050338983050847455,
+      "impact": 148500,
+      "unfavorable": true,
+      "flagged": true,
+      "severity": "medium",
+      "budgetVersionId": "BV-2026Q4-V1",
+      "actualSnapshotId": "AS-202611-CLOSE",
+      "basisKey": "BV-2026Q4-V1|AS-202611-CLOSE|2950000.00|3098500.00",
+      "analysis": {
+        "provider": "local-mock",
+        "model": "budget-variance-mock-v1",
+        "generatedAt": "2026-12-02T04:52:01.583702358+08:00",
+        "causes": [
+          "【mock 模型】管理费用 高于预算 ¥2,950,000，实际 ¥3,098,500，差异 +¥148,500（5.0%），影响金额约 14.8 万。",
+          "1. 业务量或单价高于预算假设",
+          "2. 存在预算外的一次性支出",
+          "3. 跨期费用集中入账"
+        ],
+        "checks": [
+          "核对「管理费用」1-11 月明细账与预算口径，确认差异 14.8 万 是否含跨期计提 / 暂估。",
+          "确认预算版本与实际快照的统计口径（是否含税、是否含内部往来）一致。",
+          "向科目责任人取得差异说明与支撑单据（合同、发票、报销单、出库单）。",
+          "取得科目责任人的书面说明并归档。",
+          "评估差异是否需要在下次预算版本中调整。"
+        ],
+        "confidence": 0.62
+      },
+      "note": "",
+      "noteStale": false,
+      "status": "open",
+      "createdAt": "2026-12-02T04:52:01.583648288+08:00",
+      "updatedAt": "2026-12-02T04:52:01.583648288+08:00"
+    },
+    "660201": {
+      "code": "660201",
+      "name": "职工薪酬",
+      "path": "管理费用 / 职工薪酬",
+      "kind": "expense",
+      "level": 2,
+      "isLeaf": true,
+      "budget": 2400000,
+      "actual": 2460000,
+      "variance": 60000,
+      "varianceRate": 0.025,
+      "impact": 60000,
+      "unfavorable": true,
+      "flagged": false,
+      "severity": "none",
+      "budgetVersionId": "BV-2026Q4-V1",
+      "actualSnapshotId": "AS-202611-CLOSE",
+      "basisKey": "BV-2026Q4-V1|AS-202611-CLOSE|2400000.00|2460000.00",
+      "note": "",
+      "noteStale": false,
+      "status": "open",
+      "createdAt": "2026-12-02T04:52:01.583648288+08:00",
+      "updatedAt": "2026-12-02T04:52:01.583648288+08:00"
+    },
+    "660202": {
+      "code": "660202",
+      "name": "办公费",
+      "path": "管理费用 / 办公费",
+      "kind": "expense",
+      "level": 2,
+      "isLeaf": true,
+      "budget": 200000,
+      "actual": 190000,
+      "variance": -10000,
+      "varianceRate": -0.05,
+      "impact": 10000,
+      "unfavorable": false,
+      "flagged": false,
+      "severity": "none",
+      "budgetVersionId": "BV-2026Q4-V1",
+      "actualSnapshotId": "AS-202611-CLOSE",
+      "basisKey": "BV-2026Q4-V1|AS-202611-CLOSE|200000.00|190000.00",
+      "note": "",
+      "noteStale": false,
+      "status": "open",
+      "createdAt": "2026-12-02T04:52:01.583648288+08:00",
+      "updatedAt": "2026-12-02T04:52:01.583648288+08:00"
+    },
+    "660203": {
+      "code": "660203",
+      "name": "咨询服务费",
+      "path": "管理费用 / 咨询服务费",
+      "kind": "expense",
+      "level": 2,
+      "isLeaf": true,
+      "budget": 350000,
+      "actual": 448500,
+      "variance": 98500,
+      "varianceRate": 0.2814285714285714,
+      "impact": 98500,
+      "unfavorable": true,
+      "flagged": true,
+      "severity": "high",
+      "budgetVersionId": "BV-2026Q4-V1",
+      "actualSnapshotId": "AS-202611-CLOSE",
+      "basisKey": "BV-2026Q4-V1|AS-202611-CLOSE|350000.00|448500.00",
+      "analysis": {
+        "provider": "local-mock",
+        "model": "budget-variance-mock-v1",
+        "generatedAt": "2026-12-02T04:52:01.583705555+08:00",
+        "causes": [
+          "【mock 模型】咨询服务费 高于预算 ¥350,000，实际 ¥448,500，差异 +¥98,500（28.1%），影响金额约 9.8 万。",
+          "1. 新增咨询 / 审计 / 数字化项目，人天投入超预期",
+          "2. 咨询合同按里程碑集中确认费用",
+          "3. 超预算采购了额外专业服务"
+        ],
+        "checks": [
+          "核对「咨询服务费」1-11 月明细账与预算口径，确认差异 9.8 万 是否含跨期计提 / 暂估。",
+          "确认预算版本与实际快照的统计口径（是否含税、是否含内部往来）一致。",
+          "向科目责任人取得差异说明与支撑单据（合同、发票、报销单、出库单）。",
+          "核对咨询合同、验收单与里程碑付款计划，确认费用归属期间。",
+          "向采购 / 项目负责人确认追加服务的必要性与预算来源。"
+        ],
+        "confidence": 0.7
+      },
+      "note": "",
+      "noteStale": false,
+      "status": "open",
+      "createdAt": "2026-12-02T04:52:01.583648288+08:00",
+      "updatedAt": "2026-12-02T04:52:01.583648288+08:00"
+    },
+    "6603": {
+      "code": "6603",
+      "name": "财务费用",
+      "path": "财务费用",
+      "kind": "expense",
+      "level": 1,
+      "isLeaf": false,
+      "budget": 260000,
+      "actual": 247000,
+      "variance": -13000,
+      "varianceRate": -0.05,
+      "impact": 13000,
+      "unfavorable": false,
+      "flagged": false,
+      "severity": "none",
+      "budgetVersionId": "BV-2026Q4-V1",
+      "actualSnapshotId": "AS-202611-CLOSE",
+      "basisKey": "BV-2026Q4-V1|AS-202611-CLOSE|260000.00|247000.00",
+      "note": "",
+      "noteStale": false,
+      "status": "open",
+      "createdAt": "2026-12-02T04:52:01.583648288+08:00",
+      "updatedAt": "2026-12-02T04:52:01.583648288+08:00"
+    },
+    "660301": {
+      "code": "660301",
+      "name": "利息支出",
+      "path": "财务费用 / 利息支出",
+      "kind": "expense",
+      "level": 2,
+      "isLeaf": true,
+      "budget": 260000,
+      "actual": 247000,
+      "variance": -13000,
+      "varianceRate": -0.05,
+      "impact": 13000,
+      "unfavorable": false,
+      "flagged": false,
+      "severity": "none",
+      "budgetVersionId": "BV-2026Q4-V1",
+      "actualSnapshotId": "AS-202611-CLOSE",
+      "basisKey": "BV-2026Q4-V1|AS-202611-CLOSE|260000.00|247000.00",
+      "note": "",
+      "noteStale": false,
+      "status": "open",
+      "createdAt": "2026-12-02T04:52:01.583648288+08:00",
+      "updatedAt": "2026-12-02T04:52:01.583648288+08:00"
+    }
+  },
+  "audits": [
+    {
+      "id": "aud-7937d5fff37f3d6c",
+      "at": "2026-12-02T04:52:01.583741986+08:00",
+      "actor": "system",
+      "action": "system.init",
+      "detail": "首次启动：已按种子数据重算预算差异并生成 mock 分析"
+    }
+  ]
+}
