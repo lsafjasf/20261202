@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>多模型输出一致性仲裁台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>多模型输出一致性仲裁台</h1>
+    <p class="subtitle">统一 Schema 解析 · 事实主张对齐 · 采纳 / 重答 / 责任人留痕</p>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>新建仲裁</h2>
+        <form id="create-form">
+          <label>仲裁单标题
+            <input type="text" id="case-title" placeholder="可选，默认使用场景名称" />
+          </label>
+          <label>请求场景（本地 mock）
+            <select id="scenario-select"></select>
+          </label>
+          <p class="hint" id="scenario-prompt"></p>
+          <button type="submit" class="btn primary">发起双模型比对</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>仲裁单列表</h2>
+        <button id="refresh-list" class="btn ghost small">刷新</button>
+        <ul id="case-list" class="case-list"></ul>
+      </section>
+    </aside>
+
+    <section class="content" id="detail-view">
+      <div class="empty-state" id="empty-state">
+        <p>请选择左侧仲裁单，或发起一次新的双模型比对。</p>
+      </div>
+      <div id="case-detail" class="hidden"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
