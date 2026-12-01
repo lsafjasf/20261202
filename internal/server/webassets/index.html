@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>需求拆解工作台</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>需求拆解工作台</h1>
+    <div class="meta">
+      <span id="versionTag">未提交需求</span>
+      <label class="switch"><input type="checkbox" id="showHidden"> 显示已删除/废弃</label>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>需求说明</h2>
+      <textarea id="rawInput" rows="8"
+        placeholder="粘贴需求说明，支持编号列表或用分号/句号分隔的条目，例如：&#10;1. 用户可以在列表页导出 CSV 报表&#10;2. 管理员可以禁用账号；操作需要二次确认"></textarea>
+      <div class="actions">
+        <button id="submitBtn" class="primary">生成任务</button>
+        <button id="reviseBtn">提交修订版本</button>
+        <span id="reqMsg" class="msg"></span>
+      </div>
+    </section>
+
+    <section class="card" id="reportCard" hidden>
+      <h2>修订报告 <small id="reportTitle"></small></h2>
+      <div id="reportBody"></div>
+    </section>
+
+    <section class="card" id="conflictCard" hidden>
+      <h2>待处理冲突（已完成内容不会被静默覆盖）</h2>
+      <div id="conflictList"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>任务列表</h2>
+        <div class="actions">
+          <button id="mergeBtn" disabled>合并选中 (<span id="mergeCount">0</span>)</button>
+        </div>
+      </div>
+      <table id="taskTable">
+        <thead>
+          <tr>
+            <th><input type="checkbox" id="selectAll"></th>
+            <th>ID</th><th>类型</th><th>标题</th><th>负责人</th>
+            <th>状态</th><th>缺失信息</th><th>验收条件</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="taskBody"></tbody>
+      </table>
+      <p id="emptyHint" class="msg">还没有任务，先粘贴需求并生成。</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
