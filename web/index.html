@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>迭代计划辅助</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>迭代计划辅助</h1>
+      <p id="iteration-meta" class="muted"></p>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-recompute" class="btn" type="button">重新计算建议</button>
+      <button id="btn-save" class="btn btn-primary" type="button">保存计划</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel panel-capacity">
+      <h2>团队容量（人天）</h2>
+      <div id="capacity-summary" class="capacity-summary"></div>
+      <div id="capacity-list"></div>
+    </section>
+
+    <section class="panel panel-tasks">
+      <h2>候选任务与建议范围</h2>
+      <div id="scope-banner" class="banner"></div>
+      <div id="task-list" class="task-list"></div>
+    </section>
+
+    <section class="panel panel-deps">
+      <h2>任务依赖调整</h2>
+      <p class="muted small">修改依赖后自动重算建议，人工确认范围保持不变。</p>
+      <div id="dependency-editor"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

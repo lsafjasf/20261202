@@ -1,0 +1,66 @@
+[
+  {
+    "id": "T1",
+    "title": "用户登录与会话管理",
+    "estimate": 3,
+    "priority": 1,
+    "depends_on": [],
+    "description": "账号密码登录、会话续期与登出"
+  },
+  {
+    "id": "T2",
+    "title": "权限模型与角色校验",
+    "estimate": 5,
+    "priority": 2,
+    "depends_on": ["T1"],
+    "description": "基于角色的接口访问控制"
+  },
+  {
+    "id": "T3",
+    "title": "任务列表查询接口",
+    "estimate": 3,
+    "priority": 2,
+    "depends_on": ["T1"],
+    "description": "分页、筛选与排序"
+  },
+  {
+    "id": "T4",
+    "title": "迭代看板页面",
+    "estimate": 5,
+    "priority": 3,
+    "depends_on": ["T3"],
+    "description": "拖拽状态流转的看板视图"
+  },
+  {
+    "id": "T5",
+    "title": "消息通知服务",
+    "estimate": 4,
+    "priority": 3,
+    "depends_on": ["T1"],
+    "description": "站内信与邮件通知"
+  },
+  {
+    "id": "T6",
+    "title": "操作审计日志",
+    "estimate": 3,
+    "priority": 4,
+    "depends_on": ["T2"],
+    "description": "关键操作留痕与审计查询"
+  },
+  {
+    "id": "T7",
+    "title": "数据导出报表",
+    "estimate": 4,
+    "priority": 4,
+    "depends_on": ["T3"],
+    "description": "CSV 导出与定时报表"
+  },
+  {
+    "id": "T8",
+    "title": "移动端适配",
+    "estimate": 5,
+    "priority": 5,
+    "depends_on": ["T4"],
+    "description": "小屏布局与触摸交互优化"
+  }
+]

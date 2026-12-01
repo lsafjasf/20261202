@@ -1,0 +1,5 @@
+[
+  { "member_id": "M1", "name": "陈晨", "capacity": 8 },
+  { "member_id": "M2", "name": "李响", "capacity": 6 },
+  { "member_id": "M3", "name": "王敏", "capacity": 6 }
+]
