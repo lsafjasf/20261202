@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>指标口径变更影响分析</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>指标口径变更影响分析</h1>
+    <p class="subtitle">提交新旧口径 · 本地 mock 模型解释变化 · 沿图表/报表/自动化任务传播 · 已发布产物保留旧口径快照</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel" id="metrics-panel">
+      <div class="panel-head">
+        <h2>① 选择指标并提交新版口径</h2>
+      </div>
+      <div id="metric-list" class="metric-list"></div>
+    </section>
+
+    <section class="panel" id="draft-panel" hidden>
+      <div class="panel-head">
+        <h2>② 新旧口径对照提交</h2>
+        <span class="badge" id="draft-metric"></span>
+      </div>
+      <form id="draft-form">
+        <div class="compare-grid" id="compare-grid"></div>
+        <div class="form-row">
+          <label>生效日期
+            <input type="date" name="effectiveAt" required />
+          </label>
+          <label class="grow">变更说明
+            <input type="text" name="note" placeholder="例如：剔除内部测试账号，统一周末口径" />
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="grow">提交人
+            <input type="text" name="submittedBy" value="分析员" />
+          </label>
+        </div>
+        <div class="actions">
+          <button type="submit" class="primary">提交分析</button>
+          <button type="button" id="reset-draft">重置</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" id="result-panel" hidden>
+      <div class="panel-head">
+        <h2>③ 变化分析与影响清单</h2>
+        <span class="badge" id="change-status"></span>
+      </div>
+      <div id="explanations" class="explanations"></div>
+      <h3>修改前后对照</h3>
+      <div id="diff-table"></div>
+      <h3>受影响图表 / 报表 / 自动化任务</h3>
+      <div id="impact-table"></div>
+      <div class="actions" id="confirm-actions">
+        <button class="primary" id="confirm-btn">确认变更并生成复核任务</button>
+      </div>
+    </section>
+
+    <section class="panel" id="review-panel">
+      <div class="panel-head">
+        <h2>④ 复核任务与变更记录</h2>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="reviews">复核任务</button>
+        <button class="tab" data-tab="changes">历史变更单</button>
+        <button class="tab" data-tab="assets">产物与口径快照</button>
+      </div>
+      <div id="tab-reviews" class="tab-body"></div>
+      <div id="tab-changes" class="tab-body" hidden></div>
+      <div id="tab-assets" class="tab-body" hidden></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

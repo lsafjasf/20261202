@@ -1,0 +1,4 @@
+# 运行期 JSON 数据库与二进制
+/data/*.json
+/*.tmp
+/metric-server
