@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>邮件长线程摘要</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>邮件长线程摘要工具</h1>
+    <span id="status" class="status"></span>
+  </header>
+  <main>
+    <aside id="thread-list">
+      <h2>线程</h2>
+      <ul id="threads"></ul>
+    </aside>
+    <section id="messages-pane">
+      <h2 id="thread-title">请选择线程</h2>
+      <div id="messages"></div>
+    </section>
+    <section id="summary-pane">
+      <div class="summary-toolbar">
+        <h2>摘要</h2>
+        <button id="btn-generate">生成 / 刷新</button>
+        <button id="btn-edit" disabled>编辑</button>
+        <button id="btn-save" disabled>保存</button>
+        <button id="btn-copy" disabled>复制</button>
+        <button id="btn-new-reply" disabled>模拟新回复</button>
+      </div>
+      <div id="summary-meta" class="meta"></div>
+      <div id="summary"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
