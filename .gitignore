@@ -1,0 +1,4 @@
+data/state.json
+data/*.tmp
+quizgen
+*.test

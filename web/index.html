@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>课程测验生成器</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>课程测验生成器</h1>
+    <span class="subtitle">本地 mock 模型 · JSON 状态持久化 · 章节版本联动</span>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <h2>课程列表</h2>
+        <button id="btn-new-course" class="btn primary small">新建课程</button>
+      </div>
+      <ul id="course-list" class="course-list"></ul>
+    </aside>
+
+    <section class="content" id="course-panel" hidden>
+      <div class="panel-head">
+        <div>
+          <h2 id="course-title"></h2>
+          <p id="course-meta" class="muted"></p>
+        </div>
+        <nav class="tabs">
+          <button class="tab active" data-tab="chapters">章节</button>
+          <button class="tab" data-tab="questions">题库</button>
+          <button class="tab" data-tab="papers">试卷</button>
+        </nav>
+      </div>
+
+      <div class="tab-view" id="tab-chapters">
+        <div class="toolbar">
+          <button id="btn-add-chapter" class="btn primary small">新增章节</button>
+        </div>
+        <div id="chapter-list" class="card-list"></div>
+      </div>
+
+      <div class="tab-view" id="tab-questions" hidden>
+        <div class="toolbar generator-bar">
+          <label>章节
+            <select id="gen-chapter"></select>
+          </label>
+          <label>题型
+            <span class="checks">
+              <label><input type="checkbox" name="qtype" value="single" checked /> 单选</label>
+              <label><input type="checkbox" name="qtype" value="multiple" checked /> 多选</label>
+              <label><input type="checkbox" name="qtype" value="judge" checked /> 判断</label>
+            </span>
+          </label>
+          <label>数量
+            <input type="number" id="gen-count" min="1" max="20" value="5" style="width:80px" />
+          </label>
+          <button id="btn-generate" class="btn primary">生成题目</button>
+          <button id="btn-regenerate" class="btn warn">重新生成该章节</button>
+          <label class="inline"><input type="checkbox" id="show-invalid" /> 显示失效题</label>
+        </div>
+        <div id="gen-summary" class="muted"></div>
+        <div id="question-list" class="card-list"></div>
+      </div>
+
+      <div class="tab-view" id="tab-papers" hidden>
+        <div class="toolbar">
+          <button id="btn-new-paper" class="btn primary small">新建试卷</button>
+        </div>
+        <div id="paper-list" class="card-list"></div>
+      </div>
+    </section>
+
+    <section class="content empty-hint" id="empty-hint">
+      <p>请选择左侧课程，或新建一门课程开始完整流程。</p>
+    </section>
+  </main>
+
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
