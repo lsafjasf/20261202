@@ -1,0 +1,12 @@
+# Runtime JSON state and snapshots
+/data/
+
+# Build artifacts
+/gapanalysis
+/gapanalysis-*
+*.test
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>内容主题缺口分析工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5fe0'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E%E7%BC%BA%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">缺</div>
+      <div class="brand-text">
+        <h1>内容主题缺口分析工作台</h1>
+        <p>导入文章标题与计划主题 → 覆盖三分类 → 调整范围 / 标记不适用 → 跨部门合并与拆分溯源 → 快照化重算</p>
+      </div>
+    </div>
+    <div class="top-badges">
+      <span class="env-badge">Go 1.24 标准库</span>
+      <span class="env-badge env-badge-model">本地 Mock 模型</span>
+      <span class="env-badge env-badge-json">JSON 存储</span>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="主导航">
+    <button class="tab active" data-tab="dashboard">工作台</button>
+    <button class="tab" data-tab="report">缺口报告</button>
+    <button class="tab" data-tab="import">导入资料</button>
+    <button class="tab" data-tab="govern">主题治理</button>
+    <button class="tab" data-tab="evidence">资料与审计</button>
+  </nav>
+
+  <main class="container" id="app" aria-live="polite">
+    <div class="loading-card">正在加载工作台数据…</div>
+  </main>
+
+  <div id="modal-root" class="modal-root" hidden></div>
+  <div id="toast-root" class="toast-root" aria-live="assertive"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
