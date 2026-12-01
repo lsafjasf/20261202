@@ -1,0 +1,6 @@
+# Runtime state and binaries
+/data/
+*.tmp
+*.out
+/training
+/server

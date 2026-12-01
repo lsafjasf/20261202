@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>培训进度督导</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>培训进度督导</h1>
+    <div class="topbar-actions">
+      <button id="btn-seed" class="btn ghost" type="button">载入 Mock 数据</button>
+      <button id="btn-import" class="btn ghost" type="button">导入示例数据</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="cards" id="summary-cards"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>学员进度</h2>
+        <div class="filters">
+          <input id="search" type="search" placeholder="搜索编号 / 姓名 / 负责人" />
+          <select id="status-filter">
+            <option value="">全部状态</option>
+            <option value="normal">正常</option>
+            <option value="lagging">滞后</option>
+            <option value="interrupted">中断</option>
+          </select>
+          <button id="btn-export" class="btn" type="button">导出进度 CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>学员</th>
+              <th>课程 / 版本</th>
+              <th>负责人</th>
+              <th>进度</th>
+              <th>状态</th>
+              <th>联系建议</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="student-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>跟进任务</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>任务</th>
+              <th>学员</th>
+              <th>负责人</th>
+              <th>状态</th>
+              <th>创建时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="task-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-root"></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+  <script src="app2.js"></script>
+  <script src="app3.js"></script>
+</body>
+</html>
