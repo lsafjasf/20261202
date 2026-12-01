@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>内部请求分流台</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>内部请求分流台</h1>
+    <div class="operator-box">
+      <label for="operator">当前处理人</label>
+      <input id="operator" type="text" placeholder="输入姓名，例如：甲" />
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="card">
+        <h2>受理队列</h2>
+        <div id="teams" class="teams"></div>
+      </section>
+      <section class="card">
+        <h2>提交新问题</h2>
+        <form id="submit-form">
+          <input id="f-title" type="text" placeholder="问题标题" required />
+          <textarea id="f-content" rows="4" placeholder="详细描述现象、影响范围" required></textarea>
+          <input id="f-submitter" type="text" placeholder="提交人" required />
+          <button type="submit" class="primary">提交并获取分流建议</button>
+        </form>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div class="toolbar card">
+        <input id="search" type="search" placeholder="搜索编号 / 标题 / 内容 / 负责人 / 材料" />
+        <select id="filter-status">
+          <option value="">全部状态</option>
+          <option value="submitted">待分流</option>
+          <option value="triaged">已分流</option>
+          <option value="confirmed">已确认</option>
+          <option value="closed">已关闭</option>
+        </select>
+        <select id="filter-team"><option value="">全部队列</option></select>
+        <button id="refresh">刷新</button>
+      </div>
+      <div id="request-list" class="request-list"></div>
+    </section>
+  </main>
+
+  <div id="drawer" class="drawer hidden">
+    <div class="drawer-mask" id="drawer-mask"></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2>请求详情</h2>
+        <button id="drawer-close" class="ghost">关闭</button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
