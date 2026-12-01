@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>费用自动分类工具</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>费用自动分类工具</h1>
+    <div class="meta">
+      <span>规则版本：<b id="ruleVersion">-</b></span>
+      <span>低置信度阈值：<b id="threshold">-</b></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="importCard">
+      <h2>1. 导入费用记录</h2>
+      <p class="hint">支持 CSV，表头可用中文（商户, 描述, 金额, 币种, 日期）或英文（merchant, desc, amount, currency, date）。</p>
+      <form id="importForm">
+        <input type="file" id="csvFile" accept=".csv,text/csv" required>
+        <button type="submit">导入并自动分类</button>
+      </form>
+      <div id="importMsg" class="msg"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. 低置信度待复核 <span class="badge warn" id="lowCount">0</span></h2>
+      <div class="table-wrap">
+        <table id="lowTable">
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="lowSelectAll"></th>
+              <th>ID</th><th>商户</th><th>描述</th><th>金额</th>
+              <th>建议类别</th><th>建议项目</th><th>依据</th><th>理由</th><th>置信度</th><th>操作</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="row-actions">
+        <button id="confirmLow" class="primary">批量确认选中行</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. 全部记录 <span class="badge" id="totalCount">0</span></h2>
+      <div class="filters">
+        <label>状态
+          <select id="statusFilter">
+            <option value="all">全部</option>
+            <option value="pending">待确认</option>
+            <option value="confirmed">已确认</option>
+            <option value="split">已拆分</option>
+            <option value="reversed">已冲正</option>
+          </select>
+        </label>
+        <button id="confirmAllPending">确认所有待确认行</button>
+      </div>
+      <div class="table-wrap">
+        <table id="allTable">
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="allSelectAll"></th>
+              <th>ID</th><th>商户</th><th>描述</th><th>金额</th><th>类型</th>
+              <th>类别</th><th>项目</th><th>依据</th><th>置信度</th><th>状态</th><th>操作</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. 确认批次（可撤销）</h2>
+      <div id="batches" class="batches"></div>
+    </section>
+
+    <section class="card">
+      <h2>5. 商户与预算规则</h2>
+      <p class="hint">修改规则后保存会生成新版本，只重算未确认行；已确认行保留证据快照。</p>
+      <textarea id="rulesEditor" rows="14" spellcheck="false"></textarea>
+      <div class="row-actions">
+        <button id="saveRules" class="primary">保存并重算未确认行</button>
+        <button id="recompute">仅按当前规则重算</button>
+      </div>
+      <div id="rulesMsg" class="msg"></div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-body">
+      <h3 id="modalTitle">编辑</h3>
+      <div id="modalContent"></div>
+      <div class="modal-actions">
+        <button id="modalCancel">取消</button>
+        <button id="modalOk" class="primary">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+:root {
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --line: #e3e6ea;
+  --text: #1f2933;
+  --muted: #6b7580;
+  --primary: #2563eb;
+  --primary-d: #1d4ed8;
+  --warn-bg: #fef3c7;
+  --warn: #b45309;
+  --ok: #047857;
+  --danger: #b91c1c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background: #111827;
+  color: #fff;
+}
+.topbar h1 { font-size: 18px; margin: 0; }
+.topbar .meta { display: flex; gap: 18px; color: #cbd5e1; }
+.topbar b { color: #fff; }
+
+main { max-width: 1280px; margin: 20px auto; padding: 0 16px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+.card h2 { font-size: 15px; margin: 0 0 10px; }
+.hint { color: var(--muted); margin: 0 0 12px; font-size: 13px; }
+
+.badge {
+  display: inline-block;
+  min-width: 22px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  color: #374151;
+  font-size: 12px;
+  text-align: center;
+}
+.badge.warn { background: var(--warn-bg); color: var(--warn); }
+
+button {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--text);
+  padding: 7px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13px;
+}
+button:hover { border-color: #9ca3af; }
+button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+button.primary:hover { background: var(--primary-d); }
+button.danger { color: var(--danger); border-color: #fecaca; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+
+input[type=file] { margin-right: 10px; }
+input, select, textarea {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+textarea { width: 100%; font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; min-width: 960px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { background: #f9fafb; font-weight: 600; font-size: 12px; color: var(--muted); }
+tr:last-child td { border-bottom: none; }
+td.wrap { white-space: normal; max-width: 220px; }
+
+.score { font-weight: 600; }
+.score.low { color: var(--warn); }
+.score.high { color: var(--ok); }
+
+.status {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.status.pending { background: #e0f2fe; color: #075985; }
+.status.confirmed { background: #d1fae5; color: var(--ok); }
+.status.split { background: #ede9fe; color: #6d28d9; }
+.status.reversed { background: #fee2e2; color: var(--danger); }
+
+.row-actions, .filters { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
+.filters { margin-top: 0; margin-bottom: 12px; }
+
+.msg { margin-top: 10px; font-size: 13px; }
+.msg.ok { color: var(--ok); }
+.msg.err { color: var(--danger); }
+
+.batches { display: flex; flex-direction: column; gap: 8px; }
+.batch {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fafbfc;
+}
+.batch.undone { opacity: .55; }
+.batch .info { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, .5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal.hidden { display: none; }
+.modal-body {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  width: 560px;
+  max-width: 92vw;
+  max-height: 86vh;
+  overflow: auto;
+}
+.modal-body h3 { margin: 0 0 14px; }
+.modal-body label { display: block; margin-bottom: 10px; font-size: 13px; color: var(--muted); }
+.modal-body label input, .modal-body label select, .modal-body label textarea {
+  display: block; width: 100%; margin-top: 4px; color: var(--text);
+}
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+.evidence {
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.evidence code {
+  word-break: break-all;
+  background: #eef2ff;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.split-row td { background: #f5f3ff; }
+.refund-row td { background: #fef2f2; }
