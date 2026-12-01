@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>用户群组对比</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>用户群组对比</h1>
+    <div id="meta" class="meta"></div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="compare">新建对比</button>
+    <button class="tab" data-tab="history">历史对比</button>
+    <button class="tab" data-tab="admin">群组与数据</button>
+  </nav>
+
+  <main>
+    <section id="tab-compare" class="panel active">
+      <div class="card">
+        <h2>选择群组与时间区间</h2>
+        <div class="form-grid">
+          <label>群组 A
+            <select id="leftGroup"></select>
+          </label>
+          <label>群组 B
+            <select id="rightGroup"></select>
+          </label>
+          <label>开始日期
+            <input type="date" id="startDate" value="2026-11-01" />
+          </label>
+          <label>结束日期
+            <input type="date" id="endDate" value="2026-11-15" />
+          </label>
+          <label>聚焦指标
+            <select id="focusMetric">
+              <option value="scale">规模</option>
+              <option value="retention">留存</option>
+              <option value="conversion">转化</option>
+            </select>
+          </label>
+          <label>对比标题（可选）
+            <input type="text" id="cmpTitle" placeholder="留空则自动命名" />
+          </label>
+        </div>
+        <div class="actions">
+          <button id="runCompare" class="primary">计算对比</button>
+          <button id="saveCompare">保存对比结果</button>
+        </div>
+        <div id="compareWarnings" class="warnings"></div>
+      </div>
+
+      <div class="card hidden" id="resultCard">
+        <h2>对比结果</h2>
+        <div id="diffTable"></div>
+        <h3>简短解释</h3>
+        <p id="explanation" class="explanation"></p>
+      </div>
+    </section>
+
+    <section id="tab-history" class="panel">
+      <div class="card">
+        <h2>历史对比快照</h2>
+        <p class="hint">分组口径或时间窗变化会标记为不可比；定义变更或数据回填会标记为不可直接用，重算后旧口径与差异说明保留在快照历史中。</p>
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <section id="tab-admin" class="panel">
+      <div class="card">
+        <h2>群组定义</h2>
+        <div id="groupList"></div>
+        <h3>新建群组</h3>
+        <div class="form-grid">
+          <label>名称 <input type="text" id="newGroupName" /></label>
+          <label>分组口径
+            <select id="newGroupSegment">
+              <option value="city">city（城市）</option>
+              <option value="channel">channel（渠道）</option>
+              <option value="level">level（等级）</option>
+            </select>
+          </label>
+          <label>条件 <input type="text" id="newGroupCriteria" placeholder="city = Shenzhen" /></label>
+        </div>
+        <div class="actions"><button id="createGroup" class="primary">创建群组</button></div>
+      </div>
+
+      <div class="card">
+        <h2>模拟数据回填</h2>
+        <p class="hint">回填会推进数据版本，并把引用该群组的历史对比标记为需重算。</p>
+        <div class="form-grid">
+          <label>目标群组 <select id="backfillGroup"></select></label>
+          <label>规模调整比例 <input type="number" step="0.01" id="bfScale" value="0.03" /></label>
+          <label>留存调整（绝对值） <input type="number" step="0.01" id="bfRet" value="0.01" /></label>
+          <label>转化调整（绝对值） <input type="number" step="0.01" id="bfConv" value="0.005" /></label>
+          <label>备注 <input type="text" id="bfNote" value="补报 11 月第一周数据" /></label>
+        </div>
+        <div class="actions"><button id="runBackfill">执行回填</button></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-body">
+      <button class="modal-close" id="modalClose">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
