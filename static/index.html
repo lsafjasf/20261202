@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>术语统一工具</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>多语言内容术语统一工具</h1>
+    <nav>
+      <button class="tab active" data-tab="projects">项目</button>
+      <button class="tab" data-tab="glossary">术语表</button>
+      <button class="tab" data-tab="history">修改历史</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 项目页 -->
+    <section id="tab-projects" class="tab-page active">
+      <div class="panel">
+        <h2>新建项目</h2>
+        <div class="row">
+          <input id="proj-name" placeholder="项目名称">
+          <select id="proj-glossary"></select>
+          <select id="proj-version"></select>
+        </div>
+        <div class="row">
+          <textarea id="proj-source" rows="6" placeholder="原文（每行一段）"></textarea>
+          <textarea id="proj-translation" rows="6" placeholder="译稿（每行一段，与原文对齐）"></textarea>
+        </div>
+        <button id="btn-create">导入并分析</button>
+      </div>
+
+      <div class="panel">
+        <h2>项目列表</h2>
+        <ul id="project-list" class="list"></ul>
+      </div>
+
+      <div id="project-view" class="panel hidden">
+        <div class="row between">
+          <h2 id="pv-title"></h2>
+          <div>
+            <select id="pv-version"></select>
+            <button id="btn-switch-version">切换版本</button>
+            <button id="btn-reanalyze">重新分析</button>
+          </div>
+        </div>
+        <p id="pv-summary" class="muted"></p>
+        <div id="segments"></div>
+      </div>
+    </section>
+
+    <!-- 术语表页 -->
+    <section id="tab-glossary" class="tab-page">
+      <div class="panel">
+        <div class="row between">
+          <h2>术语表管理</h2>
+          <div>
+            <select id="gl-select"></select>
+            <select id="gl-version"></select>
+          </div>
+        </div>
+        <div class="row">
+          <input id="gl-new-name" placeholder="新术语表名称">
+          <button id="btn-gl-create">新建术语表</button>
+        </div>
+        <table id="term-table">
+          <thead>
+            <tr><th>术语原文</th><th>译法（文本 | 上下文关键词，逗号分隔）</th><th>备注</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <button id="btn-term-add">添加术语</button>
+        <button id="btn-gl-save">保存到当前版本</button>
+        <button id="btn-gl-save-as">另存为新版本</button>
+      </div>
+    </section>
+
+    <!-- 历史页 -->
+    <section id="tab-history" class="tab-page">
+      <div class="panel">
+        <h2>修改历史</h2>
+        <p class="muted" id="hist-hint">请先在项目页打开一个项目。</p>
+        <ul id="history-list" class="list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
