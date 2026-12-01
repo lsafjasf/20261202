@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>盲评台 · 模型回答偏好评测</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="盲评台首页">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span>
+        </span>
+        <span class="brand-copy">
+          <strong>盲评台</strong>
+          <small>BLIND EVAL</small>
+        </span>
+      </a>
+
+      <nav class="topnav" aria-label="主导航">
+        <button class="nav-tab is-active" type="button" data-view="evaluate">盲评</button>
+        <button class="nav-tab" type="button" data-view="summary">汇总</button>
+      </nav>
+
+      <div class="blind-status">
+        <span class="blind-status-dot" aria-hidden="true"></span>
+        模型来源已隐藏
+      </div>
+    </header>
+
+    <main>
+      <section id="evaluate-view" class="view">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">BLIND PREFERENCE REVIEW</p>
+            <h1>只看回答，<em>不看模型。</em></h1>
+            <p class="lede">逐项判断事实、引用、完整性与表达，再给出你的总体偏好。每个判断都会留下可复核的理由与版本记录。</p>
+          </div>
+          <div class="heading-actions">
+            <span id="attempt-badge" class="attempt-badge">正在载入组合</span>
+            <button id="skip-button" class="button button-quiet" type="button">换一组</button>
+          </div>
+        </div>
+
+        <div id="task-loading" class="loading-card" role="status">
+          <span class="spinner" aria-hidden="true"></span>
+          正在准备匿名响应…
+        </div>
+
+        <div id="task-area" hidden>
+          <article class="prompt-card">
+            <div class="prompt-meta">
+              <span id="input-domain" class="tag tag-accent"></span>
+              <span class="tag">同一输入 · 双盲对照</span>
+            </div>
+            <h2 id="input-title"></h2>
+            <p id="input-prompt" class="prompt-text"></p>
+            <p id="input-context" class="context-text"></p>
+            <div id="input-requirements" class="requirements"></div>
+          </article>
+
+          <div class="comparison-label">
+            <span>匿名响应</span>
+            <span class="blind-line"></span>
+            <span>位置不固定 · 来源不可见</span>
+          </div>
+
+          <div class="response-grid">
+            <article class="response-card" data-side="A">
+              <header class="response-header">
+                <span class="response-avatar response-avatar-a">A</span>
+                <div>
+                  <strong>响应 A</strong>
+                  <span id="citation-count-a">0 条引用</span>
+                </div>
+                <span class="source-mask">来源隐藏</span>
+              </header>
+              <div id="response-text-a" class="response-text"></div>
+              <div id="citations-a" class="citation-list"></div>
+            </article>
+
+            <article class="response-card" data-side="B">
+              <header class="response-header">
+                <span class="response-avatar response-avatar-b">B</span>
+                <div>
+                  <strong>响应 B</strong>
+                  <span id="citation-count-b">0 条引用</span>
+                </div>
+                <span class="source-mask">来源隐藏</span>
+              </header>
+              <div id="response-text-b" class="response-text"></div>
+              <div id="citations-b" class="citation-list"></div>
+            </article>
+          </div>
+
+          <form id="judgment-form" novalidate>
+            <section class="panel judgment-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="section-kicker">STEP 01</p>
+                  <h2>四项独立判断</h2>
+                </div>
+                <p>每项单独比较，不要求方向一致。</p>
+              </div>
+              <div id="dimension-grid" class="dimension-grid"></div>
+            </section>
+
+            <section class="panel preference-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="section-kicker">STEP 02</p>
+                  <h2>你的总体偏好</h2>
+                </div>
+                <p>综合四项后，更愿意把哪一份回答交给用户？</p>
+              </div>
+
+              <div class="preference-options" role="radiogroup" aria-label="总体偏好">
+                <label class="preference-option option-a">
+                  <input type="radio" name="preference" value="A">
+                  <span class="preference-letter">A</span>
+                  <span class="preference-copy"><strong>响应 A 更好</strong><small>整体更值得采用</small></span>
+                </label>
+                <label class="preference-option option-tie">
+                  <input type="radio" name="preference" value="tie">
+                  <span class="preference-letter">≈</span>
+                  <span class="preference-copy"><strong>两者相当</strong><small>难以分出高下</small></span>
+                </label>
+                <label class="preference-option option-b">
+                  <input type="radio" name="preference" value="B">
+                  <span class="preference-letter">B</span>
+                  <span class="preference-copy"><strong>响应 B 更好</strong><small>整体更值得采用</small></span>
+                </label>
+              </div>
+
+              <div class="reason-field">
+                <label for="reason-input">判断理由 <span>用于后续复核</span></label>
+                <div id="reason-tags" class="reason-tags" aria-label="理由标签"></div>
+                <textarea id="reason-input" maxlength="2000" rows="4" placeholder="写下最影响你判断的证据，例如：响应 B 指出了屋顶荷载风险，且引用能直接支撑结论。"></textarea>
+              </div>
+
+              <div class="submit-row">
+                <p class="privacy-note"><span aria-hidden="true">◉</span> 提交后显示一致性检查；同一组合重复评测会保留历史版本，但汇总只取最新版。</p>
+                <button id="submit-button" class="button button-primary" type="submit">提交这次判断</button>
+              </div>
+            </section>
+          </form>
+
+          <section id="receipt" class="receipt" hidden aria-live="polite"></section>
+        </div>
+      </section>
+
+      <section id="summary-view" class="view" hidden>
+        <div class="page-heading summary-heading">
+          <div>
+            <p class="eyebrow">AGGREGATE SIGNAL</p>
+            <h1>汇总只回答，<em>证据是否足够。</em></h1>
+            <p class="lede">原始计数会完整保留，但样本未达到阈值前，不产生排名、胜者或胜负结论。</p>
+          </div>
+          <button id="refresh-summary" class="button button-quiet" type="button">刷新数据</button>
+        </div>
+        <div id="summary-loading" class="loading-card" role="status">
+          <span class="spinner" aria-hidden="true"></span>
+          正在读取去重后的评测记录…
+        </div>
+        <div id="summary-content" hidden></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>本地 mock 数据 · Go 标准库 + JSON</span>
+      <span>匿名方案在汇总中仍以代号出现</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
