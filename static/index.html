@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>项目风险看板</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>项目风险看板</h1>
+    <p class="sub">从任务更新与会议摘要中识别延期、依赖与资源风险</p>
+  </header>
+
+  <section class="panel">
+    <h2>导入风险信号</h2>
+    <div class="ingest-form">
+      <select id="ingest-kind">
+        <option value="task_update">任务更新</option>
+        <option value="meeting_summary">会议摘要</option>
+      </select>
+      <input id="ingest-ref" type="text" placeholder="来源标识,如 TASK-101 / 周会-1202">
+      <textarea id="ingest-text" rows="3" placeholder="粘贴任务更新或会议摘要内容…"></textarea>
+      <div class="ingest-actions">
+        <button id="ingest-btn">识别风险</button>
+        <button id="demo-btn" type="button">导入示例数据</button>
+        <span id="ingest-msg" class="msg"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="filters">
+      <select id="f-category">
+        <option value="">全部类别</option>
+        <option value="delay">延期</option>
+        <option value="dependency">依赖</option>
+        <option value="resource">资源</option>
+      </select>
+      <select id="f-level">
+        <option value="">全部等级</option>
+        <option value="high">高</option>
+        <option value="medium">中</option>
+        <option value="low">低</option>
+      </select>
+      <select id="f-status">
+        <option value="">全部状态</option>
+        <option value="open">待确认</option>
+        <option value="confirmed">已确认</option>
+        <option value="ignored">已忽略</option>
+      </select>
+      <label><input type="checkbox" id="f-conflict"> 仅看信号冲突</label>
+      <label><input type="checkbox" id="f-stale"> 仅看证据过期</label>
+      <span id="count" class="count"></span>
+    </div>
+    <div id="risk-list"></div>
+    <p id="empty" class="empty" hidden>暂无符合条件的风险</p>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
