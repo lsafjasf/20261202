@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d32">
+  <meta name="description" content="为每位新同事生成可追踪、可协作的入职准备清单。">
+  <title>落地 · 新人入职清单</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#/" aria-label="落地首页">
+        <span class="brand-mark">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="brand-copy">
+          <strong>落地</strong>
+          <small>ONBOARDING</small>
+        </span>
+      </a>
+
+      <button class="sidebar-new" type="button" data-action="new-checklist">
+        <span class="plus">+</span>
+        新建入职清单
+      </button>
+
+      <nav class="sidebar-nav" aria-label="主导航">
+        <a class="nav-item active" href="#/">
+          <span data-icon="grid"></span>
+          <span>入职工作台</span>
+        </a>
+        <button class="nav-item" type="button" data-action="open-guide">
+          <span data-icon="book"></span>
+          <span>操作指南</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="local-card">
+        <span class="local-orbit"><i></i></span>
+        <div>
+          <strong>本地 Mock 模型</strong>
+          <p>建议在本地生成，数据仅存于此设备</p>
+        </div>
+      </div>
+      <div class="admin-profile">
+        <span class="avatar avatar-admin">管</span>
+        <span><strong>入职管理员</strong><small>People Ops</small></span>
+        <span class="admin-more" data-icon="more"></span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div id="breadcrumb" class="breadcrumb">
+          <span>People Ops</span>
+          <span data-icon="chevron"></span>
+          <strong>入职工作台</strong>
+        </div>
+        <div class="topbar-actions">
+          <span class="system-status"><i></i> 本地状态已连接</span>
+          <button class="icon-button" type="button" data-action="open-guide" aria-label="查看操作指南" data-icon="help"></button>
+        </div>
+      </header>
+      <div id="app-view" class="view" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <div id="dialog-root"></div>
+  <div id="toast-region" class="toast-region" aria-live="assertive"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
